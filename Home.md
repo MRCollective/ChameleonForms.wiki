@@ -10,6 +10,21 @@ ChameleonForms takes away the pain and repetition of building forms with ASP.NET
 * **Consistent** - consistency of the API and form structure within your forms and consistency across all forms in your site via templating
 * **Declarative** syntax - specify how the form is structured rather than the HTML output of the form; this, in combination with the aforementioned templating means that when it comes time to change the style of your site and/or HTML structure of your forms you can do so as painlessly as possible (think about a scenario where you rapidly prototype a new site using Twitter Bootstrap and you make it big and need to change to a custom design!)
 
+So what does a ChameleonForms form look like? Here is a (very) basic example:
+
+```c#
+@using (var f = Html.BeginChameleonForm()) {
+    using (var s = f.BeginSection("A form")) {
+        @s.FieldFor(m => m.RequiredString).Label("Some string")
+        @s.FieldFor(m => m.SomeEnum)
+        @s.FieldFor(m => m.SomeCheckbox).InlineLabel("Are you sure?")
+    }
+    using (var n = f.BeginNavigation()) {
+        @n.Submit("Submit")
+    }
+}
+```
+
 ## Philosophy
 * [Why is ChameleonForms needed](why) - A rant about building forms and why ChameleonForms removes a lot of the pain
 

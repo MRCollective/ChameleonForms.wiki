@@ -1,12 +1,13 @@
+# ChameleonForms Documentation
 Note: This documentation is a work in progress.
 
-# Overview
+## Overview
 todo
 
-# Philosophy
+## Philosophy
 * [Why is ChameleonForms needed](why) - A rant about building forms and why ChameleonForms removes a lot of the pain
 
-# Basic usage
+## Basic usage
 * [Getting started](getting-started) - What does ChameleonForms do for me? How are ChameleonForms forms structured?
 * [Changing to Twitter Bootstrap template](bootstrap-template) - Changing from the default template to the Twitter Bootstrap template
 * [Form](form) - How to output and configure the containing form
@@ -18,7 +19,7 @@ todo
 * [Validation message](validation-message) - How to output validation messages for a field
 * [FieldConfiguration](field-configuration) - An overview of the common options available to configure a form field via the `IFieldConfiguration` interface
 
-# Advanced usage
+## Advanced usage
 * [Creating and using a custom template](custom-template)
 * [Extending the field configuration](extending-field-configuration)
 * [Extending the form components](extending-form-components)

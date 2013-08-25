@@ -14,13 +14,14 @@ So what does a ChameleonForms form look like? Here is a (very) basic example:
 
 ```c#
 @using (var f = Html.BeginChameleonForm()) {
-    using (var s = f.BeginSection("A form")) {
-        @s.FieldFor(m => m.RequiredString).Label("Some string")
-        @s.FieldFor(m => m.SomeEnum)
-        @s.FieldFor(m => m.SomeCheckbox).InlineLabel("Are you sure?")
+    using (var s = f.BeginSection("Signup for an account")) {
+        @s.FieldFor(m => m.FirstName)
+        @s.FieldFor(m => m.LastName)
+        @s.FieldFor(m => m.Mobile).Placeholder("04XX XXX XXX")
+        @s.FieldFor(m => m.LicenseAgreement).InlineLabel("I agree to the terms and conditions")
     }
     using (var n = f.BeginNavigation()) {
-        @n.Submit("Submit")
+        @n.Submit("Create")
     }
 }
 ```

@@ -40,4 +40,4 @@ todo
 * [Creating and using custom field handlers](custom-field-handlers)
 
 ## Contributing
-If you would like to contribute to this project then feel free to communicate with us via Twitter [http://twitter.com/robdmoore](@robdmoore) / [http://twitter.com/mdaviesnet](@mdaviesnet) or alternatively send a pull request / issue to this GitHub project.
+If you would like to contribute to this project then feel free to communicate with us via Twitter [@robdmoore](http://twitter.com/robdmoore) / [@mdaviesnet](http://twitter.com/mdaviesnet) or alternatively send a pull request / issue to this GitHub project.

@@ -21,10 +21,15 @@ todo
 * [FieldConfiguration](field-configuration) - An overview of the common options available to configure a form field via the `IFieldConfiguration` interface
 
 ## Field types
-* [Boolean fields](boolean) - Display 
-* [DateTime fields](datetime) - Including model binding and client-side validation that respects `[DisplayFormat]`
+* [Boolean fields](boolean) - Display booleans as a single checkbox, a select-list or a list of radio checkboxes
+* [DateTime fields](datetime) - Display DateTimes as a text box including model binding and client-side validation that respects `[DisplayFormat]`
 * [Enum fields](enum) - Display enums as drop-downs or a list of radio buttons
 * [Multiple-select enum fields](multiple-enum) - Display enums as multi-select drop-downs or a list of radio checkboxes
+* [List fields](list) - Display drop-downs or lists of radio buttons to allow users to select an item from a list
+* [Multiple-select list fields](multiple-list) - Display multi-select drop-downs or lists of checkboxes to allow users to select multiple items from a list
+* [Textarea fields](textarea) - Display textarea fields
+* [File upload fields](file-upload) - Display file-upload fields
+* [Password fields](password) - Display password fields
 * [Default (`<input type="text" />`) fields](default-fields)
 
 ## Advanced usage
@@ -35,3 +40,4 @@ todo
 * [Creating and using custom field handlers](custom-field-handlers)
 
 ## Contributing
+If you would like to contribute to this project then feel free to communicate with us via Twitter [http://twitter.com/robdmoore](@robdmoore) / [http://twitter.com/mdaviesnet](@mdaviesnet) or alternatively send a pull request / issue to this GitHub project.

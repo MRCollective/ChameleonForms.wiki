@@ -1,8 +1,14 @@
 # ChameleonForms Documentation
-Note: This documentation is a work in progress.
+Warning: This documentation is a work in progress; many of the links are 404's.
 
 ## Overview
-todo
+ChameleonForms takes away the pain and repetition of building forms with ASP.NET MVC by following a philosophy of:
+* Model-driven defaults (e.g. enum is drop-down, `[DataType(DataType.Password)]` is password textbox)
+* Extensible and flexible core - you can extend or completely change anything you want at any layer of ChameleonForms and you can drop out to plain HTML at any point in your form for those moments where pre-prepared field types and templates just don't cut it
+* Beautiful, terse, fluent APIs - it's a pleasure to read and write the code
+* Cut down on repetition - your forms will be quicker to write and easier to maintain and you won't get stuck writing the same form boilerplate markup form after form after form
+* Consistency - consistency of the API and form structure within your forms and consistency across all forms in your site via templating
+* Declarative syntax - specify how the form is structured rather than the HTML output of the form; this, in combination with the aforementioned templating means that when it comes time to change the style of your site and/or HTML structure of your forms you can do so as painlessly as possible (think about a scenario where you rapidly prototype a new site using Twitter Bootstrap and you make it big and need to change to a custom design!)
 
 ## Philosophy
 * [Why is ChameleonForms needed](why) - A rant about building forms and why ChameleonForms removes a lot of the pain

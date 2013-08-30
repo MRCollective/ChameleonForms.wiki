@@ -1,0 +1,1 @@
+# Automatically sentence case form labels

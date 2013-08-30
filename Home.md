@@ -32,7 +32,7 @@ So what does a ChameleonForms form look like? Here is a (very) basic example:
 ## Basic usage
 * [Getting started](getting-started) - What does ChameleonForms do for me? How are ChameleonForms forms structured? What terminology is used in ChameleonForms? Namespaces in `Views\web.config`.
 * [Changing to Twitter Bootstrap template](bootstrap-template) - Changing from the default template to the Twitter Bootstrap template
-* [Automatically sentence case form labels](auto-sentence-case) - How to automatically sentence case your form labels without having to annotate them with `[DisplayName]` by adding a single line to `global.asax`
+* [Automatically sentence case form labels](wiki/auto-sentence-case) - How to automatically sentence case your form labels without having to annotate them with `[DisplayName]` by adding a single line to `global.asax`
 * [Form](form) - How to output and configure the containing form
 * [Message](message) - How to output and configure a message
 * [Section](section) - How to output and configure a form section

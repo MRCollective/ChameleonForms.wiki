@@ -18,4 +18,10 @@ If you have a convention across all of your forms to use sentence case, like the
 
 ChameleonForms provides a class that can do this for you and all you need to do is include a single line in your `Application_Start` method in `global.asax.cs`:
 
-    
+    HumanizedLabels.Register();
+
+This just requires that you have a using statement for the `ChameleonForms` namespace.
+
+If you want more flexibility to change the label of properties where the text can't be done by convention (e.g. `LicenseAgreementAcceptance` becoming `I accept the license agreement`) then you can still use the `[DisplayName]` attribute on those fields and that will be used in preference.
+
+If you want a different convention (e.g. Title Case) then simply copy our [`HumanizedLabels` class](https://github.com/MRCollective/ChameleonForms/blob/master/ChameleonForms/HumanizedLabels.cs) and provide your own implementation (hint: experiment with changing the value of the `LetterCasing` enum).

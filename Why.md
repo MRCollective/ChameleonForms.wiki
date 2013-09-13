@@ -7,7 +7,7 @@ As fair warning, part of this post is a rant.
 Building HTML forms is a pain. All developers know it. There are so many places where inconsistencies and repetition come into play and make it harder to read, write and maintain the code (bare with us - we know ASP.NET MVC solves a lot of this):
 
 * There is repetition in referencing each field in the form in numerous locations - setting default values, specifying server-side validation rules, specifying client-side validation rules and printing out the HTML for each field
-* Writing out the HTML for the form is tedious because 95% of the time each field has practically the same boilerplate template HTML (e.g. `&lt;li&gt;` with label followed by field, `&lt;dl&gt;` with label in the `&lt;dt&gt;` and element in the `&lt;dd&gt;`, etc.) except for the field id (and the label - usually based on the field id) repeated a few times, and occasionally a different type of form control (e.g. `select` or `textarea`)
+* Writing out the HTML for the form is tedious because 95% of the time each field has practically the same boilerplate template HTML (e.g. `<li>` with label followed by field, `<dl>` with label in the `<dt>` and element in the `<dd>`, etc.) except for the field id (and the label - usually based on the field id) repeated a few times, and occasionally a different type of form control (e.g. `select` or `textarea`)
     * It's the other 5% of cases that are interesting and you want to spend most of your time on - not the boring 95%!
 * Similarly, the repetition between server-side and client-side validation is tedious
 * You need to be careful when printing out the HTML to ensure there is no possibility of HTML injection (i.e. you need to use `HttpUtility.HtmlEncode()` (ASP.NET), `HTMLEditFormat` (ColdFusion), `htmlentities` (PHP), etc. when printing out all variables
@@ -42,7 +42,7 @@ ASP.NET MVC covers most of the pain points with building HTML forms that were de
 * The support for all of the scenarios around handling when a field is required or not required and when to show an empty/default option are not adequately covered for (even though it's something that comes up a lot)
 
 ## Flexibility
-We've mentioned it a few times in this post, but the 5% of cases where you need to break the mould and do something a bit different is a really important consideration. All to often people use forms solutions that are over-generalised and over-architected and you always come across situations where it doesn't quite fit and then you have to abandon the whole library for a particular form because of that.
+We've mentioned it a few times in this post, but the 5% of cases where you need to break the mould and do something a bit different is a really important consideration. All too often people use forms solutions that are over-generalised and over-architected and you always come across situations where it doesn't quite fit and then you have to abandon the whole library for a particular form because of that.
 
 At that point you have two problems:
 
@@ -52,8 +52,16 @@ At that point you have two problems:
 When this happens this is a good indicator that whatever solution you are using goes too far. Ideally, forms libraries should accept that you can't cover all cases and make it easy to opt out of using the library in the middle of a form.
 
 ## Where does ChameleonForms fit in?
-todo: leverage and bridge the gap *boom*
+ChameleonForms was created to leverage the advantages of ASP.NET MVC while bridging the gap of the deficiencies described above. It's also designed to provide a lot of nice functionality on top that that.
 
+* ChameleonForms provides a first-class templating model that allows you to quickly and easily define new templates for your forms and swap them out
+* ChameleonForms encourages you to specify the structure of your form in a way that provides a lot of consistency within and across your forms
+* ChameleonForms encourages a minimum of repetition - most of the time you only need to specify the property of the field you are outputting and it will work out everything else (label, validation HTML, field type based on model metadata, etc.)
+* ChameleonForms gives you the flexibility to make tweaks to each field quickly, easily and consistently using a discoverable, fluent API
+* ChameleonForms has a lot of nice support in handling some of the things that are a pain in out-of-the-box ASP.NET MVC - binding and validation dates in different formats, showing enums as drop-down lists or lists of radio boxes, correctly handling multiple-select controls, correctly handling default options in drop-down lists and radio/checkbox lists
+* ChameleonForms deliberately doesn't provide a "magic" equivalent of `Html.EditorForModel` equivalent since we believe that you should be able to break out into HTML at any point in the form
+* ChameleonForms has an extensibility model that allows you to redefine and extend it at almost every level
+* ChameleonForms has a very comprehensive set of unit tests and UI-automation tests to give confidence that it has been produced to a high standard of quality and is unlikely to have regressions
 
 ## Display Templates
 One aspect that hasn't been covered, which is somewhat unique to ASP.NET MVC is Display Templates. This is one area that ChameleonForms doesn't (currently - see the backlog on Trello) cover in any way. This is actually a deliberate decision (to deprioritise that functionality) because we generally find that Display Templates aren't very useful - particularly with the terseness of Razor. Generally you will want more flexibility than Display Templates provide. If you find Display Templates useful and use them extensively then ChameleonForms might not be the right library for you (but we'd love to hear about your usecase so please submit an issue!).

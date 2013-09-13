@@ -41,16 +41,6 @@ ASP.NET MVC covers most of the pain points with building HTML forms that were de
 * It's difficult to switch output behaviour on a per-field basis e.g. what if you want a particular enum field to display as a list of radio buttons rather than a select list
 * The support for all of the scenarios around handling when a field is required or not required and when to show an empty/default option are not adequately covered for (even though it's something that comes up a lot)
 
-## Flexibility
-We've mentioned it a few times in this post, but the 5% of cases where you need to break the mould and do something a bit different is a really important consideration. All too often people use forms solutions that are over-generalised and over-architected and you always come across situations where it doesn't quite fit and then you have to abandon the whole library for a particular form because of that.
-
-At that point you have two problems:
-
-* You have inconsistencies in the codebase (making understandability and maintainability harder)
-* You have whole forms that duplicate the boilerplate template
-
-When this happens this is a good indicator that whatever solution you are using goes too far. Ideally, forms libraries should accept that you can't cover all cases and make it easy to opt out of using the library in the middle of a form.
-
 ## Where does ChameleonForms fit in?
 ChameleonForms was created to leverage the advantages of ASP.NET MVC while bridging the gap of the deficiencies described above. It's also designed to provide a lot of nice functionality on top that that.
 
@@ -63,6 +53,16 @@ ChameleonForms:
 * Deliberately doesn't provide a "magic" equivalent of `Html.EditorForModel` equivalent since we believe that you should be able to break out into HTML at any point in the form
 * Has an extensibility model that allows you to redefine and extend it at almost every level
 * Has a very comprehensive set of unit tests and UI-automation tests to give confidence that it has been produced to a high standard of quality and is unlikely to have regressions
+
+## Flexibility
+We've mentioned it a few times in this post, but the 5% of cases where you need to break the mould and do something a bit different is a really important consideration. All too often people use forms solutions that are over-generalised and over-architected and you always come across situations where it doesn't quite fit and then you have to abandon the whole library for a particular form because of that.
+
+At that point you have two problems:
+
+* You have inconsistencies in the codebase (making understandability and maintainability harder)
+* You have whole forms that duplicate the boilerplate template
+
+When this happens this is a good indicator that whatever solution you are using goes too far. Ideally, forms libraries should accept that you can't cover all cases and make it easy to opt out of using the library in the middle of a form.
 
 ## Display Templates
 One aspect that hasn't been covered, which is somewhat unique to ASP.NET MVC is Display Templates. This is one area that ChameleonForms doesn't (currently - see the backlog on Trello) cover in any way. This is actually a deliberate decision (to deprioritise that functionality) because we generally find that Display Templates aren't very useful - particularly with the terseness of Razor. Generally you will want more flexibility than Display Templates provide. If you find Display Templates useful and use them extensively then ChameleonForms might not be the right library for you (but we'd love to hear about your usecase so please submit an issue!).

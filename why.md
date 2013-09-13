@@ -45,18 +45,18 @@ ASP.NET MVC covers most of the pain points with building HTML forms that were de
 ChameleonForms was created to leverage the advantages of ASP.NET MVC while bridging the gap of the deficiencies described above. It's also designed to provide a lot of nice functionality on top that that.
 
 ChameleonForms:
-* Provides a first-class templating model that allows you to quickly and easily define new templates for your forms and swap them out
-* Encourages you to specify the structure of your form in a way that provides a lot of consistency within and across your forms
-* Encourages a minimum of repetition - most of the time you only need to specify the property of the field you are outputting and it will work out everything else (label, validation HTML, field type based on model metadata, etc.)
-* Gives you the flexibility to make tweaks to each field quickly, easily and consistently using a discoverable, fluent API
-* Has a lot of nice support in handling some of the things that are a pain in out-of-the-box ASP.NET MVC:
+* Provides a first-class templating model that allows you to **quickly and easily define new form templates and swap them out**
+* Encourages you to specify the structure of your form in a way that provides a lot of **consistency within and across your forms**
+* Encourages a **minimum of repetition** - most of the time you only need to specify the property of the field you are outputting and it will work out everything else (label, validation HTML, field type based on model metadata, etc.)
+* Gives you the flexibility to **make tweaks to each field quickly, easily and consistently** using a discoverable, fluent API
+* Has a lot of nice support in **handling some of the things that are a pain in out-of-the-box ASP.NET MVC**:
     * binding and validation dates in different formats
     * showing enums as drop-down lists or lists of radio boxes
     * correctly handling multiple-select controls
     * correctly handling default options in drop-down lists and radio/checkbox lists
 * Deliberately doesn't provide a "magic" equivalent of `Html.EditorForModel` equivalent since we believe that you should be able to break out into HTML at any point in the form
-* Has an extensibility model that allows you to redefine and extend it at almost every level
-* Has a very comprehensive set of unit tests and UI-automation tests to give confidence that it has been produced to a high standard of quality and is unlikely to have regressions
+* Has an extensibility model that allows you to **redefine and extend it at almost every level**
+* Has a very **comprehensive set of unit tests and UI-automation tests** to give confidence that it has been produced to a high standard of quality and is unlikely to have regressions
 
 ## Flexibility
 We've mentioned it a few times in this post, but the 5% of cases where you need to break the mould and do something a bit different is a really important consideration. All too often people use forms solutions that are over-generalised and over-architected and you always come across situations where it doesn't quite fit and then you have to abandon the whole library for a particular form because of that.

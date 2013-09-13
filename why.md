@@ -42,7 +42,7 @@ ASP.NET MVC covers most of the pain points with building HTML forms that were de
 * The support for all of the scenarios around handling when a field is required or not required and when to show an empty/default option are not adequately covered for (even though it's something that comes up a lot)
 
 ## Where does ChameleonForms fit in?
-ChameleonForms was created to leverage the advantages of ASP.NET MVC while bridging the gap of the deficiencies described above. It's also designed to provide a lot of nice functionality on top that that.
+ChameleonForms was created to leverage the advantages of ASP.NET MVC while bridging the gap of the deficiencies described above. It's also designed to provide a lot of nice functionality to help make form development *better*.
 
 ChameleonForms:
 * Provides a first-class templating model that allows you to **quickly and easily define new form templates and swap them out**

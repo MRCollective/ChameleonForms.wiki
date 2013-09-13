@@ -33,7 +33,7 @@ ASP.NET MVC covers most of the pain points with building HTML forms that were de
 * If you are using `Html.EditorForModel`
     * You have little flexibility to account for the 5% of cases (let alone any little tweaks you want to make to fields that can't be accommodated with the attributes that Editor Templates know about - e.g. hints, html attributes, multiple fields appearing together, etc.)
     * You will have inconsistencies across the site if you sometimes use `Html.EditorForModel` annd sometimes don't - this makes the site harder to understand and maintain for new developers and makes it harder to consistently apply changes to your templates
-    * you need to create a confusing editor template with reflection in it to change the default form template (but at least you can specify it in one place making it easier to modify consistently across your application when your template changes)
+    * You need to create a [confusing editor template with reflection in it](http://bradwilson.typepad.com/blog/2009/10/aspnet-mvc-2-templates-part-3-default-templates.html) to change the default form template (but at least you can specify it in one place making it easier to modify consistently across your application when your template changes)
 * If you are not using `Html.EditorForModel` (i.e. you specify each field individually)
     * It's possible to incorrectly link the wrong property for the label for a field (e.g. a copy-paste error) - usually it should be picked up though since the label text will also not match
     * You need to repeat the template boilerplate both within and across your forms (if using `Html.EditorFor` or `Html.TextBoxFor` etc.), or you are required to create a new control for every type of property you are using (if using the [master template technique](http://bradwilson.typepad.com/blog/2009/10/aspnet-mvc-2-templates-part-5-master-page-templates.html))
@@ -42,9 +42,18 @@ ASP.NET MVC covers most of the pain points with building HTML forms that were de
 * The support for all of the scenarios around handling when a field is required or not required and when to show an empty/default option are not adequately covered for (even though it's something that comes up a lot)
 
 ## Flexibility
+We've mentioned it a few times in this post, but the 5% of cases where you need to break the mould and do something a bit different is a really important consideration. All to often people use forms solutions that are over-generalised and over-architected and you always come across situations where it doesn't quite fit and then you have to abandon the whole library for a particular form because of that.
 
-todo: At the same time, there are often situations where you need some slightly different field layouts that require different HTML and automated solutions often lack flexibility to facilitate this. Often in these situations it’s easier to break out into a more manual approach (depending on the flexibility of the solution, sometimes you might need to do the whole form manually!). This is a good indicator that whatever solution you are using goes too far and you should be looking elsewhere.
+At that point you have two problems:
+
+* You have inconsistencies in the codebase (making understandability and maintainability harder)
+* You have whole forms that duplicate the boilerplate template
+
+When this happens this is a good indicator that whatever solution you are using goes too far. Ideally, forms libraries should accept that you can't cover all cases and make it easy to opt out of using the library in the middle of a form.
+
+## Where does ChameleonForms fit in?
+todo: leverage and bridge the gap *boom*
+
 
 ## Display Templates
-
-todo
+One aspect that hasn't been covered, which is somewhat unique to ASP.NET MVC is Display Templates. This is one area that ChameleonForms doesn't (currently - see the backlog on Trello) cover in any way. This is actually a deliberate decision (to deprioritise that functionality) because we generally find that Display Templates aren't very useful - particularly with the terseness of Razor. Generally you will want more flexibility than Display Templates provide. If you find Display Templates useful and use them extensively then ChameleonForms might not be the right library for you (but we'd love to hear about your usecase so please submit an issue!).

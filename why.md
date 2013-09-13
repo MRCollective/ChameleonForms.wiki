@@ -54,7 +54,7 @@ ChameleonForms:
     * showing enums as drop-down lists or lists of radio boxes
     * correctly handling multiple-select controls
     * correctly handling default options in drop-down lists and radio/checkbox lists
-* Deliberately doesn't provide a "magic" equivalent of `Html.EditorForModel` equivalent since we believe that you should be able to break out into HTML at any point in the form
+* Deliberately doesn't provide a "magic" equivalent of `Html.EditorForModel` equivalent since we believe that you should be able to **break out into HTML at any point in the form**
 * Has an extensibility model that allows you to **redefine and extend it at almost every level**
 * Has a very **comprehensive set of unit tests and UI-automation tests** to give confidence that it has been produced to a high standard of quality and is unlikely to have regressions
 

@@ -59,7 +59,7 @@ ChameleonForms:
 * Has a very **comprehensive set of unit tests and UI-automation tests** to give confidence that it has been produced to a high standard of quality and is unlikely to have regressions
 
 ## Flexibility
-We've mentioned it a few times in this post, but the 5% of cases where you need to break the mould and do something a bit different is a really important consideration. All too often people use forms solutions that are over-generalised and over-architected and you always come across situations where it doesn't quite fit and then you have to abandon the whole library for a particular form because of that.
+We've mentioned it a few times in this post, but the 5% of cases where you need to break the mould and do something a bit different is a really important consideration. All too often people use forms solutions that are over-generalised and over-architected; this will *always* lead to situations where it doesn't quite fit and you have to abandon the whole library for a particular form.
 
 At that point you have two problems:
 

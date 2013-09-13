@@ -27,7 +27,7 @@ So what does a ChameleonForms form look like? Here is a (very) basic example:
 ```
 
 ## Philosophy
-* [Why is ChameleonForms needed](why) - A rant about building forms and why ChameleonForms removes a lot of the pain
+* [Why is ChameleonForms needed](/wiki/why) - A rant about building forms and why ChameleonForms removes a lot of the pain
 
 ## Basic usage
 * [Getting started](getting-started) - What does ChameleonForms do for me? How are ChameleonForms forms structured? What terminology is used in ChameleonForms? Namespaces in `Views\web.config`.

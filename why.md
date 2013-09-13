@@ -1,6 +1,6 @@
 # Why is ChameleonForms needed?
 
-As fair warning, part of this post is a rant.
+[tl;dr](https://github.com/MRCollective/ChameleonForms/wiki/why#where-does-chameleonforms-fit-in)
 
 ## The core problems with HTML form development
 

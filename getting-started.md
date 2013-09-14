@@ -29,9 +29,9 @@ The Form Components that come with ChameleonForms out of the box are:
 
 ### Message
 
-At any point in the form you can create a message - a message consists of a type as well as a heading and inside of the message you can add any content you like, but ChameleonForms gives you the option of easily specifying Message Paragraph's - the HTML for which is defined in your form template.
+At any point in the form you can create a Message component - a Message always has a type as well as a heading and inside of the message you can add any content you like, but ChameleonForms gives you the option of easily specifying Message Paragraph's - the HTML for which is defined in your form template.
 
-![Messages have a Heading and any number of Paragraphs](message.png)
+![Message components have a Heading and any number of Paragraphs](message.png)
 
 The message types available are:
 
@@ -42,6 +42,16 @@ The message types available are:
 * Warning - Warning message
 
 You can output different HTML in your form template depending on the type of message (e.g. different class or completely different HTML structure).
+
+### Section
+
+### Field
+
+### Navigation
+
+A Navigation component will usually be placed at the end of the form (although there is nothing stopping you placing it elsewhere or even multiple times on the form - e.g. top and bottom). The Navigation component allows you to easily create Submit buttons, Reset buttons and normal Buttons.
+
+![Navigation components can have Submit buttons, Reset buttons and normal Buttons](navigation.png)
 
 ## What terminology is used in ChameleonForms?
 

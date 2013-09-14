@@ -2,7 +2,7 @@
 
 ## What does ChameleonForms do for me?
 
-Chameleon Forms provides an object hierarchy that allows you to declaratively specify the structure of your form. From there there are a number of things that happen:
+Chameleon Forms provides an object hierarchy that allows you to declaratively specify the structure of your form. From there:
 
 * It will output the boilerplate template of your form by way of a form template
 * It will discern a number of defaults about each field based on inspecting the model metadata for each property

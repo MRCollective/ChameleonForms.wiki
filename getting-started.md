@@ -65,22 +65,25 @@ A Navigation component will usually be placed at the end of the form (although t
 
 Some of the terminology around the structure of ChameleonForms forms are defined above, but following is a more comprehensive list of terms that the library uses:
 
-* Form - todo
-* Form Component - todo
-* Heading - todo
-* Message - todo
-* Message Paragraph - todo
-* Section - todo
-* Field - todo
-* Navigation - todo
-* Navigation Submit - todo
-* Navigation Reset - todo
-* Navigation Button - todo
-* Field Configuration - todo
-* Field Generator - todo
-* Field Generator Handler - todo
-* Form Template - todo
-* HTML Attributes - todo
+* Form - The container of a single form
+* Form Component - Some sort of container nested within a Form
+* Heading - A title given to a Form Component (not all Form Components have one though)
+* Message - A message to show the user
+* Message Paragraph - A discrete part of a message to show the user
+* Section - A grouping for a set of Fields
+* Field - A single data collection unit
+* Field Element - The HTML that makes up a control to accept data from the user
+* Field Label - Text that describes a Field Element to a user (and is linked to a Field Element)
+* Field Validation HTML - Markup that acts as a placeholder to display any validation messages for a particular Field Element
+* Field Configuration - The configuration for a particular Field, Field Element and/or Field Label
+* Navigation - A grouping for a set of Navigation elements
+* Navigation Submit - A button that will submit the form
+* Navigation Reset - A button that will reset the form to it's initial state
+* Navigation Button - A button that has a user-defined behaviour
+* Field Generator - A class that generates HTML for a single Field
+* Field Generator Handler - A class that generates HTML for a particular type of Field Element
+* Form Template - A class that defines the HTML boilerplate to render Forms, Form Components, Fields and Navigation elements
+* HTML Attributes - A class that defines a set of HTML attributes to apply to a HTML element
 
 ## How do I create a ChameleonForm?
 

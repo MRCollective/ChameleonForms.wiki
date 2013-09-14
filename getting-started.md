@@ -17,9 +17,31 @@ There is a general structure that ChameleonForms encourages with the out-of-the-
 
 ### Form
 
-At the top level is the form - a form can have any number of form sections underneath it.
+At the top level is the Form - a form can have any number of Form Components underneath it.
 
 ![Form contains any number of Form Components](form.png)
+
+The Form Components that come with ChameleonForms out of the box are:
+
+* Message
+* Section
+* Navigation
+
+### Message
+
+At any point in the form you can create a message - a message consists of a type as well as a heading and inside of the message you can add any content you like, but ChameleonForms gives you the option of easily specifying Message Paragraph's - the HTML for which is defined in your form template.
+
+![Messages have a Heading and any number of Paragraphs](message.png)
+
+The message types available are:
+
+* Action - User action required
+* Success - Action successful
+* Failure - Action failed
+* Information - Informational message
+* Warning - Warning message
+
+You can output different HTML in your form template depending on the type of message (e.g. different class or completely different HTML structure).
 
 ## What terminology is used in ChameleonForms?
 

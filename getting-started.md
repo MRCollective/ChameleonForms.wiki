@@ -13,9 +13,13 @@ It makes use of convention over configuration, `using` statements and an opinion
 
 ## How are ChameleonForms forms structured?
 
-There is a general structure that ChameleonForms encourages with the out-of-the-box setup that can be described with the following diagram:
+There is a general structure that ChameleonForms encourages with the out-of-the-box setup that can be described by the following diagrams. In reality you can use any structure you like and you can break out into plain old HTML any time you need to, but this explains the default structure that ChameleonForms empowers you to specify by default.
 
+### Form
 
+At the top level is the form - a form can have any number of form sections underneath it.
+
+![Form contains any number of Form Components](form.png)
 
 ## What terminology is used in ChameleonForms?
 

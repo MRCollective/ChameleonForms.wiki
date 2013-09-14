@@ -29,7 +29,7 @@ The Form Components that come with ChameleonForms out of the box are:
 
 ### Message
 
-At any point in the form you can create a Message component - a Message always has a type as well as a heading and inside of the message you can add any content you like, but ChameleonForms gives you the option of easily specifying Message Paragraph's - the HTML for which is defined in your form template.
+At any point in the form you can create a Message component - a Message always has a type as well as a Heading and inside of the message you can add any content you like, but ChameleonForms gives you the option of easily specifying Message Paragraph's - the HTML for which is defined in your form template.
 
 ![Message components have a Heading and any number of Paragraphs](message.png)
 
@@ -45,7 +45,15 @@ You can output different HTML in your form template depending on the type of mes
 
 ### Section
 
+A Section component holds a set of Fields (see below for definition of Field) or nested sections (to no more than one level deep). A Section will start with a Heading. The default form template that comes with Chameleon Forms defines a top-level section as a `fieldset`.
+
+![Section components have a Heading followed by any number of Fields or single level deep nested Sections](section.png)
+
 ### Field
+
+A Field is a single data collection unit within a Section and comprises of an Element, a Label, Validation HTML and a Field Configuration.
+
+Fields can have other Fields nested within them (to one level deep).
 
 ### Navigation
 

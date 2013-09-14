@@ -27,10 +27,10 @@ The Form Components that come with ChameleonForms out of the box are:
 * Section
 * Navigation
 
-To create a form simply use the `BeginChameleonForms` extension method off of the Html helper:
+To create a Form simply use the `BeginChameleonForms` extension method off of the Html helper:
 
 ```c#
-using (var f = Html.BeginChameleonForm()) {
+@using (var f = Html.BeginChameleonForm()) {
     @* The form ... *@
 }
 ```
@@ -51,7 +51,7 @@ The message types available are:
 
 You can output different HTML in your form template depending on the type of message (e.g. different class or completely different HTML structure).
 
-To create a message simply use the `BeginMessage` extension method off of the Form object:
+To create a Message simply use the `BeginMessage` extension method off of the Form object:
 
 ```c#
 using (var m = f.BeginMessage(MessageType.Success, "Submission successful")) {
@@ -66,11 +66,31 @@ A Section component holds a set of Fields (see below for definition of Field) or
 
 ![Section components have a Heading followed by any number of Fields or single level deep nested Sections](section.png)
 
+To create a Section simply use the `BeginSection` extension method off of the Form object (or off of the Section object to create a nested one):
+
+```c#
+using (var s = f.BeginSection("Basic information")) {
+    using (var ss = s.BeginSection("Nested section")) {
+        @* Fields... *@
+    }
+    @* Fields... *@
+}
+```
+
 ### Field
 
 A Field is a single data collection unit within a Section and comprises of an Element, a Label, Validation HTML and a Field Configuration.
 
 Fields can have other Fields nested within them (to one level deep).
+
+To create a Field simply use the `FieldFor` extension method off of the Section object or the `BeginFieldFor` extension method off of the Section object to start a Field with nested Fields:
+
+```c#
+@s.FieldFor(m => m.SomeField).FieldConfigurationMethodsCanBeChainedOffOfTheEnd()
+using (var ff = s.BeginFieldFor(m => m.AnotherField, f => f.FieldConfigurationMethodsCanBeChainedHere()) {
+    @ff.FieldFor(m => m.ChildField)
+}
+```
 
 ### Navigation
 

@@ -142,7 +142,7 @@ Some of the terminology around the structure of ChameleonForms forms are defined
 
 A lot of the functionality in ChameleonForms is exposed as extension methods to allow flexibility for people to define their own extension methods and extend the default behaviour of ChameleonForms. This has the downside that a lot of the functionality of ChameleonForms isn't discoverable unless you have `using` statements for the correct namespaces in your page. Having to remember to add these to each page is tedious, repetitive and not discoverable.
 
-To overcome this problem, ChameleonForms will by default look for a `Views\web.config` file and apply an XML transformation to add the following namespaces so they are available automatically from every page in your application:
+To overcome this problem, ChameleonForms will (when installed via NuGet) look for a `Views\web.config` file and apply an XML transformation to add the following namespaces so they are available automatically from every page in your application:
 
 * `ChameleonForms`
 * `ChameleonForms.Component`

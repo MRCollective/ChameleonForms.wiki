@@ -27,6 +27,14 @@ The Form Components that come with ChameleonForms out of the box are:
 * Section
 * Navigation
 
+To create a form simply use the `BeginChameleonForms` extension method off of the Html helper:
+
+```c#
+using (var f = Html.BeginChameleonForm()) {
+    @* The form ... *@
+}
+```
+
 ### Message
 
 At any point in the form you can create a Message component - a Message always has a type as well as a Heading and inside of the message you can add any content you like, but ChameleonForms gives you the option of easily specifying Message Paragraph's - the HTML for which is defined in your form template.
@@ -42,6 +50,15 @@ The message types available are:
 * Warning - Warning message
 
 You can output different HTML in your form template depending on the type of message (e.g. different class or completely different HTML structure).
+
+To create a message simply use the `BeginMessage` extension method off of the Form object:
+
+```c#
+using (var m = f.BeginMessage(MessageType.Success, "Submission successful")) {
+    @m.Paragraph("Some sort of success message")
+    @* Other Paragraph's or any HTML at all really ... *@
+}
+```
 
 ### Section
 
@@ -84,8 +101,6 @@ Some of the terminology around the structure of ChameleonForms forms are defined
 * Field Generator Handler - A class that generates HTML for a particular type of Field Element
 * Form Template - A class that defines the HTML boilerplate to render Forms, Form Components, Fields and Navigation elements
 * HTML Attributes - A class that defines a set of HTML attributes to apply to a HTML element
-
-## How do I create a ChameleonForm?
 
 ## Namespaces in Views/web.config
 

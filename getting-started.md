@@ -104,6 +104,16 @@ A Navigation component will usually be placed at the end of the form (although t
 
 ![Navigation components can have Submit buttons, Reset buttons and normal Buttons](navigation.png)
 
+To create a Navigation simply use the `BeginNavigation` extension method off of the Form object:
+
+```c#
+using (var n = f.BeginNavigation()) {
+    @n.Submit("Submit").ChainHtmlAttributesOffOfTheEnd()
+    @n.Reset("Reset").ChainHtmlAttributesOffOfTheEnd()
+    @n.Button("A button").ChainHtmlAttributesOffOfTheEnd()
+}
+```
+
 ## What terminology is used in ChameleonForms?
 
 Some of the terminology around the structure of ChameleonForms forms are defined above, but following is a more comprehensive list of terms that the library uses:

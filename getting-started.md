@@ -17,9 +17,9 @@ There is a general structure that ChameleonForms encourages with the out-of-the-
 
 ### Form
 
-At the top level is the Form - a form can have any number of Form Components underneath it.
+At the top level is the Form - a form can have any number of Form Components underneath it. Furthermore, at any point if you don't want to have to specify fields via a section you can define fields directly within a Form (using the Field Element, the Field Label and the Field Validation HTML).
 
-![Form contains any number of Form Components](form.png)
+![Form contains any number of Form Components, Field Elements, Field Labels and Field Validation HTML](form.png)
 
 The Form Components that come with ChameleonForms out of the box are:
 
@@ -44,6 +44,25 @@ The message types available are:
 You can output different HTML in your form template depending on the type of message (e.g. different class or completely different HTML structure).
 
 ## What terminology is used in ChameleonForms?
+
+Some of the terminology around the structure of ChameleonForms forms are defined above, but following is a more comprehensive list of terms that the library uses:
+
+* Form - todo
+* Form Component - todo
+* Heading - todo
+* Message - todo
+* Message Paragraph - todo
+* Section - todo
+* Field - todo
+* Navigation - todo
+* Navigation Submit - todo
+* Navigation Reset - todo
+* Navigation Button - todo
+* Field Configuration - todo
+* Field Generator - todo
+* Field Generator Handler - todo
+* Form Template - todo
+* HTML Attributes - todo
 
 ## How do I create a ChameleonForm?
 

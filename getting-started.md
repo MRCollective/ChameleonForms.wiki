@@ -35,6 +35,12 @@ To create a Form simply use the `BeginChameleonForms` extension method off of th
 }
 ```
 
+Random Field Elements, Field Labels and Field Validation HTML that don't fit in to a Section (see below) can be output from the Form object like so:
+
+```c#
+<p>@f.LabelFor(m => m.SomeCheckbox).Label("Hello!") @f.FieldFor(m => m.SomeCheckbox) @f.ValidationMessageFor(m => m.SomeCheckbox)</p>
+```
+
 ### Message
 
 At any point in the form you can create a Message component - a Message always has a type as well as a Heading and inside of the message you can add any content you like, but ChameleonForms gives you the option of easily specifying Message Paragraph's - the HTML for which is defined in your form template.
@@ -87,7 +93,7 @@ To create a Field simply use the `FieldFor` extension method off of the Section 
 
 ```c#
 @s.FieldFor(m => m.SomeField).FieldConfigurationMethodsCanBeChainedOffOfTheEnd()
-using (var ff = s.BeginFieldFor(m => m.AnotherField, f => f.FieldConfigurationMethodsCanBeChainedHere()) {
+using (var ff = s.BeginFieldFor(m => m.AnotherField, Field.Configure().FieldConfigurationMethodsCanBeChainedHere()) {
     @ff.FieldFor(m => m.ChildField)
 }
 ```

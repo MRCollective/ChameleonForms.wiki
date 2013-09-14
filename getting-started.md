@@ -1,0 +1,24 @@
+# Getting Started with Chameleon Forms
+
+## What does ChameleonForms do for me?
+
+Chameleon Forms provides an object hierarchy that allows you to declaratively specify the structure of your form. From there there are a number of things that happen:
+
+* It will output the boilerplate template of your form by way of a form template
+* It will discern a number of defaults about each field based on inspecting the model metadata for each property
+* It will allow you to tweak individual fields by chaining methods using the fluent api off of each field (and some other elements such as submit buttons) declaration
+* If gives you the freedom to break out into HTML/Razor anywhere in the form when the template / built-in structures don't meet your needs
+
+It makes use of convention over configuration, `using` statements and an opinionated structure (that is easy enough to opt out of or create your own structure if you like) to make each form consistent and demonstrating a minimum of repetition.
+
+## How are ChameleonForms forms structured?
+
+There is a general structure that ChameleonForms encourages with the out-of-the-box setup that can be described with the following diagram:
+
+
+
+## What terminology is used in ChameleonForms?
+
+## How do I create a ChameleonForm?
+
+## Namespaces in Views/web.config

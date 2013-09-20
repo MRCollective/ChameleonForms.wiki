@@ -11,6 +11,59 @@ Chameleon Forms provides an object hierarchy that allows you to declaratively sp
 
 It makes use of convention over configuration, `using` statements and an opinionated structure (that is easy enough to opt out of or create your own structure if you like) to make each form consistent and demonstrating a minimum of repetition.
 
+## Show me a basic ChameleonForms example next to it's ASP.NET MVC counterpart!
+
+Say you had the following view model:
+
+```c#
+    public class BasicViewModel
+    {
+        [Required]
+        public string RequiredString { get; set; }
+
+        public SomeEnum SomeEnum { get; set; }
+
+        public bool SomeCheckbox { get; set; }
+    }
+```
+
+And assuming for a moment you used definition lists to wrap your HTML fields then you might end up with something like this in your Razor view:
+
+```html
+@using (Html.BeginForm())
+{
+    <fieldset>
+        <legend>A form</legend>
+        <dl>
+            <dt>@Html.LabelFor(m => m.RequiredString, "Some string")</dt>
+            <dd>@Html.TextBoxFor(m => m.RequiredString) @Html.ValidationMessageFor(m => m.RequiredString)</dd>
+            <dt>@Html.LabelFor(m => m.SomeEnum)</dt>
+            <dd>@Html.DropDownListFor(m => m.SomeEnum, Enum.GetNames(typeof(SomeEnum)).Select(x => new SelectListItem {Text = ((SomeEnum)Enum.Parse(typeof(SomeEnum), x)).Humanize(), Value = x})) @Html.ValidationMessageFor(m => m.SomeEnum)</dd>
+            <dt>@Html.LabelFor(m => m.SomeCheckbox)</dt>
+            <dd>@Html.CheckBoxFor(m => m.SomeCheckbox) @Html.LabelFor(m => m.SomeCheckbox, "Are you sure?") @Html.ValidationMessageFor(m => m.SomeCheckbox)</dd>
+        </dl>
+    </fieldset>
+    <div class="form_navigation">
+        <input type="submit" value="Submit" />
+    </div>
+}
+```
+
+The equivalent of this form with out-of-the-box ChameleonForms functionality is:
+
+```c#
+@using (var f = Html.BeginChameleonForm()) {
+    using (var s = f.BeginSection("A form")) {
+        @s.FieldFor(m => m.RequiredString).Label("Some string")
+        @s.FieldFor(m => m.SomeEnum)
+        @s.FieldFor(m => m.SomeCheckbox).InlineLabel("Are you sure?")
+    }
+    using (var n = f.BeginNavigation()) {
+        @n.Submit("Submit")
+    }
+}
+```
+
 ## How are ChameleonForms forms structured?
 
 There is a general structure that ChameleonForms encourages with the out-of-the-box setup that can be described by the following diagrams. In reality you can use any structure you like and you can break out into plain old HTML any time you need to, but this explains the default structure that ChameleonForms empowers you to specify by default.

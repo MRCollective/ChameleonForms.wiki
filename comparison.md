@@ -80,14 +80,19 @@ Taking the example of the Form Section to ask the user to enter their details as
 
 ```html
     <fieldset>
-        <legend>Your details</legend>
+        <legend>Account details</legend>
         <dl>
-            <dt>@Html.LabelFor(m => m.FirstName) <em class="required">*</em></dt>
-            <dd>@Html.TextBoxFor(m => m.FirstName) @Html.ValidationMessageFor(m => m.FirstName)</dd>
-            <dt>@Html.LabelFor(m => m.LastName) <em class="required">*</em></dt>
-            <dd>@Html.TextBoxFor(m => m.LastName) @Html.ValidationMessageFor(m => m.LastName)</dd>
-            <dt>@Html.LabelFor(m => m.DateOfBirth) <em class="required">*</em></dt>
-            <dd>@Html.TextBoxFor(m => m.DateOfBirth, new{data_val_format = "d/M/yyyy"})<div class="hint">DD/MM/YYYY</div> @Html.ValidationMessageFor(m => m.DateOfBirth)</dd>
+            <dt>@Html.LabelFor(m => m.EmailAddress) <em class="required">*</em></dt>
+            <dd>@Html.TextBoxFor(m => m.EmailAddress)<div class="hint">An email will be sent to this address to confirm you own it</div> @Html.ValidationMessageFor(m => m.EmailAddress)</dd>
+            <dt>@Html.LabelFor(m => m.Password) <em class="required">*</em></dt>
+            <dd>@Html.PasswordFor(m => m.Password) @Html.ValidationMessageFor(m => m.Password)</dd>
+            <dt>@Html.LabelFor(m => m.MembershipType) <em class="required">*</em></dt>
+            <dd>@Html.DropDownListFor(m => m.MembershipType,
+                    Enum.GetValues(typeof(ComparisonController.MembershipType))
+                        .Cast<object>()
+                        .Select(m => new SelectListItem{Text = ((ComparisonController.MembershipType)m).Humanize(), Value = m.ToString()})
+                ) @Html.ValidationMessageFor(m => m.MembershipType)
+            </dd>
         </dl>
     </fieldset>
 ```
@@ -95,22 +100,22 @@ Taking the example of the Form Section to ask the user to enter their details as
 ### Editor Templates
 
 ```c#
-    using (Html.BeginSection("Your details"))
+    using (Html.BeginSection("Account details"))
     {
-        @Html.EditorFor(m => m.FirstName)
-        @Html.EditorFor(m => m.LastName)
-        @Html.EditorFor(m => m.DateOfBirth, new { hint = "DD/MM/YYYY"})
+        @Html.EditorFor(m => m.EmailAddress, new {hint = "An email will be sent to this address to confirm you own it"})
+        @Html.EditorFor(m => m.Password)
+        @Html.EditorFor(m => m.MembershipType)
     }
 ```
 
 ### ChameleonForms
 
 ```c#
-    using (var s = f.BeginSection("Your details"))
+    using (var s = f.BeginSection("Account details"))
     {
-        @s.FieldFor(m => m.FirstName)
-        @s.FieldFor(m => m.LastName)
-        @s.FieldFor(m => m.DateOfBirth).WithHint("DD/MM/YYYY")
+        @s.FieldFor(m => m.EmailAddress).WithHint("An email will be sent to this address to confirm you own it")
+        @s.FieldFor(m => m.Password)
+        @s.FieldFor(m => m.MembershipType)
     }
 ```
 
@@ -118,14 +123,15 @@ Taking the example of the Form Section to ask the user to enter their details as
 
 ```html
     <fieldset>
-        <legend>Your details</legend>
+        <legend>Account details</legend>
         <dl>
-            <dt><label for="FirstName">First name</label> <em class="required">*</em></dt>
-            <dd><input data-val="true" data-val-required="The First name field is required." id="FirstName" name="FirstName" type="text" value="" /> <span class="field-validation-valid" data-valmsg-for="FirstName" data-valmsg-replace="true"></span></dd>
-            <dt><label for="LastName">Last name</label> <em class="required">*</em></dt>
-            <dd><input data-val="true" data-val-required="The Last name field is required." id="LastName" name="LastName" type="text" value="" /> <span class="field-validation-valid" data-valmsg-for="LastName" data-valmsg-replace="true"></span></dd>
-            <dt><label for="DateOfBirth">Date of birth</label> <em class="required">*</em></dt>
-            <dd><input data-val="true" data-val-date="The field Date of birth must be a date." data-val-format="d/M/yyyy" data-val-required="The Date of birth field is required." id="DateOfBirth" name="DateOfBirth" type="text" value="" /><div class="hint">DD/MM/YYYY</div> <span class="field-validation-valid" data-valmsg-for="DateOfBirth" data-valmsg-replace="true"></span></dd>
+            <dt><label for="EmailAddress">Email address</label> <em class="required">*</em></dt>
+            <dd><input data-val="true" data-val-required="The Email address field is required." id="EmailAddress" name="EmailAddress" type="text" value="" /><div class="hint">An email will be sent to this address to confirm you own it</div> <span class="field-validation-valid" data-valmsg-for="EmailAddress" data-valmsg-replace="true"></span></dd>
+            <dt><label for="Password">Password</label> <em class="required">*</em></dt>
+            <dd><input data-val="true" data-val-required="The Password field is required." id="Password" name="Password" type="password" /> <span class="field-validation-valid" data-valmsg-for="Password" data-valmsg-replace="true"></span></dd>
+            <dt><label for="MembershipType">Membership type</label> <em class="required">*</em></dt>
+            <dd><select data-val="true" data-val-required="The Membership type field is required." id="MembershipType" name="MembershipType"><option value="Standard">Standard</option><option value="Bonze">Bonze</option><option value="Silver">Silver</option><option value="Gold">Gold</option><option value="Platinum">Platinum</option></select> <span class="field-validation-valid" data-valmsg-for="MembershipType" data-valmsg-replace="true"></span>
+            </dd>
         </dl>
     </fieldset>
 ```
@@ -133,7 +139,20 @@ Taking the example of the Form Section to ask the user to enter their details as
 Commentary
 ----------
 
-todo
+It's fair to say that there is an immediately discernible difference between the Html Helpers example and the other two and some more subtle differences between the other two.
+
+### Html Helpers
+
+When you are writing forms in this way you need to think about the HTML output of the form since you have to write so much of it - this means that when you need to change the HTML structure of your forms you have a big job ahead of you and have to rewrite large portions of your application.
+
+You also can't easily add conventions across your forms based on the type of field or data:
+* You have to explicitly specify the type of field you want (e.g. `Html.TextboxFor` vs `Html.PasswordFor` vs `Html.TextareaFor` etc.)
+* You have to manually add the required indicator
+* You have to manually specify the select list items for each drop-down
+
+You have to also specify the label, field and validation HTML separately and in the right order. It's easy to make copy/paste errors and not remember to update one of the lambda expressions.
+
+Overall, the form is harder to read / more cluttered, harder to maintain, slower to develop and easier to get wrong.
 
 Further comparison
 ------------------

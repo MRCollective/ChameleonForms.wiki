@@ -58,18 +58,18 @@ Example Form Structure
 The sample implementation of the form has been split up as follows:
 
 * Form
-  * Information Message
-    * Instructions to fill in the form to sign up for an account
-  * Form Section to enter details
-    * Fields for first name, last name and date of birth
-  * Form Section to enter account details
-    * Fields for email address, password, and drop down for membership type
-  * Form Section to enter additional details
-    * Field for homepage and text area for bio
-  * Action Message
-    * Link to terms and conditions and checkbox for user to confirm
-  * Navigation area
-    * Submit button
+    * Information Message
+        * Instructions to fill in the form to sign up for an account
+    * Form Section to enter details
+        * Fields for first name, last name and date of birth
+    * Form Section to enter account details
+        * Fields for email address, password, and drop down for membership type
+    * Form Section to enter additional details
+        * Field for homepage and text area for bio
+    * Action Message
+        * Link to terms and conditions and checkbox for user to confirm
+    * Navigation area
+        * Submit button
 
 In-depth comparison of details Form Section
 -------------------------------------------

@@ -44,7 +44,7 @@ Default usage
 In order to get an instance of a `Section<TModel, TTemplate>` you can use the `BeginSection` method on the Form, e.g.
 
 ```c#
-using (var s = f.BeginSection("Heading")) {
+using (var s = f.BeginSection("Title")) {
     @* Section fields go here *@
 }
 ```

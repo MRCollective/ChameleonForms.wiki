@@ -1,3 +1,6 @@
+Form
+====
+
 The Form is the root element of a ChameleonForms form; you create a form by instantiating an `IForm<TModel, TTemplate>` within a `using` block. The start and end of the `using` block will output the start and end HTML for the form and the inside of the using block will contain the form.
 
 The `IForm<TModel, TTemplate>` interface looks like this and is in the `ChameleonForms` namespace:

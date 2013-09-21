@@ -161,7 +161,7 @@ On first glance the syntax of the Editor Templates example and the ChameleonForm
 * The additional ad-hoc per-field configurations (e.g. adding a hint, adding a placeholder, etc.) are added via magic strings (adding them to an anonymous object is still a magic string in our books), which isn't type-safe and you don't get intellisense
     * e.g. `@Html.EditorFor(m => m.SomeField, new { hint = "hint..." })` vs `@s.FieldFor(m => m.SomeField).Hint("hint...")`
 * Furthermore, the additional configurations aren't able to be chained fluently, which we feel makes them much quicker / easier to write
-    * e.g. `@s.FieldFor(m => m.SomeField).Hint("A hint...").Placeholder("http://").AddClass("urlfield").Attr("data-something", "value")`
+    * e.g. `@s.FieldFor(m => m.SomeField).Hint("A hint...").Placeholder("http://").AddClass("urlfield")`
 * If you want an enum to show up as a drop-down you have to create an editor template for every enum in your application
     * ChameleonForms automatically output's an enum field as a dropdown
 * If you want to change from a drop-down to a list of radio buttons for a particular field then you will need to do it inline every time or add extra code to every editor template that you want to do it for (or provide some sort of parent editor template that all of them use)

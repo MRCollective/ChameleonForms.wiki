@@ -89,8 +89,8 @@ Taking the example of the Form Section to ask the user to enter account details 
             <dt>@Html.LabelFor(m => m.MembershipType) <em class="required">*</em></dt>
             <dd>@Html.DropDownListFor(m => m.MembershipType,
                     Enum.GetValues(typeof(ComparisonController.MembershipType))
-                        .Cast<object>()
-                        .Select(m => new SelectListItem{Text = ((ComparisonController.MembershipType)m).Humanize(), Value = m.ToString()})
+                        .Cast<ComparisonController.MembershipType>()
+                        .Select(m => new SelectListItem{Text = m.Humanize(), Value = m.ToString()})
                 ) @Html.ValidationMessageFor(m => m.MembershipType)
             </dd>
         </dl>
@@ -143,10 +143,10 @@ It's fair to say that there is an immediately discernible difference between the
 
 ### Html Helpers
 
-When you are writing forms in this way you need to think about the HTML output of the form since you have to write so much of it - this means that when you need to change the HTML structure of your forms you have a big job ahead of you and have to rewrite large portions of your application.
+When you are writing forms in this way you need to think about the HTML output of the form since you have to write so much of it; in contrast you are instead concentrating on the structure of the form for the other two examples. If you have consistent HTML for the forms in your site then we think this shift in mindset is an advantage and will lead to better thought-out forms that are easier to change. This also means that when you need to change the HTML structure of your forms you have a big job ahead of you and have to rewrite large portions of your application (and test every page thoroughly since it's so easy to make a mistake).
 
 You also can't easily add conventions across your forms based on the type of field or data:
-* You have to explicitly specify the type of field you want (e.g. `Html.TextboxFor` vs `Html.PasswordFor` vs `Html.TextareaFor` etc.)
+* You have to explicitly specify the type of field you want (e.g. `Html.TextBoxFor` vs `Html.PasswordFor` vs `Html.TextAreaFor` etc.)
 * You have to manually add the required indicator
 * You have to manually specify the select list items for each drop-down
 

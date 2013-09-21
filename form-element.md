@@ -1,0 +1,87 @@
+The Form is the root element of a ChameleonForms form; you create a form by instantiating an `IForm<TModel, TTemplate>` within a `using` block. The start and end of the `using` block will output the start and end HTML for the form and the inside of the using block will contain the form.
+
+The `IForm<TModel, TTemplate>` interface looks like this and is in the `ChameleonForms` namespace:
+
+```c#
+    /// <summary>
+    /// Interface for a Chameleon Form.
+    /// </summary>
+    /// <typeparam name="TModel">The view model type for the current view</typeparam>
+    /// <typeparam name="TTemplate">The type of HTML template render the form is using</typeparam>
+    public interface IForm<TModel, out TTemplate> : IDisposable where TTemplate : IFormTemplate
+    {
+        /// <summary>
+        /// The HTML helper for the current view.
+        /// </summary>
+        HtmlHelper<TModel> HtmlHelper { get; }
+        /// <summary>
+        /// The template renderer for the current view.
+        /// </summary>
+        TTemplate Template { get; }
+        /// <summary>
+        /// Writes a HTML String directly to the view's output.
+        /// </summary>
+        /// <param name="htmlString">The HTML to write to the view's output</param>
+        void Write(IHtmlString htmlString);
+
+        /// <summary>
+        /// The field generator for the given field.
+        /// </summary>
+        /// <param name="property">The property to return the field generator for</param>
+        IFieldGenerator GetFieldGenerator<T>(Expression<Func<TModel, T>> property);
+    }
+```
+
+ChameleonForms comes with a standard implementation of the `IForm<TModel, TTemplate>` interface that uses the `BeginForm` and `EndForm` methods in the template and returns an instance of the `DefaultFieldGenerator` when asked for a Field Generator.
+
+Default usage
+-------------
+
+In order to get an instance of an `IForm<TModel, TTemplate>` using the default form template (using definition lists) you can use the `BeginChameleonForm` extension method on the `HtmlHelper` that appears in MVC views, e.g.:
+
+```c#
+@using (var f = Html.BeginChameleonForm()) {
+    @* Form content goes here *@
+}
+```
+
+The `BeginChameleonForm` extension method looks like this:
+
+```c#
+        /// <summary>
+        /// Constructs a <see cref="Form{TModel,TTemplate}"/> object with the default Chameleon form template renderer.
+        /// </summary>
+        /// <example>
+        /// @using (var f = Html.BeginChameleonForm(...)) {
+        ///     ...
+        /// }
+        /// </example>
+        /// <typeparam name="TModel">The view model type for the current view</typeparam>
+        /// <param name="helper">The HTML Helper for the current view</param>
+        /// <param name="action">The action the form should submit to</param>
+        /// <param name="method">The HTTP method the form submission should use</param>
+        /// <param name="htmlAttributes">Any HTML attributes the form should use</param>
+        /// <param name="enctype">The encoding type the form submission should use</param>
+        /// <returns>A <see cref="Form{TModel,TTemplate}"/> object with an instance of the default form template renderer.</returns>
+        public static IForm<TModel, DefaultFormTemplate> BeginChameleonForm<TModel>(this HtmlHelper<TModel> helper, string action = "", FormMethod method = FormMethod.Post, HtmlAttributes htmlAttributes = null, EncType? enctype = null)
+        {
+            return new Form<TModel, DefaultFormTemplate>(helper, new DefaultFormTemplate(), action, method, htmlAttributes, enctype);
+        }
+```
+
+By default a self-submitting form that performs a HTTP post with the browser's default enctype is outputted, but you can change the submit location, HTTP verb, enctype and add any [HTML attributes you like](html-attributes) using the appropriate parameters.
+
+Default HTML
+------------
+
+### Begin HTML
+
+```html
+<form action="%action%" method="%method%" (enctype="%enctype%") (%htmlAttributes%)>
+```
+
+### End HTML
+
+```html
+</form>
+```

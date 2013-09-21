@@ -78,7 +78,7 @@ Taking the example of the Form Section to ask the user to enter their details as
 
 ### HTML Helpers
 
-```c#
+```html
     <fieldset>
         <legend>Your details</legend>
         <dl>

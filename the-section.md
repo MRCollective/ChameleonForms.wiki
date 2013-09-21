@@ -1,1 +1,147 @@
-v
+Section
+=======
+
+The Section is a grouping of a set of fields; you create a Section by instantiating a `Section<TModel, TTemplate>` within a `using` block. The start and end of the `using` block will output the start and end HTML for the Section and the inside of the `using` block will contain the Section fields.
+
+The `Section<TModel, TTemplate>` class looks like this and is in the `ChameleonForms.Component` namespace:
+
+```c#
+    /// <summary>
+    /// Wraps the output of a form section.
+    /// </summary>
+    /// <typeparam name="TModel">The view model type for the current view</typeparam>
+    /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
+    public class Section<TModel, TTemplate> : FormComponent<TModel, TTemplate> where TTemplate : IFormTemplate
+    {
+        /// <summary>
+        /// Creates a form section
+        /// </summary>
+        /// <param name="form">The form the message is being created in</param>
+        /// <param name="title">The title for the section</param>
+        /// <param name="nested">Whether the section is nested within another section</param>
+        /// <param name="leadingHtml">Any HTML to output at the start of the section</param>
+        /// <param name="htmlAttributes">Any HTML attributes to apply to the section container</param>
+        public Section(IForm<TModel, TTemplate> form, IHtmlString title, bool nested, IHtmlString leadingHtml = null, HtmlAttributes htmlAttributes = null) : base(form, false) {...}
+
+        /// <summary>
+        /// Outputs a field with passed in HTML.
+        /// </summary>
+        /// <param name="labelHtml">The HTML for the label part of the field</param>
+        /// <param name="elementHtml">The HTML for the field element part of the field</param>
+        /// <param name="validationHtml">The HTML for the validation markup part of the field</param>
+        /// <param name="metadata">Any field metadata</param>
+        /// <param name="isValid">Whether or not the field is valid</param>
+        /// <returns>A field configuration that can be used to output the field as well as configure it fluently</returns>
+        public IFieldConfiguration Field(IHtmlString labelHtml, IHtmlString elementHtml, IHtmlString validationHtml = null, ModelMetadata metadata = null, bool isValid = true) {...}
+    }
+```
+
+The start and end HTML of the Section are generated via the `BeginSection` and `EndSection` methods in the template (or `BeginNestedSection` and `EndNestedSection` if the Section is a child of another Section). The field HTML is generated via the `Field` method in the template.
+
+Default usage
+-------------
+
+In order to get an instance of a `Section<TModel, TTemplate>` you can use the `BeginSection` method on the Form, e.g.
+
+```c#
+using (var s = f.BeginSection("Heading")) {
+    @* Section fields go here *@
+}
+```
+
+The `BeginSection` extension method looks like this:
+
+```c#
+        /// <summary>
+        /// Creates a top-level form section.
+        /// </summary>
+        /// <example>
+        /// @using (var s = f.BeginSection("Section title")) {
+        ///     @s.FieldFor(m => m.FirstName)
+        /// }
+        /// </example>
+        /// <typeparam name="TModel">The view model type for the current view</typeparam>
+        /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
+        /// <param name="form">The form the section is being created in</param>
+        /// <param name="title">The title for the section</param>
+        /// <param name="leadingHtml">Any HTML to output at the start of the section</param>
+        /// <param name="htmlAttributes">Any HTML attributes to apply to the section container</param>
+        /// <returns>The form section</returns>
+        public static Section<TModel, TTemplate> BeginSection<TModel, TTemplate>(this IForm<TModel, TTemplate> form, string title, IHtmlString leadingHtml = null, HtmlAttributes htmlAttributes = null) where TTemplate : IFormTemplate
+        {
+            return new Section<TModel, TTemplate>(form, title.ToHtml(), false, leadingHtml, htmlAttributes);
+        }
+```
+
+From within a Section you can create [Fields](the-field) and you can also create nested sections using the `BeginSection` extension method off the Section:
+
+```c#
+using (var s = f.BeginSection("Title")) {
+    @* Fields... *@
+    using (var ss = s.BeginSection("Inner Title")) {
+        @* Fields... *@
+    }
+    @* Fields... *@
+}
+```
+
+The `BeginSection` extension method on Section looks like this:
+
+```c#
+        /// <summary>
+        /// Creates a nested form section.
+        /// </summary>
+        /// <example>
+        /// @using (var s = f.BeginSection("Section title")) {
+        ///     using (var ss = s.BeginSection("Nested section title")) {
+        ///         @ss.FieldFor(m => m.FirstName)
+        ///     }
+        /// }
+        /// </example>
+        /// <typeparam name="TModel">The view model type for the current view</typeparam>
+        /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
+        /// <param name="section">The section the section is being created under</param>
+        /// <param name="title">The title for the section</param>
+        /// <param name="leadingHtml">Any HTML to output at the start of the section</param>
+        /// <param name="htmlAttributes">Any HTML attributes to apply to the section container</param>
+        /// <returns>The nested form section</returns>
+        public static Section<TModel, TTemplate> BeginSection<TModel, TTemplate>(this Section<TModel, TTemplate> section, string title, IHtmlString leadingHtml = null, HtmlAttributes htmlAttributes = null) where TTemplate : IFormTemplate
+        {
+            return new Section<TModel, TTemplate>(section.Form, title.ToHtml(), true, leadingHtml, htmlAttributes);
+        }
+```
+
+Default HTML
+------------
+
+### Begin HTML
+
+```c#
+    <fieldset %htmlAttributes%>
+        <legend>%title%</legend>
+        %leadingHtml%
+        <dl>
+```
+
+### End HTML
+
+```c#
+        </dl>
+    </fieldset>
+```
+
+### Begin HTML (nested)
+
+```c#
+            <dt>%title%</dt>
+            <dd>
+                %leadingHtml%
+                <dl %htmlAttributes%>
+```
+
+### End HTML (nested)
+
+```c#
+                </dl>
+            </dd>
+```

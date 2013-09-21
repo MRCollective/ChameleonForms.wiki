@@ -35,7 +35,7 @@ So what does a ChameleonForms form look like? Here is a (very) basic example:
 * [Changing to Twitter Bootstrap template](wiki/bootstrap-template) - Changing from the default template to the Twitter Bootstrap template
 * [Automatically sentence case form labels](wiki/auto-sentence-case) - How to automatically sentence case your form labels without having to annotate them with `[DisplayName]` by adding a single line to `global.asax`
 * [Form](wiki/the-form) - How to output and configure the containing form
-* [Message](wiki/message) - How to output and configure a message
+* [Message](wiki/the-message) - How to output and configure a message
 * [Section](wiki/section) - How to output and configure a form section
 * [Navigation](wiki/navigation) - How to output and configure a form navigation area and add buttons to it
 * [Fields](wiki/full-fields) - How to output and configure both standalone and templated fields

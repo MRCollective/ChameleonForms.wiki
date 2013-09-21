@@ -3,10 +3,10 @@ Message
 
 The Message is a container to show a message to the user; you create a Message by instantiating a `Message<TModel, TTemplate>` within a `using` block. The start and end of the `using` block will output the start and end HTML for the Message and the inside of the `using` block will contain the Message content.
 
-The `Message<TModel, TTemplate>` class likes like this and is in the `ChameleonForms.Component` namespace:
+The `Message<TModel, TTemplate>` class looks like this and is in the `ChameleonForms.Component` namespace:
 
 ```c#
-/// <summary>
+    /// <summary>
     /// Wraps the output of a message to display to a user.
     /// </summary>
     /// <typeparam name="TModel">The view model type for the current view</typeparam>

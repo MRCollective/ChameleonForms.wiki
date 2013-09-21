@@ -171,8 +171,8 @@ There are two things that you do get with the Editor Templates that you don't cu
 
 There are [plans in the backlog](https://trello.com/b/fSuyhwNZ/) to provide support for HTML5 field types and the DataTypes, but it has been deliberately deprioritised because:
 
-* There are numerous annoyances and browser compatibility issues with using HTML5 field types
-* The DataTypes are misleading because they don't provide server-side validation - only client-side validation
+* There are some annoyances and browser compatibility issues with using HTML5 field types as well as extra attributes that you can use to augment them and we want to get it right
+* The DataTypes are misleading because they don't provide server-side validation - only client-side validation - so we don't encourage use of them; again, we want to get it right
 
 Further comparison
 ------------------

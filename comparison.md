@@ -154,6 +154,26 @@ You have to also specify the label, field and validation HTML separately and in 
 
 Overall, the form is harder to read / more cluttered, harder to maintain, slower to develop and easier to get wrong.
 
+### Editor Templates
+
+On first glance the syntax of the Editor Templates example and the ChameleonForms example are very similar. There are a number of differences, however:
+
+* The additional ad-hoc per-field configurations (e.g. adding a hint, adding a placeholder, etc.) are added via magic strings (adding them to an anonymous object is still a magic string in our books), which isn't type-safe and you don't get intellisense
+* Furthermore, the additional configurations aren't able to be chained fluently, which we feel makes them much quicker / easier to write
+* If you want an enum to show up as a drop-down you have to create an editor template for every enum in your application
+* If you want to change from a drop-down to a list of radio buttons for a particular field then you will need to do it inline every time or add extra code to every editor template that you want to do it for (or provide some sort of parent editor template that all of them use)
+* In order to get it working that way we had to add 27 files with a total of 227 lines of code (big thanks to [Dan Malcolm](http://www.danmalcolm.com/2013/06/using-razor-to-customise-templates-used.html) for [converting the standard Editor Templates to Razor](https://github.com/danmalcolm/mvc-razor-display-and-editor-templates)) - if you wanted to provide test coverage of the form output then you would have even more files and lines of code
+
+There are two things that you do get with the Editor Templates that you don't currently get with ChameleonForms:
+
+* The Editor Templates automatically use HTML5 field types for numerics and dates
+* The Editor Templates understand all of the `[DataType()]` types (e.g. email address, URLs, etc.) and both uses HTML5 data-types (where appropriate) and includes relevant unobtrusive client-side validation properties (except for Password and Multiline Text, which ChameleonForms uses to output a password field and textarea field)
+
+There are [plans in the backlog](https://trello.com/b/fSuyhwNZ/) to provide support for HTML5 field types and the DataTypes, but it has been deliberately deprioritised because:
+
+* There are numerous annoyances and browser compatibility issues with using HTML5 field types
+* The DataTypes are misleading because they don't provide server-side validation - only client-side validation
+
 Further comparison
 ------------------
 

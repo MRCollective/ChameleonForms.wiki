@@ -42,7 +42,7 @@ The start and end HTML of the Message are generated via the `BeginMessage` and `
 Default usage
 -------------
 
-In order to get an instance of a `Message<TModel, TTemplate>` you can use the `BeginMessage` extension method on the `Form`, e.g.:
+In order to get an instance of a `Message<TModel, TTemplate>` you can use the `BeginMessage` extension method on the Form, e.g.:
 
 ```c#
 using (var m = f.BeginMessage(MessageType.Information, "Message title")) {

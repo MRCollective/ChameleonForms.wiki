@@ -74,7 +74,7 @@ The sample implementation of the form has been split up as follows:
 In-depth comparison of details Form Section
 -------------------------------------------
 
-Taking the example of the Form Section to ask the user to enter their details as a comparison here are the different implementations:
+Taking the example of the Form Section to ask the user to enter account details as a comparison here are the different implementations:
 
 ### HTML Helpers
 

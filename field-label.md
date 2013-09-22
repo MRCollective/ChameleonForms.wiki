@@ -67,3 +67,5 @@ The `%labelText%` will be determined by using the following (in order of prefere
 2. The `DisplayName` property in the ModelMetadata for the model property being displayed
 3. The `PropertyName` property in the ModelMetadata for the model property being displayed
 4. The name of the model property being displayed
+
+If you want to automatically set the label text to sentence case the property names then [consult the relevant documentation](auto-sentence-case).

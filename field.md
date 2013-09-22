@@ -177,13 +177,13 @@ Default HTML
             </dd>
 ```
 
-The %requiredDesignator% is shown if the field is required:
+The `%requiredDesignator%` is shown if the field is required:
 
 ```html
 <em class="required">*</em>
 ```
 
-The %hint% is shown if a hint is specified in the Field Configuration:
+The `%hint%` is shown if a hint is specified in the Field Configuration:
 
 ```html
 <div class="hint">%hint%</div>

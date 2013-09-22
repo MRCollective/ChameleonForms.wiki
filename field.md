@@ -164,3 +164,43 @@ The `FieldFor` extension method looks like this:
             return config;
         }
 ```
+
+Default HTML
+------------
+
+# Field
+
+```html
+            <dt>%labelHtml% %requiredDesignator%</dt>
+            <dd>
+                %prependedHtml% %field element% %appendedHtml% %hint% %validationHtml%
+            </dd>
+```
+
+The requiredDesignator is shown if the field is required:
+
+```html
+<em class="required">*</em>
+```
+
+The Hint HTML is shown if a hint is specified:
+
+```html
+<div class="hint">%hint%</div>
+```
+
+# Begin HTML (parent)
+
+```html
+            <dt>%labelHtml% %requiredDesignator%</dt>
+            <dd>
+                %prependedHtml% %field element% %appendedHtml% %hint% %validationHtml%
+                <dl>
+```
+
+# End HTML (parent)
+
+```html
+                </dl>
+            </dd>
+```

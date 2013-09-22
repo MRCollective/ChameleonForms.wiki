@@ -1,4 +1,4 @@
-The Field is a single data collection unit; you create a Field by either calling the `Field` method on a Section or instantiating and outputting to the page a `Field<TModel, TTemplate>`. You can also create a parent field that can have child fields nested within it by instantiation a `Field<TModel, TTemplate>` within a `using` block wherein the start and end of the `using` block will output the start and end HTML for the Field and the inside of the `using` block will contain the child Fields.
+The Field is a single data collection unit; you create a Field by either calling the `Field` method on a Section or instantiating and outputting to the page a `Field<TModel, TTemplate>`. You can also create a parent field that can have child fields nested within it by instantiating a `Field<TModel, TTemplate>` within a `using` block wherein the start and end of the `using` block will output the start and end HTML for the Field and the inside of the `using` block will contain the child Fields.
 
 The `Field<TModel, TTemplate>` class looks like this and is in the `ChameleonForms.Component` namespace:
 

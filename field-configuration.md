@@ -424,7 +424,7 @@ The xmldoc comments above should give a pretty good indication of how each of th
 How does the IFieldConfiguration output the Field HTML?
 -------------------------------------------------------
 
-The astute viewer will notice that the various `FieldFor`, `LabelFor` and `ValidationMessageFor` extension methods all return an `IFieldConfiguration`, yet when you prefix the call with `@` and regardless of whether or not you chain any Field Configuration methods will always output the form.
+The astute viewer will notice that the various `FieldFor`, `LabelFor` and `ValidationMessageFor` extension methods all return an `IFieldConfiguration`, yet when you prefix the call with `@` and regardless of whether or not you chain any Field Configuration methods will always output the correct HTML.
 
 This is done by:
 

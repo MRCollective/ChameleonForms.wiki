@@ -428,7 +428,7 @@ The `Bag` property, which is `dynamic` provides a way to store arbitrary data. T
 
 To extend the Field Configuration you can create an extension method against `IFieldConfiguration`, which adds data to the `Bag` property (or alternatively, you can modify the `Attributes` property if you want your extension method to add HTML attributes).
 
-If you are using the `Bag` property then you will likely need to create your own [custom template](custom-template) to then pull that data out of the `Bag` property on the `IReadonlyFieldConfiguration` (which will be copied from the `IFieldConfiguration` when `.ToReadonly()` is called.
+If you are using the `Bag` property then you will likely need to create your own [custom template](custom-template) to then pull that data out of the `Bag` property on the `IReadonlyFieldConfiguration` (which will be copied from the `IFieldConfiguration` when `.ToReadonly()` is called).
 
 How does the IFieldConfiguration output the Field HTML?
 -------------------------------------------------------

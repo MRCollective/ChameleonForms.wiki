@@ -414,3 +414,9 @@ The `IReadonlyFieldConfiguration` interface can be created by calling the `ToRea
         bool HasLabel { get; }
     }
 ```
+
+The xmldoc comments above should give a pretty good indication of how each of those methods are meant to be used. There is further documentation about the effect of the different methods in the following documentation:
+
+* [Field](field)
+* [Field Label](field-label)
+* [Field Types](./#field-types)

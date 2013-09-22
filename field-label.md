@@ -1,3 +1,6 @@
+Field Label
+===========
+
 The Field Label is the HTML that makes up a label for a single Field. This Field Label can be:
 
 * [Specified manually](field#manually-specify-html)

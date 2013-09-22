@@ -420,3 +420,15 @@ The xmldoc comments above should give a pretty good indication of how each of th
 * [Field](field)
 * [Field Label](field-label)
 * [Field Types](./#field-types)
+
+How does the IFieldConfiguration output the Field HTML?
+-------------------------------------------------------
+
+The astute viewer will notice that the various `FieldFor`, `LabelFor` and `ValidationMessageFor` extension methods all return an `IFieldConfiguration`, yet when you prefix the call with `@` and regardless of whether or not you chain any Field Configuration methods will always output the form.
+
+This is done by:
+
+* The `IFieldConfiguration` interface extends `IHtmlString`, which forces it to implement to `.ToHtmlString()` method, which will be called by razor via the `@` operator
+* All the methods on `IFieldConfiguration` return the same `IFieldConfiguration` object so the `@` operator will apply to that Field Configuration regardless of what methods the user calls
+* The `SetField(IHtmlString)` method or the `SetField(Func<IHtmlString>)` method will be called before returning the `IFieldConfiguration` to indicate what HTML should be outputted by the Field Configuration when the `.ToHtmlString()` method is called
+* The `SetField` method allows for lazy evaluation to the generation of the HTML to output can occur after all of the `IFieldConfiguration` methods have been called (thus mutating the Field Configuration)

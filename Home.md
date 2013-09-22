@@ -37,7 +37,7 @@ So what does a ChameleonForms form look like? Here is a (very) basic example:
 * [Form](wiki/the-form) - How to output and configure the containing form
 * [Message](wiki/the-message) - How to output and configure a message
 * [Section](wiki/the-section) - How to output and configure a form section
-* [Navigation](wiki/navigation) - How to output and configure a form navigation area and add buttons to it
+* [Navigation](wiki/the-navigation) - How to output and configure a form navigation area and add buttons to it
 * [Fields](wiki/full-fields) - How to output and configure both standalone and templated fields
 * [Labels](wiki/labels) - How to output and configure labels
 * [Validation message](wiki/validation-message) - How to output validation messages for a field

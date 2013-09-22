@@ -38,11 +38,12 @@ So what does a ChameleonForms form look like? Here is a (very) basic example:
 * [Message](wiki/the-message) - How to output and configure a message
 * [Section](wiki/the-section) - How to output and configure a form section
 * [Navigation](wiki/the-navigation) - How to output and configure a form navigation area and add buttons to it
-* [Fields](wiki/full-fields) - How to output and configure both standalone and templated fields
-* [Labels](wiki/labels) - How to output and configure labels
-* [Validation message](wiki/validation-message) - How to output validation messages for a field
-* [FieldConfiguration](wiki/field-configuration) - An overview of the common options available to configure a form field via the `IFieldConfiguration` interface
-* [HTMLAttributes](wiki/html-attributes) - An overview of how to define HTML attributes using the `HtmlAttributes` class
+* [Field](wiki/field) - How to output and configure templated fields
+* [Field Element](wiki/field-element) - How to output the HTML for a field
+* [Field Label](wiki/field-label) - How to output and configure field labels
+* [Field Validation HTML](wiki/field-validation-html) - How to output validation messages for a field
+* [Field Configuration](wiki/field-configuration) - An overview of the common options available to configure a form field via the `IFieldConfiguration` interface
+* [HTML Attributes](wiki/html-attributes) - An overview of how to define HTML attributes using the `HtmlAttributes` class
 
 ## Field types
 * [Boolean fields](wiki/boolean) - Display booleans as a single checkbox, a select-list or a list of radio checkboxes

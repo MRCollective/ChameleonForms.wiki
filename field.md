@@ -1,20 +1,5 @@
 The Field is a single data collection unit; you create a Field by either calling the `Field` method on a Section or instantiating and outputting to the page a `Field<TModel, TTemplate>`. You can also create a parent field that can have child fields nested within it by instantiation a `Field<TModel, TTemplate>` within a `using` block wherein the start and end of the `using` block will output the start and end HTML for the Field and the inside of the `using` block will contain the child Fields.
 
-The `Field` method on the Section looks like this:
-
-```c#
-        /// <summary>
-        /// Outputs a field with passed in HTML.
-        /// </summary>
-        /// <param name="labelHtml">The HTML for the label part of the field</param>
-        /// <param name="elementHtml">The HTML for the field element part of the field</param>
-        /// <param name="validationHtml">The HTML for the validation markup part of the field</param>
-        /// <param name="metadata">Any field metadata</param>
-        /// <param name="isValid">Whether or not the field is valid</param>
-        /// <returns>A field configuration that can be used to output the field as well as configure it fluently</returns>
-        public IFieldConfiguration Field(IHtmlString labelHtml, IHtmlString elementHtml, IHtmlString validationHtml = null, ModelMetadata metadata = null, bool isValid = true) {...}
-```
-
 The `Field<TModel, TTemplate>` class looks like this and is in the `ChameleonForms.Component` namespace:
 
 ```c#
@@ -45,3 +30,137 @@ A Field consists of 4 main sub-components:
 * [Field Label](field-label) - Text that describes a Field Element to a user (and is linked to a Field Element)
 * [Field Validation HTML](field-validation-html) - Markup that acts as a placeholder to display any validation messages for a particular Field Element
 * [Field Configuration](field-configuration) - The configuration for a particular Field, Field Element and/or Field Label
+
+Default usage
+-------------
+
+### Manually specify HTML
+
+If you want to define your own HTML for the Field Element, Field Label and Field Validation HTML then you can do so by using the `Field` method on the Section, e.g.:
+
+```c#
+using (var s = f.BeginSection("Title")) {
+    @s.Field(new HtmlString("label"), new HtmlString("element")).ChainFieldConfigurationMethodsHere()
+    @* Or, if you want to specify all the possible values: *@
+    @s.Field(new HtmlString("label"), new HtmlString("element"), new HtmlString("validation"), new ModelMetadata(...), isValid: false).ChainFieldConfigurationMethodsHere()
+}
+```
+
+The `Field` method on the Section looks like this:
+
+```c#
+        /// <summary>
+        /// Outputs a field with passed in HTML.
+        /// </summary>
+        /// <param name="labelHtml">The HTML for the label part of the field</param>
+        /// <param name="elementHtml">The HTML for the field element part of the field</param>
+        /// <param name="validationHtml">The HTML for the validation markup part of the field</param>
+        /// <param name="metadata">Any field metadata</param>
+        /// <param name="isValid">Whether or not the field is valid</param>
+        /// <returns>A field configuration that can be used to output the field as well as configure it fluently</returns>
+        public IFieldConfiguration Field(IHtmlString labelHtml, IHtmlString elementHtml, IHtmlString validationHtml = null, ModelMetadata metadata = null, bool isValid = true) {...}
+```
+
+### Use a Field Generator to output a single field in a Section
+
+If you would like ChameleonForms to use a Form Generator to generate the HTML for the Field Element, Field Label and Field Validation HTML based on a lambda expression that specifies a field on the model then you can do so by using the `FieldFor` extension method on the Section, e.g.:
+
+```c#
+using (var s = f.BeginSection("Title")) {
+    @s.FieldFor(m => m.FieldOnTheModel).ChainFieldConfigurationMethodsHere()
+}
+```
+
+The `FieldFor` extension method looks like this:
+
+```c#
+        /// <summary>
+        /// Creates a single form field as a child of a form section.
+        /// </summary>
+        /// <example>
+        /// @s.FieldFor(m => m.FirstName)
+        /// </example>
+        /// <typeparam name="TModel">The view model type for the current view</typeparam>
+        /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
+        /// <typeparam name="T">The type of the field being generated</typeparam>
+        /// <param name="section">The section the field is being created in</param>
+        /// <param name="property">A lamdba expression to identify the field to render the field for</param>
+        /// <returns>A field configuration object that allows you to configure the field</returns>
+        public static IFieldConfiguration FieldFor<TModel, TTemplate, T>(this Section<TModel, TTemplate> section, Expression<Func<TModel, T>> property) where TTemplate : IFormTemplate
+        {
+            var fc = new FieldConfiguration();
+            new Field<TModel, TTemplate>(section.Form, false, section.Form.GetFieldGenerator(property), fc);
+            return fc;
+        }
+```
+
+### Use a Field Generator to output a parent field in a Section
+
+If you want to use a Field Generator and want to nest child Fields under a Field then you can use the `BeginFieldFor` extension method on the Section, e.g. (the Field Configuration is optional):
+
+```c#
+using (var s = f.BeginSection("Title")) {
+    using (var ff = s.BeginFieldFor(m => m.FieldOnTheModel, Field.Configure().ChainFieldConfigurationMethodsHere())) {
+        @* Child Fields *@
+    }
+}
+```
+
+The `BeginFieldFor` extension method looks like this:
+
+```c#
+        /// <summary>
+        /// Creates a single form field as a child of a form section that can have other form fields nested within it.
+        /// </summary>
+        /// <example>
+        /// @using (var f = s.BeginFieldFor(m => m.Company)) {
+        ///     @f.FieldFor(m => m.PositionTitle)
+        /// }
+        /// </example>
+        /// <typeparam name="TModel">The view model type for the current view</typeparam>
+        /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
+        /// <typeparam name="T">The type of the field being generated</typeparam>
+        /// <param name="section">The section the field is being created in</param>
+        /// <param name="property">A lamdba expression to identify the field to render the field for</param>
+        /// <param name="config">Any configuration information for the field</param>
+        /// <returns>The form field</returns>
+        public static Field<TModel, TTemplate> BeginFieldFor<TModel, TTemplate, T>(this Section<TModel, TTemplate> section, Expression<Func<TModel, T>> property, IFieldConfiguration config = null) where TTemplate : IFormTemplate
+        {
+            return new Field<TModel, TTemplate>(section.Form, true, section.Form.GetFieldGenerator(property), config);
+        }
+```
+
+### Use a Field Generator to output a single field in a parent Field
+
+If you want to use a Field Generator and want to create nested Fields under a parent Field then you can use the `BeginFieldFor` extension method on the Field, e.g. (the Field Configuration is optional):
+
+```c#
+using (var ff = s.BeginFieldFor(m => m.FieldOnTheModel)) {
+    @ff.FieldFor(m => m.ChildField).ChainFieldConfigurationMethodsHere()
+}
+```
+
+The `FieldFor` extension method looks like this:
+
+```c#
+        /// <summary>
+        /// Creates a single form field as a child of another form field.
+        /// </summary>
+        /// <example>
+        /// @using (var f = s.BeginFieldFor(m => m.Company)) {
+        ///     @f.FieldFor(m => m.PositionTitle)
+        /// }
+        /// </example>
+        /// <typeparam name="TModel">The view model type for the current view</typeparam>
+        /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
+        /// <typeparam name="T">The type of the field being generated</typeparam>
+        /// <param name="field">The parent field the field is being created in</param>
+        /// <param name="property">A lamdba expression to identify the field to render the field for</param>
+        /// <returns>A field configuration object that allows you to configure the field</returns>
+        public static IFieldConfiguration FieldFor<TModel, TTemplate, T>(this Field<TModel, TTemplate> field, Expression<Func<TModel, T>> property) where TTemplate : IFormTemplate
+        {
+            var config = new FieldConfiguration();
+            new Field<TModel, TTemplate>(field.Form, false, field.Form.GetFieldGenerator(property), config);
+            return config;
+        }
+```

@@ -168,7 +168,7 @@ The `FieldFor` extension method looks like this:
 Default HTML
 ------------
 
-# Field
+### Field
 
 ```html
             <dt>%labelHtml% %requiredDesignator%</dt>
@@ -189,7 +189,7 @@ The `%hint%` is shown if a hint is specified in the Field Configuration:
 <div class="hint">%hint%</div>
 ```
 
-# Begin HTML (parent)
+### Begin HTML (parent)
 
 ```html
             <dt>%labelHtml% %requiredDesignator%</dt>
@@ -198,7 +198,7 @@ The `%hint%` is shown if a hint is specified in the Field Configuration:
                 <dl>
 ```
 
-# End HTML (parent)
+### End HTML (parent)
 
 ```html
                 </dl>

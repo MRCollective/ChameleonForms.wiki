@@ -4,7 +4,7 @@ Field Element
 The Field Element is the HTML that makes up a control to accept data from the user for a single Field. The Field Element can be:
 
 * [Specified manually](field#manually-specify-html)
-* Created by a [Field Generator](./#field-types) based on the metadata of the field being displayed when it's:
+* Created by a [Field Generator](./#field-types) based on the metadata of the model property being displayed and the Field Configuration specified when it's:
     * Displayed as part of a [Field](field)
     * Outputted directly from the Form
 
@@ -14,7 +14,7 @@ Outputting directly from the Form
 To use a Field Generator to output the HTML for a standalone Field Element you can use the `FieldFor` extension method on the Form, e.g.:
 
 ```c#
-@f.FieldFor(m => m.SomeFiel).ChainFieldConfigurationMethodsHere()
+@f.FieldFor(m => m.SomeField).ChainFieldConfigurationMethodsHere()
 ```
 
 The `FieldFor` extension method looks like this:

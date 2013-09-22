@@ -173,7 +173,7 @@ Default HTML
 ```html
             <dt>%labelHtml% %requiredDesignator%</dt>
             <dd>
-                %prependedHtml% %field element% %appendedHtml% %hint% %validationHtml%
+                %prependedHtml% %fieldElement% %appendedHtml% %hint% %validationHtml%
             </dd>
 ```
 
@@ -194,7 +194,7 @@ The Hint HTML is shown if a hint is specified:
 ```html
             <dt>%labelHtml% %requiredDesignator%</dt>
             <dd>
-                %prependedHtml% %field element% %appendedHtml% %hint% %validationHtml%
+                %prependedHtml% %fieldElement% %appendedHtml% %hint% %validationHtml%
                 <dl>
 ```
 

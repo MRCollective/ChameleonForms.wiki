@@ -258,7 +258,7 @@ using (var n = f.BeginNavigation()) {
 Create methods that chain HTML Attributes
 -----------------------------------------
 
-If you want to return a HTML Attributes object from a method that you are outputting in a view so that the user can chain methods before the HTML is outputted then there is a tricky that you probably need to use.
+If you want to return a HTML Attributes object from a method so that the user can chain attribute methods off it before outputting it in a view (like the [Navigation buttons](the-navigation)) then it will be tricky to achieve.
 
 If the HTML that your are outputting relies on the HTML Attributes to be defined, then you don't want to generate it until after the final chaining call is made. Luckily, you know when the final call is made because MVC will call the `.ToHtmlString` method for you (since HtmlAttributes overrides the `IHtmlString` interface).
 

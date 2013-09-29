@@ -83,8 +83,8 @@ And it will change the default HTML for the non-Required non-nullable Boolean fi
 
 ```html
 <ul>
-    <li><input %htmlAttributes% %validationAttrs% checked="checked" id="%propertyName%_1" name="%propertyName" type="radio" value="" /> <label for="%propertyName%_1">%noneDescription%</label></li>
-    <li><input %htmlAttributes% id="%propertyName%_2" name="%propertyName" type="radio" value="true" /> <label for="%propertyName%_2">%trueDescription%</label></li>
+    <li><input %validationAttrs% %htmlAttributes% checked="checked" id="%propertyName%_1" name="%propertyName" type="radio" value="" /> <label for="%propertyName%_1">%noneDescription%</label></li>
+    <li><input %htmlAttributes% id="%propertyName%_2" name="%propertyName%" type="radio" value="true" /> <label for="%propertyName%_2">%trueDescription%</label></li>
     <li><input %htmlAttributes% id="%propertyName%_3" name="%propertyName%" type="radio" value="false" /> <label for="%propertyName%_3">%falseDescription%</label></li>
 </ul>
 ```

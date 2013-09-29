@@ -6,7 +6,7 @@ The Field Validation HTML is markup that acts as a placeholder to display any cl
 * [Specified manually](field#manually-specify-html)
 * Created by a [Field Generator](./#field-types) based on the metadata of the model property being displayed and the Field Configuration specified when it's:
     * Displayed as part of a [Field](field)
-    * Outputted directly from the Form
+    * Output directly from the Form
 
 Outputting directly from the Form
 ---------------------------------
@@ -14,7 +14,7 @@ Outputting directly from the Form
 To use a Field Generator to output the HTML for a standalone Field Validation HTML you can use the `ValidationMessageFor` extension method on the Form, e.g.:
 
 ```c#
-@f.ValidationMessageFor(m => m.SomeField).ChainFieldConfigurationMethodsHere()
+@f.ValidationMessageFor(m => m.SomeField).ChainedFieldConfigurationMethodsHereAreIgnored()
 ```
 
 The `ValidationMessageFor` extension method looks like this:
@@ -51,4 +51,4 @@ The HTML for the Field Validation HTML is the same as calling:
 @Html.ValidationMessageFor(m => m.SomeField)
 ```
 
-The Field Configuration isn't used by default to modify the Field Validation HTML.
+The default Field Generator ignores any custom Field Configuration when generating the Field Validation HTML.

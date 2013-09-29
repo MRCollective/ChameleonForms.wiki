@@ -4,12 +4,7 @@ Enum Fields
 If you want the user to specify a value from an enum you can use that enum type against a model property, e.g.:
 
 ```c#
-public enum MyEnum
-{
-    Value1,
-    Value2,
-    Value3
-}
+public enum MyEnum  { ... }
 ...
 public MyEnum EnumField { get; set; }
 public MyEnum? NullableEnumField { get; set; }

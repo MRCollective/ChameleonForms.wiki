@@ -1,0 +1,108 @@
+Boolean Fields
+==============
+
+If you need to collect Boolean data you need a `bool` or `bool?` model property, e.g.:
+
+```c#
+    public bool BooleanField { get; set; }
+    public bool? NullableBooleanField { get; set; }
+```
+
+Default HTML
+------------
+
+When using the Default Field Generator then the default HTML of the Field Element will be:
+
+### Non-nullable Boolean
+
+This field will always be Required since it's not nullable.
+
+```html
+<input %validationAttrs% %htmlAttributes% id="%propertyName%" name="%propertyName%" type="checkbox" value="true" /> <label for="%propertyName%">%inlineLabel%</label>
+```
+
+### Nullable Boolean
+
+If the field is Required then the empty option will still show and it will be selected if the value of the property in the model is null, but it will trigger a validation error if the user selects it.
+
+```html
+<select %validationAttrs% %htmlAttributes% id="%propertyName%" name="%propertyName%">
+    <option selected="selected" value=""></option>
+    <option value="true">Yes</option>
+    <option value="false">No</option>
+</select>
+```
+
+Configurability
+---------------
+
+### Inline label
+
+If you are outputting a non-nullable Boolean then a label will show next to the field as part of the Field Element. If you want to override just the label text for this label (and not the Field Label as well) then you can do so using the `InlineLabel` method in the Field Configuration, e.g.:
+
+```c#
+@s.FieldFor(m => m.BooleanField).InlineLabel("override")
+```
+
+### Display as combo box
+
+You can force a Boolean field to display as a drop-down box rather than a checkbox using the `AsDropDown` method on the Field Configuration, e.g.:
+
+```c#
+@s.FieldFor(m => m.BooleanField).AsDropDown()
+```
+
+This will change the default HTML for the non-nullable Boolean field as shown above to:
+
+```html
+<select %validationAttrs% %htmlAttributes% id="%propertyName%" name="%propertyName%">
+    <option value="true">Yes</option>
+    <option value="false">No</option>
+</select>
+```
+
+### Display as list of radio buttons
+
+You can force a Boolean field to display as a list of radio buttons box rather than a checkbox using the `AsList` method on the Field Configuration, e.g.:
+
+```c#
+@s.FieldFor(m => m.BooleanField).AsList()
+@s.FieldFor(m => m.NullableBooleanField).AsList()
+```
+
+And it will change the default HTML for the non-nullable Boolean field and the Required non-nullable Boolean field as shown above to:
+
+```html
+<ul>
+    <li><input %validationAttrs% %htmlAttributes% id="%propertyName%_1" name="%propertyName" type="radio" value="true" /> <label for="%propertyName%_1">%trueDescription%</label></li>
+    <li><input %htmlAttributes% checked="checked" id="%propertyName%_2" name="%propertyName%" type="radio" value="false" /> <label for="%propertyName%_2">%falseDescription%</label></li>
+</ul>
+```
+
+And it will change the default HTML for the non-Required non-nullable Boolean field as shown above to:
+
+```html
+<ul>
+    <li><input %htmlAttributes% %validationAttrs% checked="checked" id="%propertyName%_1" name="%propertyName" type="radio" value="" /> <label for="%propertyName%_1">%noneDescription%</label></li>
+    <li><input %htmlAttributes% id="%propertyName%_2" name="%propertyName" type="radio" value="true" /> <label for="%propertyName%_2">%trueDescription%</label></li>
+    <li><input %htmlAttributes% id="%propertyName%_3" name="%propertyName%" type="radio" value="false" /> <label for="%propertyName%_3">%falseDescription%</label></li>
+</ul>
+```
+
+### Change the text descriptions of true and false
+
+When you display a Boolean field as a drop down or a list of radio buttons you can change the text that is used to display the `true`, `false` and `none` values to the user. By default the text used is `Yes`, `No` and `None` (except for drop downs, which have an empty string) respectively. To change the text simply use the `WithTrueAs`, `WithFalseAs` and `WithNoneAs` methods respectively, e.g.:
+
+```c#
+@s.FieldFor(m => m.NullableBooleanField).WithTrueAs("OK").WithFalseAs("Not OK").WithNoneAs("No comment")
+```
+
+This will change the default HTML for the nullable Boolean field as shown above to:
+
+```html
+<select %validationAttrs% %htmlAttributes% id="%propertyName%" name="%propertyName%">
+    <option selected="selected" value="">No comment</option>
+    <option value="true">OK</option>
+    <option value="false">Not OK</option>
+</select>
+```

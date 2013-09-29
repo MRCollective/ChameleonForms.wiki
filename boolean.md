@@ -70,7 +70,7 @@ You can force a Boolean field to display as a list of radio buttons rather than 
 @s.FieldFor(m => m.NullableBooleanField).AsList()
 ```
 
-And it will change the default HTML for the non-nullable Boolean field and the Required non-nullable Boolean field as shown above to:
+And it will change the default HTML for the non-nullable Boolean field and the Required nullable Boolean field as shown above to:
 
 ```html
 <ul>
@@ -79,7 +79,7 @@ And it will change the default HTML for the non-nullable Boolean field and the R
 </ul>
 ```
 
-And it will change the default HTML for the non-Required non-nullable Boolean field as shown above to:
+And it will change the default HTML for the non-Required nullable Boolean field as shown above to:
 
 ```html
 <ul>

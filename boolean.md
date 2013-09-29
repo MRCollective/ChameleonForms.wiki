@@ -63,7 +63,7 @@ This will change the default HTML for the non-nullable Boolean field as shown ab
 
 ### Display as list of radio buttons
 
-You can force a Boolean field to display as a list of radio buttons box rather than a checkbox using the `AsList` method on the Field Configuration, e.g.:
+You can force a Boolean field to display as a list of radio buttons rather than a checkbox using the `AsList` method on the Field Configuration, e.g.:
 
 ```c#
 @s.FieldFor(m => m.BooleanField).AsList()

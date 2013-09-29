@@ -139,7 +139,7 @@ In the case where we use the Form Section to ask the user to enter account detai
 Commentary
 ----------
 
-There is an immediately discernible difference between the Html Helpers example as compared to Editor Templates / Chameleon Forms, as well as some more subtle differences between the latter two.
+There is an immediately discernible difference between the Html Helpers example as compared to Editor Templates / ChameleonForms, as well as some more subtle differences between the latter two.
 
 ### Html Helpers
 

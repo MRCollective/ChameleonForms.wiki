@@ -36,6 +36,7 @@ By default MVC will attempt to parse a `DateTime` with whatever culture the thre
 * If you want just a time, or just a date then you can't enforce that
 * If you have a different culture on a particular machine then you will get different results
 * It's not very clear to a developer that doesn't know about that MVC behaviour what will happen
+* You don't have much control over the format that you want your users to enter the date in
 
 MVC provides the `[DisplayFormat]` attribute above, but that doesn't actually do anything apart from formatting the date nicely when the field is outputted (when using Editor Templates).
 
@@ -44,7 +45,6 @@ In order to provide a nice server-side validation experience, ChameleonForms pro
 * It will output the date using the format string just like Editor Templates
 * It provides a model binder that will perform server-side validation using that format string as a guide
     * By default, when you install the NuGet package this model binder will be registered for `DateTime` and `DateTime?` properties
-* You don't have much control over the format that you want your users to enter the date in
 
 You should be able to see if you have the model binder registered by searching for the `App_Start\RegisterChameleonFormsComponents.cs` file, which should look something like:
 
@@ -85,9 +85,13 @@ In order for this to work you need to:
 
 1. Reference the [jquery.validate.unobtrusive.chameleon.js](https://github.com/MRCollective/ChameleonForms/blob/master/ChameleonForms.Example/Scripts/jquery.validate.unobtrusive.chameleon.js) file
     * By default, when you install ChameleonForms by NuGet this file will be placed into `Scripts\jquery.validate.unobtrusive.chameleon.js` for you.
-2. Include the `data-val="true"` attribute to turn on unobtrusive validation for that field
-3. Include the `data-val-date="%errorMessageIfDateIsIncorrect%"` attribute to indicate the field is a date and what message should display if the user enters an invalid date
-4. Include the `data-val-format="%formatString%"` attribute to indicate the format string that should be validated against
+2. Place the `[DisplayFormat(DataFormatString = "{0:%format%}", ApplyInEditMode = true)]` attribute on the model property
+3. Output the field using ChameleonForms
+
+If you aren't using ChameleonForms to output the field then replace step 2 and 3 with:
+1. Include the `data-val="true"` attribute to turn on unobtrusive validation for that field
+2. Include the `data-val-date="%errorMessageIfDateIsIncorrect%"` attribute to indicate the field is a date and what message should display if the user enters an invalid date
+3. Include the `data-val-format="%formatString%"` attribute to indicate the format string that should be validated against
 
 ### Limitations
 

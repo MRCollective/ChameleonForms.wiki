@@ -141,19 +141,19 @@ Default HTML
 ### Button HTML
 
 ```html
-<button (%htmlAttributes)>%content%</button>
+<button (%htmlAttributes%)>%content%</button>
 ```
 
 ### Reset HTML
 
 ```html
-<button type="reset" (%htmlAttributes)>%content%</button>
+<button type="reset" (%htmlAttributes%)>%content%</button>
 ```
 
 ### Submit HTML
 
 ```html
-<button type="submit" (%htmlAttributes)>%content%</button>
+<button type="submit" (%htmlAttributes%)>%content%</button>
 ```
 
 If you specify a name and value to submit when the form is submitted via the button and you don't provide content then the HTML will be ([see why](http://rommelsantor.com/clog/2012/03/12/fixing-the-ie7-submit-value/)):
@@ -165,5 +165,5 @@ If you specify a name and value to submit when the form is submitted via the but
 If you specify a name, value and content the HTML will be (if you call this method you are opting out of IE7 support for capturing the submitted value on the server-side):
 
 ```html
-<button type="submit" name="%name%" id="%name%" value="%value%" (%htmlAttributes)>%content%</button>
+<button type="submit" name="%name%" id="%name%" value="%value%" (%htmlAttributes%)>%content%</button>
 ```

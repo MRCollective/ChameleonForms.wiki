@@ -199,11 +199,14 @@ Outputting HTML Attributes
 
 There are a number of options when using a HTML Attributes object.
 
+### Use the attributes in a tag builder
 
+### Output it directly to the page
+
+### Use the attributes as a dictionary
 
 Extending HTML Attributes
 -------------------------
 
 Lazy HTML Attributes
 --------------------
-

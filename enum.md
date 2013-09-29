@@ -73,7 +73,7 @@ Configurability
 
 ### Display as list of radio buttons
 
-You can force an enum field to display as a list of radio buttons rather than a drop-down using the AsList method on the Field Configuration, e.g.:
+You can force an enum field to display as a list of radio buttons rather than a drop-down using the `AsList` method on the Field Configuration, e.g.:
 
 ```c#
 @s.FieldFor(m => m.EnumField).AsList()

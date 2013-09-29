@@ -249,9 +249,9 @@ Then you could do:
 
 ```c#
 using (var n = f.BeginNavigation()) {
-    @n.Button(Model.Coordinate1.ToString()).Coordiante(Model.Coordinate1)
-    @n.Button(Model.Coordinate2.ToString()).Coordiante(Model.Coordinate2)
-    @n.Button(Model.Coordinate3.ToString()).Coordiante(Model.Coordinate2)
+    @n.Button(Model.Coordinate1.ToString()).Coordinate(Model.Coordinate1)
+    @n.Button(Model.Coordinate2.ToString()).Coordinate(Model.Coordinate2)
+    @n.Button(Model.Coordinate3.ToString()).Coordinate(Model.Coordinate2)
 }
 ```
 

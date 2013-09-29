@@ -132,6 +132,3 @@ To see what each of the format identifiers means, please consult the [relevant M
 ### Want another format?
 
 If you want support for another format string, please [lodge an issue](https://github.com/MRCollective/ChameleonForms/issues) or send us a pull request.
-
-Configurability
----------------

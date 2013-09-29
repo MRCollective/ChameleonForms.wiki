@@ -266,8 +266,35 @@ The only problem is you don't have control over the code in `ToHtmlString` since
 
 The class you need to use in this case is `LazyHtmlAttributes`, which is in the `ChameleonForms.Template` namespace. If you new up one of those and return it (but make the method return type `HtmlAttributes` then you have the ability to define what HTML gets output when the `ToHtmlString` method is called.
 
-A simple example to illustrate would be:
+### Simple example
+
+If you created the following extension method on the HTML Helper:
 
 ```c#
+    public static class HtmlExtensions
+    {
+        public static HtmlAttributes Paragraph(this HtmlHelper h, string paragraphText)
+        {
+            return new LazyHtmlAttributes(a =>
+                {
+                    var t = new TagBuilder("p");
+                    t.SetInnerText(paragraphText);
+                    t.MergeAttributes(a.Attributes);
+                    return new HtmlString(t.ToString());
+                }
+            );
+        }
+    }
+```
 
+Then if you put the following in your view:
+
+```c#
+@Html.Paragraph("Display some text").Id("paragraphId").AddClass("a-class").Attr(data_some_data => "{mydata:true}")
+```
+
+Then it would output the following HTML:
+
+```html
+<p class="a-class" data-some-data="{mydata:true}" id="paragraphId">Display some text</p>
 ```

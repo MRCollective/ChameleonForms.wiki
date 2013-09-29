@@ -78,7 +78,7 @@ Configurability
 
 ### Display as list of radio buttons
 
-You can force an enum field to display as a list of radio buttons rather than a checkbox using the AsList method on the Field Configuration, e.g.:
+You can force an enum field to display as a list of radio buttons rather than a drop-down using the AsList method on the Field Configuration, e.g.:
 
 ```c#
 @s.FieldFor(m => m.EnumField).AsList()
@@ -108,7 +108,7 @@ And it will change the default HTML for the non-Required nullable enum field as 
 
 ### Change the text description of none
 
-When you display a nullable enum field as a drop down or a non-Required nullable enum field as a list of radio buttons you can change the text that is used to display the `none` value to the user. By default the text used is an empty string for the drop down and `None` for the radio button. To change the text simply use the `WithNoneAs` method, e.g.:
+When you display a nullable enum field as a drop-down or a non-Required nullable enum field as a list of radio buttons you can change the text that is used to display the `none` value to the user. By default the text used is an empty string for the drop-down and `None` for the radio button. To change the text simply use the `WithNoneAs` method, e.g.:
 
 ```c#
 @s.FieldFor(m => m.NullableEnumField).WithNoneAs("No value")

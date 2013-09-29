@@ -21,7 +21,7 @@ This field will always be Required since it's not nullable.
 <input %validationAttrs% %htmlAttributes% id="%propertyName%" name="%propertyName%" type="checkbox" value="true" /> <label for="%propertyName%">%inlineLabel%</label>
 ```
 
-### Nullable Boolean (drop-down)
+### Nullable Boolean (drop-down with empty option)
 
 If the field is Required then the empty option will still show and it will be selected if the value of the property in the model is null, but it will trigger a validation error if the user selects it.
 

@@ -1,6 +1,8 @@
-The Field is a single data collection unit; you create a Field by either calling the `Field` method on a Section or instantiating and outputting to the page a `Field<TModel, TTemplate>`. You can also create a parent field that can have child fields nested within it by instantiating a `Field<TModel, TTemplate>` within a `using` block wherein the start and end of the `using` block will output the start and end HTML for the Field and the inside of the `using` block will contain the child Fields.
+The Field is a single data collection unit; you create a Field by either calling the `Field` method on a Section or instantiating and outputting to the page a `Field<TModel, TTemplate>`.
 
-The `Field<TModel, TTemplate>` class looks like this and is in the `ChameleonForms.Component` namespace:
+You can also create a parent field that can have child fields nested within it by instantiating a `Field<TModel, TTemplate>` within a `using` block (the start and end of the `using` block will output the start and end HTML for the Field and the contents of the `using` block will output the child Fields).
+
+The `Field<TModel, TTemplate>` class is defined as follows in the `ChameleonForms.Component` namespace:
 
 ```c#
     /// <summary>
@@ -26,8 +28,8 @@ The HTML for a Field is generated via the `Field` method in the template (or `Be
 
 A Field consists of 4 main sub-components:
 
-* [Field Element](field-element) - The HTML that makes up a control to accept data from the user
-* [Field Label](field-label) - Text that describes a Field Element to a user (and is linked to a Field Element)
+* [Field Element](field-element) - The HTML that makes up a control that accepts data from the user
+* [Field Label](field-label) - Text that describes a Field Element to a user (and is linked to that Field Element)
 * [Field Validation HTML](field-validation-html) - Markup that acts as a placeholder to display any validation messages for a particular Field Element
 * [Field Configuration](field-configuration) - The configuration for a particular Field, Field Element and/or Field Label
 
@@ -63,7 +65,7 @@ The `Field` method on the Section looks like this:
 
 ### Use a Field Generator to output a single field in a Section
 
-If you would like ChameleonForms to use a Form Generator to generate the HTML for the Field Element, Field Label and Field Validation HTML based on a lambda expression that specifies a field on the model then you can do so by using the `FieldFor` extension method on the Section, e.g.:
+If you would like ChameleonForms to use a Field Generator to generate the HTML for the Field Element, Field Label and Field Validation HTML from a field on the model then you can use the `FieldFor` extension method on the Section, e.g.:
 
 ```c#
 using (var s = f.BeginSection("Title")) {
@@ -96,7 +98,7 @@ The `FieldFor` extension method looks like this:
 
 ### Use a Field Generator to output a parent field in a Section
 
-If you want to use a Field Generator and want to nest child Fields under a Field then you can use the `BeginFieldFor` extension method on the Section, e.g. (the Field Configuration is optional):
+If you want to use a Field Generator and want to nest child Fields under a Field then you can use the `BeginFieldFor` extension method on the Section (optionally with a Field Configuration), e.g.:
 
 ```c#
 using (var s = f.BeginSection("Title")) {
@@ -132,7 +134,7 @@ The `BeginFieldFor` extension method looks like this:
 
 ### Use a Field Generator to output a single field in a parent Field
 
-If you want to use a Field Generator and want to create nested Fields under a parent Field then you can use the `BeginFieldFor` extension method on the Field, e.g. (the Field Configuration is optional):
+If you want to use a Field Generator to create nested Fields under a parent Field then you can use the `BeginFieldFor` extension method on the Field (with an optional Field Configuration), e.g.:
 
 ```c#
 using (var ff = s.BeginFieldFor(m => m.FieldOnTheModel)) {

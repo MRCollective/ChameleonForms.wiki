@@ -1,7 +1,7 @@
 Datetime Fields
 ===============
 
-If you need to collect DateTime data you can use a `DateTime` model property, e.g.:
+If you need to collect DateTime data you can use a `DateTime` or `DateTime?` model property, e.g.:
 
 ```c#
 public DateTime DateTimeField { get; set; }

@@ -145,7 +145,7 @@ Fields can have other Fields nested within them (to one level deep).
 To create a Field simply use the `FieldFor` extension method off of the Section object or the `BeginFieldFor` extension method off of the Section object to start a Field with nested Fields:
 
 ```c#
-@s.FieldFor(m => m.SomeField).FieldConfigurationMethodsCanBeChainedOffOfTheEnd()
+@s.FieldFor(m => m.SomeField).<pre><code><strong>FieldConfigurationMethodsCanBeChainedOffOfTheEnd()</pre></code></strong>
 using (var ff = s.BeginFieldFor(m => m.AnotherField, Field.Configure().FieldConfigurationMethodsCanBeChainedHere()) {
     @ff.FieldFor(m => m.ChildField)
 }

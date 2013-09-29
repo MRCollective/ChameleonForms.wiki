@@ -1,0 +1,124 @@
+Enum Fields
+===========
+
+If you want the user to specify a value from an enum you can use that enum type against a model property, e.g.:
+
+```c#
+public enum MyEnum
+{
+    Value1,
+    Value2,
+    Value3
+}
+...
+public MyEnum EnumField { get; set; }
+public MyEnum? NullableEnumField { get; set; }
+```
+
+Default HTML
+------------
+
+### Non-nullable enum (drop-down with no empty option)
+
+When using the Default Field Generator then the default HTML of the [Field Element](field-element) for a non-nullable enum will be:
+
+```html
+<select %validationAttrs% %htmlAttributes% id="%propertyName%" name="%propertyName%">
+%foreach enum value x%
+    <option value="%x.ToString()%">%x.Humanize()%</option>
+%endforeach%
+</select>
+```
+
+### Nullable enum (drop-down with empty option)
+
+```html
+<select %validationAttrs% %htmlAttributes% id="%propertyName%" name="%propertyName%">
+    <option selected="selected" value="">%noneDescription%</option>
+%foreach enum value x%
+    <option value="%x.ToString()%">%x.Humanize()%</option>
+%endforeach%
+</select>
+```
+
+### Explanation and example
+
+`x.ToString` means the string representation of the enum value and `x.Humanize()` means converting the enum value to a human-readable string using the awesome [Humanizer](https://github.com/MehdiK/Humanizer#humanize-enums) library. This will automatically convert camel-cased enum values to sentence case and pick up any usage of `[Description]`.
+
+As an example, if you had the following enum:
+
+```c#
+public enum AnEnum
+{
+    Singleword,
+    MultipleWords,
+    [Description("Custom-description!")]
+    CustomDescription
+}
+```
+
+And you had a property on your model like:
+
+```c#
+public AnEnum EnumValue { get; set; }
+```
+
+Then by default the Field Element HTML would be (if you [auto-sentence case labels](auto-sentence-case)):
+
+```html
+<select data-val="true" data-val-required="The Enum value field is required." %htmlAttributes% id="EnumValue" name="EnumValue">
+    <option value="Singleword">Singleword</option>
+    <option value="MultipleWords">Multiple words</option>
+    <option value="CustomDescription">Custom-description!</option>
+</select>
+```
+
+Configurability
+---------------
+
+### Display as list of radio buttons
+
+You can force an enum field to display as a list of radio buttons rather than a checkbox using the AsList method on the Field Configuration, e.g.:
+
+```c#
+@s.FieldFor(m => m.EnumField).AsList()
+@s.FieldFor(m => m.NullableEnumField).AsList()
+```
+
+This will change the default HTML for the non-nullable enum field and the Required nullable enum field as shown above to:
+
+```html
+<ul>
+%foreach enum value x with increment i %
+    <li><input checked="checked" %validationAttrs% %htmlAttributes% id="%propertyName%_%i%" name="%propertyName%" type="radio" value="%x.ToString()%" /> <label for="%propertyName%_%i%">%x.Humanize()%</label></li>
+%endforeach%
+</ul>
+```
+
+And it will change the default HTML for the non-Required nullable enum field as shown above to:
+
+```html
+<ul>
+    <li><input checked="checked" %validationAttrs% %htmlAttributes% id="%propertyName%_1" name="%propertyName%" type="radio" value="" /> <label for="%propertyName%_1">%noneDescription%</label></li>
+%foreach enum value x with increment i%
+    <li><input %htmlAttributes% id="%propertyName%_%i+1%" name="%propertyName%" type="radio" value="%x.ToString()%" /> <label for="%propertyName%_%i+1%">%x.Humanize()%</label></li>
+%endforeach%
+</ul>
+```
+
+### Change the text description of none
+
+When you display a nullable enum field as a drop down or a non-Required nullable enum field as a list of radio buttons you can change the text that is used to display the `none` value to the user. By default the text used is an empty string for the drop down and `None` for the radio button. To change the text simply use the `WithNoneAs` method, e.g.:
+
+```c#
+@s.FieldFor(m => m.NullableEnumField).WithNoneAs("No value")
+```
+
+This will change the default HTML for the nullable enum field as shown above to:
+
+```html
+<select %validationAttrs% %htmlAttributes% id="%propertyName%" name="%propertyName%">
+    <option selected="selected" value="">No value</option>
+    @* Enum values as <options>... *@
+</select>
+```

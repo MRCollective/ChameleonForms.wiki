@@ -258,3 +258,16 @@ using (var n = f.BeginNavigation()) {
 Create methods that chain HTML Attributes
 -----------------------------------------
 
+If you want to return a HTML Attributes object from a method that you are outputting in a view so that the user can chain methods before the HTML is outputted then there is a tricky that you probably need to use.
+
+If the HTML that your are outputting relies on the HTML Attributes to be defined, then you don't want to generate it until after the final chaining call is made. Luckily, you know when the final call is made because MVC will call the `.ToHtmlString` method for you (since HtmlAttributes overrides the `IHtmlString` interface).
+
+The only problem is you don't have control over the code in `ToHtmlString` since it's inside ChameleonForms, and in fact the `ToHtmlString` method returns the HTML for the attributes by default as shown above.
+
+The class you need to use in this case is `LazyHtmlAttributes`, which is in the `ChameleonForms.Template` namespace. If you new up one of those and return it (but make the method return type `HtmlAttributes` then you have the ability to define what HTML gets output when the `ToHtmlString` method is called.
+
+A simple example to illustrate would be:
+
+```c#
+
+```

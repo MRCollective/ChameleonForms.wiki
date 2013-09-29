@@ -51,6 +51,7 @@ Examples for generating a form and each type of default component within the for
 ## Field types
 * [Boolean fields](wiki/boolean) - Display booleans as a single checkbox, a select-list or a list of radio checkboxes
 * [DateTime fields](wiki/datetime) - Display DateTimes as a text box including model binding and client-side validation that respects `[DisplayFormat]`
+    * [Client-side validation of DateTime fields](wiki/datetime-client-side-validation) - How to use `jquery.validate.unobtrusive.chameleon.js`
 * [Enum fields](wiki/enum) - Display enums as drop-downs or a list of radio buttons
 * [Multiple-select enum fields](wiki/multiple-enum) - Display enums as multi-select drop-downs or a list of radio checkboxes
 * [List fields](wiki/list) - Display drop-downs or lists of radio buttons to allow users to select an item from a list

@@ -16,7 +16,7 @@ public List<MyEnum?> NullableEnumListField { get; set; }
 Note: as you will see below - there isn't much point in specifying a nullable enum for the enum type in the enumerable/list - we recommend you always use the enum type directly.
 
 Default HTML
-============
+------------
 
 ### Required nullable or non-nullable enum (multi-select drop-down with no empty option)
 

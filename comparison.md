@@ -74,7 +74,7 @@ The sample implementation of the form has been split up as follows:
 In-depth comparison of details Form Section
 -------------------------------------------
 
-Taking the example of the Form Section to ask the user to enter account details as a comparison here are the different implementations:
+In the case where we use the Form Section to ask the user to enter account details, here is a comparison of the different implementations:
 
 ### HTML Helpers
 
@@ -139,13 +139,13 @@ Taking the example of the Form Section to ask the user to enter account details 
 Commentary
 ----------
 
-It's fair to say that there is an immediately discernible difference between the Html Helpers example and the other two and some more subtle differences between the other two.
+There is an immediately discernible difference between the Html Helpers example as compared to Editor Templates / Chameleon Forms, as well as some more subtle differences between the latter two.
 
 ### Html Helpers
 
-When you are writing forms in this way you need to think about the HTML output of the form since you have to write so much of it; in contrast you are instead concentrating on the structure of the form for the other two examples. If you have consistent HTML for the forms in your site then we think this shift in mindset is an advantage and will lead to better thought-out forms that are easier to change. This also means that when you need to change the HTML structure of your forms you have a big job ahead of you and have to rewrite large portions of your application (and test every page thoroughly since it's so easy to make a mistake).
+When you are writing forms with this approach you need to think about the HTML output of the form since you have to write so much of it; in contrast to the other two examples where you are instead concentrating on the structure of the form. If you have consistent HTML for the forms in your site then we think this shift in mindset is an advantage and will lead to better designed forms that are easier to change. This also means that when you need to change the HTML structure of your forms you have a big job ahead of you rewriting large portions of your application (and testing every page thoroughly since it's so easy to make a mistake).
 
-You also can't easily add conventions across your forms based on the type of field or data:
+In addition to the above, you can't easily add conventions across your forms based on the type of field or data:
 * You have to explicitly specify the type of field you want (e.g. `Html.TextBoxFor` vs `Html.PasswordFor` vs `Html.TextAreaFor` etc.)
 * You have to manually add the required indicator
 * You have to manually specify the select list items for each drop-down
@@ -163,7 +163,7 @@ On first glance the syntax of the Editor Templates example and the ChameleonForm
 * Furthermore, the additional configurations aren't able to be chained fluently, which we feel makes them much quicker / easier to write
     * e.g. `@s.FieldFor(m => m.SomeField).Hint("A hint...").Placeholder("http://").AddClass("urlfield")`
 * If you want an enum to show up as a drop-down you have to create an editor template for every enum in your application
-    * ChameleonForms automatically output's an enum field as a dropdown
+    * ChameleonForms automatically outputs an enum field as a dropdown
 * If you want to change from a drop-down to a list of radio buttons for a particular field then you will need to do it inline every time or add extra code to every editor template that you want to do it for (or provide some sort of parent editor template that all of them use)
     * You can use `.AsList()` to specify that the field should be a list of radio buttons instead, e.g. `@s.FieldFor(m => m.EnumField).AsList()`
 * In order to get it working that way we had to add 27 files with a total of 227 lines of code (big thanks to [Dan Malcolm](http://www.danmalcolm.com/2013/06/using-razor-to-customise-templates-used.html) for [converting the standard Editor Templates to Razor](https://github.com/danmalcolm/mvc-razor-display-and-editor-templates)) - if you wanted to provide test coverage of the form output then you would have even more files and lines of code

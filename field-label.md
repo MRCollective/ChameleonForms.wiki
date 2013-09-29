@@ -6,7 +6,7 @@ The Field Label is the HTML that makes up a label for a single Field. This Field
 * [Specified manually](field#manually-specify-html)
 * Created by a [Field Generator](./#field-types) based on the metadata of the model property being displayed and the Field Configuration specified when it's:
     * Displayed as part of a [Field](field)
-    * Outputted directly from the Form
+    * Output directly from the Form
 
 Outputting directly from the Form
 ---------------------------------
@@ -66,6 +66,6 @@ The `%labelText%` will be determined by using the following (in order of prefere
 1. The text specified by calling the `.Label(...)` method on the Field Configuration
 2. The `DisplayName` property in the ModelMetadata for the model property being displayed
 3. The `PropertyName` property in the ModelMetadata for the model property being displayed
-4. The name of the model property being displayed
+4. The name of the model property being displayed (all lower-case except for the first character)
 
-If you want to automatically set the label text to sentence case the property names then [consult the relevant documentation](auto-sentence-case).
+If you want to default the label text to the property names in sentence case then [consult the relevant documentation](auto-sentence-case).

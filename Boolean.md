@@ -89,7 +89,7 @@ And it will change the default HTML for the non-Required non-nullable Boolean fi
 </ul>
 ```
 
-### Change the text descriptions of true and false
+### Change the text descriptions of true, false and none
 
 When you display a Boolean field as a drop down or a list of radio buttons you can change the text that is used to display the `true`, `false` and `none` values to the user. By default the text used is `Yes`, `No` and `None` (except for drop downs, which have an empty string) respectively. To change the text simply use the `WithTrueAs`, `WithFalseAs` and `WithNoneAs` methods respectively, e.g.:
 

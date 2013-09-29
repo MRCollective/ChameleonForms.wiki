@@ -44,7 +44,7 @@ If you are outputting a non-nullable Boolean then a label will show next to the 
 @s.FieldFor(m => m.BooleanField).InlineLabel("override")
 ```
 
-### Display as combo box
+### Display as drop-down
 
 You can force a Boolean field to display as a drop-down box rather than a checkbox using the `AsDropDown` method on the Field Configuration, e.g.:
 

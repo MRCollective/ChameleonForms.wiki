@@ -37,7 +37,7 @@ So what does a ChameleonForms form look like? Here is a (very) basic example:
 * [Field Configuration](wiki/field-configuration) - An overview of the common options available to configure a form field via the `IFieldConfiguration` interface
 * [HTML Attributes](wiki/html-attributes) - An overview of how to define HTML attributes using the `HtmlAttributes` class
 
-## Form Structure
+## Form structure
 Examples for generating a form and each type of default component within the form. The following pages show both the ChameleonForms syntax, as well as the default generated HTML (which you can easily override to suit your own needs).
 * [Form](wiki/the-form) - How to output and configure the containing form
 * [Message](wiki/the-message) - How to output and configure a message

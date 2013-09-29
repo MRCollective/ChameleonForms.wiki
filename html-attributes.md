@@ -233,7 +233,28 @@ var d2 = h.ToDictionary() // Dictionary<string, object>, most MVC methods take t
 Extending HTML Attributes
 -------------------------
 
+You can easily create your own methods on HTML Attributes by creating an extension method, e.g.:
 
+```c#
+public static HtmlAttributesExtensions 
+{
+    public static HtmlAttributes Coordinate(this HtmlAttributes attrs, Coordinate c)
+    {
+        return attrs.Attr(data_coordinate => JsonConvert.Serialize(c));
+    }
+}
+```
 
-Lazy HTML Attributes
---------------------
+Then you could do:
+
+```c#
+using (var n = f.BeginNavigation()) {
+    @n.Button(Model.Coordinate1.ToString()).Coordiante(Model.Coordinate1)
+    @n.Button(Model.Coordinate2.ToString()).Coordiante(Model.Coordinate2)
+    @n.Button(Model.Coordinate3.ToString()).Coordiante(Model.Coordinate2)
+}
+```
+
+Create methods that chain HTML Attributes
+-----------------------------------------
+

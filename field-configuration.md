@@ -433,11 +433,11 @@ If you are using the `Bag` property then you will likely need to create your own
 How does the IFieldConfiguration output the Field HTML?
 -------------------------------------------------------
 
-The astute viewer will notice that the various `FieldFor`, `LabelFor` and `ValidationMessageFor` extension methods all return an `IFieldConfiguration`, yet when you prefix the call with `@` and regardless of whether or not you chain any Field Configuration methods will always output the correct HTML.
+The astute viewer will notice that the various `FieldFor`, `LabelFor` and `ValidationMessageFor` extension methods all return an `IFieldConfiguration` as opposed to a `string`, yet when prefixed  with `@` (with or without chaining any Field Configuration methods) will always output the correct HTML.
 
-This is done by:
+This works because:
 
-* The `IFieldConfiguration` interface extends `IHtmlString`, which forces it to implement to `.ToHtmlString()` method, which will be called by razor via the `@` operator
-* All the methods on `IFieldConfiguration` return the same `IFieldConfiguration` object so the `@` operator will apply to that Field Configuration regardless of what methods the user calls
-* The `SetField(IHtmlString)` method or the `SetField(Func<IHtmlString>)` method will be called before returning the `IFieldConfiguration` to indicate what HTML should be outputted by the Field Configuration when the `.ToHtmlString()` method is called
-* The `SetField` method allows for lazy evaluation to the generation of the HTML to output can occur after all of the `IFieldConfiguration` methods have been called (thus mutating the Field Configuration)
+* The `IFieldConfiguration` interface extends `IHtmlString`, which forces it to implement the `.ToHtmlString()` method (which will be called by razor via the `@` operator)
+* All the methods on `IFieldConfiguration` return the same instance of the `IFieldConfiguration` object so the `@` operator will apply to that Field Configuration regardless of what methods the user calls
+* The `SetField(IHtmlString)` method or the `SetField(Func<IHtmlString>)` method will be called before returning the `IFieldConfiguration` to indicate what HTML should be output by the Field Configuration when the `.ToHtmlString()` method is called
+* The `SetField` method approach allows for lazy evaluation of the HTML to output, meaning the HTML generation can occur after all of the `IFieldConfiguration` methods have been called (thus mutating the Field Configuration)

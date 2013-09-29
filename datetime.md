@@ -129,8 +129,7 @@ You can also combine one of the supported date formats with one of the supported
 
 To see what each of the format identifiers means, please consult the [relevant MSDN documentation](http://msdn.microsoft.com/en-us/library/8kb3ddd4.aspx).
 
-Want another format?
---------------------
+### Want another format?
 
 If you want support for another format string, please [lodge an issue](https://github.com/MRCollective/ChameleonForms/issues) or send us a pull request.
 

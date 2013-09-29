@@ -1,7 +1,7 @@
 Boolean Fields
 ==============
 
-If you need to collect Boolean data you need a `bool` or `bool?` model property, e.g.:
+If you need to collect Boolean data you can use a `bool` or `bool?` model property, e.g.:
 
 ```c#
     public bool BooleanField { get; set; }

@@ -42,6 +42,7 @@ In order to provide a nice server-side validation experience, ChameleonForms pro
 * It will output the date using the format string just like Editor Templates
 * It provides a model binder that will perform server-side validation using that format string as a guide
     * By default, when you install the NuGet package this model binder will be registered for `DateTime` and `DateTime?` properties
+* You don't have much control over the format that you want your users to enter the date in
 
 You should be able to see if you have the model binder registered by searching for the `App_Start\RegisterChameleonFormsComponents.cs` file, which should look something like:
 
@@ -74,6 +75,8 @@ ModelBinders.Binders.Add(typeof(DateTime?), new DateTimeModelBinder());
 
 Client-side validation
 ----------------------
+
+
 
 Configurability
 ---------------

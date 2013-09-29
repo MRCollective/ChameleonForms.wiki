@@ -258,13 +258,13 @@ using (var n = f.BeginNavigation()) {
 Create methods that chain HTML Attributes
 -----------------------------------------
 
-If you want to return a HTML Attributes object from a method so that the user can chain attribute methods off it before outputting it in a view (like the [Navigation buttons](the-navigation)) then it will be tricky to achieve.
+Returning a HTML Attributes object from a method so that the user can chain attribute methods off it before outputting it in a view (like the [Navigation buttons](the-navigation)) can be tricky by default, so ChameleonForms provides a special way to handle this situation.
 
 If the HTML that your are outputting relies on the HTML Attributes to be defined, then you don't want to generate it until after the final chaining call is made. Luckily, you know when the final call is made because MVC will call the `ToHtmlString` method for you (since HtmlAttributes overrides the `IHtmlString` interface).
 
-The only problem is you don't have control over the code in `ToHtmlString` since it's inside ChameleonForms, and in fact the `ToHtmlString` method returns the HTML for the attributes by default as shown above.
+The only remaining problem is that you don't have control over the code in `ToHtmlString` since it's inside ChameleonForms, and in fact the `ToHtmlString` method returns the HTML for the attributes by default as shown above.
 
-The class you need to use in this case is `LazyHtmlAttributes`, which is in the `ChameleonForms.Template` namespace. If you new up one of those and return it (but make the method return type `HtmlAttributes` then you have the ability to define what HTML gets output when the `ToHtmlString` method is called.
+The class you need to use in this case is `LazyHtmlAttributes`, which is in the `ChameleonForms.Template` namespace. If you new up one of those and return it (but make the method return type `HtmlAttributes` then you have the ability to define what HTML is output when the `ToHtmlString` method is called.
 
 ### Simple example
 
@@ -293,7 +293,7 @@ Then if you put the following in your view:
 @Html.Paragraph("Display some text").Id("paragraphId").AddClass("a-class").Attr(data_some_data => "{mydata:true}")
 ```
 
-Then it would output the following HTML:
+It would output the following HTML:
 
 ```html
 <p class="a-class" data-some-data="{mydata:true}" id="paragraphId">Display some text</p>

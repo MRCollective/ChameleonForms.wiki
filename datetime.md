@@ -26,8 +26,10 @@ If you specify a `[DisplayFormat]` then it will change the HTML to:
 <input %validationAttrs% data-val-format="%formatString%" %htmlAttributes% id="%propertyName%" name="%propertyName%" type="text" value="%value%" />
 ```
 
-Server-side validation
-----------------------
+To find out why see the [Client-side validation](#Client-side_validation) section below.
+
+Server-side validation and binding
+----------------------------------
 
 By default MVC will attempt to parse a `DateTime` with whatever culture the thread is running as. This has a number of implications:
 
@@ -51,7 +53,7 @@ using ChameleonForms.ModelBinders;
 using System;
 using System.Web.Mvc;
 
-[assembly: WebActivator.PreApplicationStartMethod(typeof($rootnamespace$.App_Start.RegisterChameleonFormsComponents), "Start")]
+[assembly: WebActivator.PreApplicationStartMethod(typeof(%yourNamespace%.App_Start.RegisterChameleonFormsComponents), "Start")]
  
 namespace %yourNamespace%.App_Start
 {
@@ -61,6 +63,7 @@ namespace %yourNamespace%.App_Start
         {
             ModelBinders.Binders.Add(typeof(DateTime), new DateTimeModelBinder());
             ModelBinders.Binders.Add(typeof(DateTime?), new DateTimeModelBinder());
+            // ...
         }
     }
 }
@@ -76,7 +79,57 @@ ModelBinders.Binders.Add(typeof(DateTime?), new DateTimeModelBinder());
 Client-side validation
 ----------------------
 
+ChameleonForms also provides a way for you to hook into the unobtrusive validation library that ASP.NET MVC uses to validate that the date format the user specifies is OK or not against the format string you provided.
 
+In order for this to work you need to:
+
+1. Reference the [jquery.validate.unobtrusive.chameleon.js](https://github.com/MRCollective/ChameleonForms/blob/master/ChameleonForms.Example/Scripts/jquery.validate.unobtrusive.chameleon.js) file
+    * By default, when you install ChameleonForms by NuGet this file will be placed into `Scripts\jquery.validate.unobtrusive.chameleon.js` for you.
+2. Include the `data-val="true"` attribute to turn on unobtrusive validation for that field
+3. Include the `data-val-date="%errorMessageIfDateIsIncorrect%"` attribute to indicate the field is a date and what message should display if the user enters an invalid date
+4. Include the `data-val-format="%formatString%"` attribute to indicate the format string that should be validated against
+
+### Limitations
+
+Only the following date format strings are supported:
+
+* `d/M/yyyy`
+* `d-M-yyyy`
+* `d/M/yy`
+* `d-M-yy`
+* `dd/MM/yyyy`
+* `dd-MM-yyyy`
+* `dd/MM/yy`
+* `dd-MM-yy`
+* `M/d/yyyy`
+* `M-d-yyyy`
+* `M/d/yy`
+* `M-d-yy`
+* `MM/dd/yyyy`
+* `MM-dd-yyyy`
+* `MM/dd/yy`
+* `MM-dd-yy`
+* `yyyy/MM/dd`
+* `yyyy-MM-dd`
+* `yyyy/M/d`
+* `yyyy-M-d`
+
+Only the following time format strings are supported:
+
+* `hmmtt`
+* `hmmsstt`
+* `hhmmtt`
+* `hhmmsstt`
+* `Hmm`
+* `Hmmss`
+* `HHmm`
+* `HHmmss`
+
+You can also combine one of the supported date formats with one of the supported time formats if the date format is first, followed by whitespace and then the time format.
+
+To see what each of the format identifiers means, please consult the [relevant MSDN documentation](http://msdn.microsoft.com/en-us/library/8kb3ddd4.aspx).
+
+If you want support for another format string, please [lodge an issue](https://github.com/MRCollective/ChameleonForms/issues) or send us a pull request.
 
 Configurability
 ---------------

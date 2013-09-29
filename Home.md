@@ -34,16 +34,19 @@ So what does a ChameleonForms form look like? Here is a (very) basic example:
 * [Comparison](wiki/comparison) - See an example of a ChameleonForms form versus a traditional MVC form
 * [Changing to Twitter Bootstrap template](wiki/bootstrap-template) - Changing from the default template to the Twitter Bootstrap template
 * [Automatically sentence case form labels](wiki/auto-sentence-case) - How to automatically sentence case your form labels without having to annotate them with `[DisplayName]` by adding a single line to `global.asax`
+* [Field Configuration](wiki/field-configuration) - An overview of the common options available to configure a form field via the `IFieldConfiguration` interface
+* [HTML Attributes](wiki/html-attributes) - An overview of how to define HTML attributes using the `HtmlAttributes` class
+
+## Form Structure
+Examples for generating a form and each type of default component within the form. The following pages show both the ChameleonForms syntax, as well as the default generated HTML (which you can easily override to suit your own needs).
 * [Form](wiki/the-form) - How to output and configure the containing form
 * [Message](wiki/the-message) - How to output and configure a message
 * [Section](wiki/the-section) - How to output and configure a form section
 * [Navigation](wiki/the-navigation) - How to output and configure a form navigation area and add buttons to it
 * [Field](wiki/field) - How to output and configure templated fields
-* [Field Element](wiki/field-element) - How to output the HTML for a field
-* [Field Label](wiki/field-label) - How to output and configure field labels
-* [Field Validation HTML](wiki/field-validation-html) - How to output validation messages for a field
-* [Field Configuration](wiki/field-configuration) - An overview of the common options available to configure a form field via the `IFieldConfiguration` interface
-* [HTML Attributes](wiki/html-attributes) - An overview of how to define HTML attributes using the `HtmlAttributes` class
+    * [Field Element](wiki/field-element) - How to output the HTML for a field
+    * [Field Label](wiki/field-label) - How to output and configure field labels
+    * [Field Validation HTML](wiki/field-validation-html) - How to output validation messages for a field
 
 ## Field types
 * [Boolean fields](wiki/boolean) - Display booleans as a single checkbox, a select-list or a list of radio checkboxes

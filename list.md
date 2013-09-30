@@ -134,11 +134,14 @@ For example:
 
         public override object BindModel(ControllerContext controllerContext, ModelBindingContext bindingContext)
         {
-            var model = (InvoiceSelectionViewModel) base.BindModel(controllerContext, bindingContext);
+            var model = new InvoiceSelectionViewModel
+            {
+                Invoices = _queryExecutor.Execute(new GetInvoices(controllerContext.HttpContext.User.Identity.Name))
+            };
 
-            model.Invoices = _queryExecutor.Execute(new GetInvoices(controllerContext.HttpContext.User.Identity.Name));
+            bindingContext.ModelMetadata.Model = model;
 
-            return model;
+            return base.BindModel(controllerContext, bindingContext);
         }
     }
 ```

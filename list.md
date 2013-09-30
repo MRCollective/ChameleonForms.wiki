@@ -101,6 +101,54 @@ So in the above example when outputting the Field Element HTML for the `ListId` 
 </select>
 ```
 
+Server-side validation
+----------------------
+
+If you want to provide server-side validation protection of the value the user submitted then the `[ExistsIn]` attribute will automatically take care of this for you by default.
+
+If you don't want to perform server-side validation then pass through `false` to the `enableValidation` value when adding the attribute, e.g.:
+
+```c#
+    [ExistsIn("ListValues", "Id", "Name", enableValidation: false)]
+    public int ListId { get; set; }
+```
+
+If you want to take advantage of the server-side validation then the list needs to be populated when the `DefaultModelBinder` binds the property with the `[ExistsIn]` attribute specified. If the list is null at that point and validation is enabled then an exception will be thrown. If you want to specify the list at the right time then you have two options:
+
+1. Define the list in the constructor (like the above example)
+2. Create a custom model binder for your model type that creates the list first
+    * This allows you to populate the list using the database by dependency injecting your database access component into the model binder (assuming you have model binders set up with your DI framework)
+    * This also allows you to [easily unit test the model binder](http://blog.mdavies.net/2013/06/07/unit-testing-mvc3mvc4-model-binders/)
+
+For example:
+
+```c#
+    public class InvoiceSelectionViewModelBinder : DefaultModelBinder
+    {
+        private readonly IQueryExecutor _queryExecutor;
+
+        public InvoiceSelectionViewModelBinder(IQueryExecutor queryExecutor)
+        {
+            _queryExecutor = queryExecutor;
+        }
+
+        public override object BindModel(ControllerContext controllerContext, ModelBindingContext bindingContext)
+        {
+            var model = (InvoiceSelectionViewModel) base.BindModel(controllerContext, bindingContext);
+
+            model.Invoices = _queryExecutor.Execute(new GetInvoices(controllerContext.HttpContext.User.Identity.Name));
+
+            return model;
+        }
+    }
+```
+
+Remember to register the model binder with your type by using the following in `Global.asax.cs` (or, if you want dependency injection getting your DI framework to do it for you using attributes, e.g. [Autofac](http://alexmg.com/post/2010/12/08/Model-Binder-Injection-in-Autofac-ASPNET-MVC-3-Integration.aspx)):
+
+```c#
+ModelBinders.Binders.Add(typeof(%yourModelType%), new %modelBinderType%());
+```
+
 Configurability
 ---------------
 

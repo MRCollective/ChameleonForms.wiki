@@ -59,7 +59,7 @@ This will change the default HTML for a both Required and non-Required list of e
 ```html
 <ul>
 %foreach enum value x with increment i %
-    <li><input checked="checked" %validationAttrs% %htmlAttributes% id="%propertyName%_%i%" name="%propertyName%" type="checkbox" value="%x.ToString()%" /> <label for="%propertyName%_%i%">%x.Humanize()%</label></li>
+    <li><input %validationAttrs% %htmlAttributes% id="%propertyName%_%i%" name="%propertyName%" type="checkbox" value="%x.ToString()%" /> <label for="%propertyName%_%i%">%x.Humanize()%</label></li>
 %endforeach%
 </ul>
 ```

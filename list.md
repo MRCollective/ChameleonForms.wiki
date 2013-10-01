@@ -42,6 +42,11 @@ The `ExistsIn` attribute looks like this:
     public class ExistsInAttribute : ValidationAttribute, IMetadataAware
     {
         /// <summary>
+        /// Application-wide configuration for whether or not to enable ExistsIn validation.
+        /// </summary>
+        public static bool EnableValidation = true;
+
+        /// <summary>
         /// Instantiates an <see cref="ExistsInAttribute"/>.
         /// </summary>
         /// <param name="listProperty">The name of the property containing the list this property should reference.</param>

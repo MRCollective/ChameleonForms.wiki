@@ -98,16 +98,6 @@ This will change the default HTML for both Required and non-Required fields with
 ```html
 <ul>
 %foreach item x in Model.{ListProperty} with increment i%
-    <li><input %validationAttrs% %htmlAttributes% id="%propertyName%_%i%" name="%propertyName%" type="radio" value="%x.{ValueProperty}%"> <label for="%propertyName%_%i%">%x.{NameProperty}%</label></li>
-%endforeach%
-</ul>
-```
-
-And it will change the default HTML for the non-Required nullable list id field as shown above to:
-
-```html
-<ul>
-%foreach item x in Model.{ListProperty} with increment i%
     <li><input %htmlAttributes% id="%propertyName%_%i%" name="%propertyName%" type="checkbox" value="%x.{ValueProperty}%"> <label for="%propertyName%_%i%">%x.{NameProperty}%</label></li>
 %endforeach%
 </ul>

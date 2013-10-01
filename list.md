@@ -47,8 +47,16 @@ The `ExistsIn` attribute looks like this:
         /// <param name="listProperty">The name of the property containing the list this property should reference.</param>
         /// <param name="valueProperty">The name of the property of the list items to use for the value</param>
         /// <param name="nameProperty">The name of the property of the list items to use for the name/label</param>
-        /// <param name="enableValidation">Whether or not to enable server-side validation</param>
-        public ExistsInAttribute(string listProperty, string valueProperty, string nameProperty, bool enableValidation = true) { ... }
+        public ExistsInAttribute(string listProperty, string valueProperty, string nameProperty) { ... }
+
+        /// <summary>
+        /// Instantiates an <see cref="ExistsInAttribute"/>.
+        /// </summary>
+        /// <param name="listProperty">The name of the property containing the list this property should reference.</param>
+        /// <param name="valueProperty">The name of the property of the list items to use for the value</param>
+        /// <param name="nameProperty">The name of the property of the list items to use for the name/label</param>
+        /// <param name="enableValidation">Optional override for ExistsIn server-side validation configuration (if not specified, static configuration setting ExistsInAttribute.EnableValidation is used)</param>
+        public ExistsInAttribute(string listProperty, string valueProperty, string nameProperty, bool enableValidation) { ... }
     }
 ```
 
@@ -106,12 +114,19 @@ Server-side validation
 
 If you want to provide server-side validation protection of the value the user submitted then the `[ExistsIn]` attribute will automatically take care of this for you by default.
 
-If you don't want to perform server-side validation then pass through `false` to the `enableValidation` value when adding the attribute, e.g.:
+If you don't want to perform server-side validation then you can either:
 
+* Turn off Exists In validation globally by setting the appropriate setting in your `Application_Start` function (or a method it calls) within `Global.asax.cs`:
+```c#
+ExistsInAttribute.EnableValidation = false;
+```
+* Turn off validation on a per-usage basis by setting `false` to the `enableValidation` value when adding the attribute, e.g.:
 ```c#
     [ExistsIn("ListValues", "Id", "Name", enableValidation: false)]
     public int ListId { get; set; }
 ```
+
+If you turn off validation globally, but want to enable it for a specific usage then you can pass `true` to the `enableValidation` attribute - any value specified for it will override the global default.
 
 If you want to take advantage of the server-side validation then the list needs to be populated when the `DefaultModelBinder` binds the property with the `[ExistsIn]` attribute specified. If the list is null at that point and validation is enabled then an exception will be thrown. If you want to specify the list at the right time then you have two options:
 

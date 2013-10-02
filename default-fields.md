@@ -6,10 +6,10 @@ If you need to collect some sort of primitive value from the user such as a stri
 ```c#
 public string StringField { get; set; }
 public int IntField { get; set; }
-public int NullableIntField { get; set; }
+public int? NullableIntField { get; set; }
 ```
 
-A non-nullable type will automatically be Required and a nullable type can be made to be Required by annotating with the `[Required]` attribute (but allows you to start off with a blank value when using `null` so you don't bias the user's input).
+A non-nullable type will always be Required and a nullable type can be made to be Required by annotating with the `[Required]` attribute (but allows you to start off with a blank value when using `null` so you don't bias the user's input).
 
 Default HTML
 ------------

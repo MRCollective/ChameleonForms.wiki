@@ -1,5 +1,4 @@
 # ChameleonForms Documentation
-Warning: This documentation is a work in progress; many of the links are 404's.
 
 ## Overview
 ChameleonForms takes away the pain and repetition of building forms with ASP.NET MVC by following a philosophy of:

@@ -5,7 +5,7 @@ If you need to collect a password then you can use the `[DataType]` attribute in
 
 ```c#
 [DataType(DataType.Password)]
-public string TextareaField { get; set; }
+public string PasswordField { get; set; }
 ```
 
 Default HTML

@@ -7,7 +7,7 @@ If you need to collect uploaded file data then you can use ASP.NET MVC's `HttpPo
 public HttpPostedFileBase FileUpload { get; set; }
 ```
 
-In order for this to work you will need to set the encoding type on the form to `multipart/form-data` ([see this post](http://stackoverflow.com/questions/4526273/what-does-enctype-multipart-form-data-mean)), e.g.:
+In order for file uploads to work you will need to set the encoding type on the form to `multipart/form-data` ([as opposed to the default](http://stackoverflow.com/questions/4526273/what-does-enctype-multipart-form-data-mean)), e.g.:
 
 ```c#
 @using (var f = Html.BeginChameleonForm(encType: EncType.Multipart)) {

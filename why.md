@@ -50,13 +50,13 @@ ChameleonForms:
 * Encourages a **minimum of repetition** - most of the time you only need to specify the property of the field you are outputting and it will work out everything else (label, validation HTML, field type based on model metadata, etc.)
 * Gives you the flexibility to **make tweaks to each field quickly, easily and consistently** using a discoverable, fluent API
 * Has a lot of nice support in **handling some of the things that are a pain in out-of-the-box ASP.NET MVC**:
-    * binding and validation dates in different formats
+    * binding and validating dates in different formats
     * showing enums as drop-down lists or lists of radio boxes
     * correctly handling multiple-select controls
     * correctly handling default options in drop-down lists and radio/checkbox lists
-* Deliberately doesn't provide a "magic" equivalent of `Html.EditorForModel` equivalent since we believe that you should be able to **break out into HTML at any point in the form** as well as have the per-field flexibility described above
 * Has an extensibility model that allows you to **redefine and extend it at almost every level**
 * Has a very **comprehensive set of unit tests and UI-automation tests** to give confidence that it has been produced to a high standard of quality and is unlikely to have regressions
+* Deliberately doesn't provide a equivalent of the "magic" `Html.EditorForModel` since we believe that you should be able to **break out into HTML at any point in the form** as well as have the per-field flexibility described above
 
 ## Flexibility
 We've mentioned it a few times in this post, but the 5% of cases where you need to break the mould and do something a bit different is a really important consideration. All too often people use forms solutions that are over-generalised and over-architected; this will *always* lead to situations where it doesn't quite fit and you have to abandon the whole library for a particular form.

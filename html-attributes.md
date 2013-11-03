@@ -258,7 +258,7 @@ using (var n = f.BeginNavigation()) {
 Create methods that chain HTML Attributes
 -----------------------------------------
 
-Returning a HTML Attributes object from a method so that the user can chain attribute methods off it before outputting it in a view (like the [Navigation buttons](the-navigation)) can be tricky by default, so ChameleonForms provides a special way to handle this situation.
+Returning a HTML Attributes object from a method so that the user can chain attribute methods off it before outputting it in a view (like the [Navigation Buttons](the-navigation)) can be tricky by default, so ChameleonForms provides a special way to handle this situation.
 
 If the HTML that your are outputting relies on the HTML Attributes to be defined, then you don't want to generate it until after the final chaining call is made. Luckily, you know when the final call is made because MVC will call the `ToHtmlString` method for you (since HtmlAttributes overrides the `IHtmlString` interface).
 

@@ -123,6 +123,11 @@ using (var n = f.BeginNavigation()) {
 }
 ```
 
+Extending Navigation Buttons
+----------------------------
+
+See [the HTML Attributes documentation](https://github.com/MRCollective/ChameleonForms/wiki/html-attributes#extending-navigation-buttons-specifically) for more information.
+
 Default HTML
 ------------
 
@@ -166,4 +171,251 @@ If you specify a name, value and content the HTML will be (if you call this meth
 
 ```html
 <button type="submit" name="%name%" id="%name%" value="%value%" (%htmlAttributes%)>%content%</button>
+```
+
+Twitter Bootstrap 3 HTML
+------------------------
+
+# Begin HTML
+
+### Begin HTML
+
+```html
+        <div class="btn-group">
+```
+
+### End HTML
+
+```html
+        </div>
+```
+
+### Button/Reset/Submit HTML
+
+The HTML is the same except a class of `btn` will always be added and if no emphasis classes are added (see below) then a class of `btn-default` will be added.
+
+### Add emphasis style
+
+There is an extension method in the `ChameleonForms.Templates.TwitterBootstrap3` namespace that allows you to add an emphasis style to the buttons:
+
+```c#
+        /// <summary>
+        /// Adds the given emphasis to the button.
+        /// </summary>
+        /// <example>
+        /// @n.Submit("Submit").WithStyle(EmphasisStyle.Warning)
+        /// </example>
+        /// <param name="attrs">The Html Attributes from a navigation button</param>
+        /// <param name="style">The style of button</param>
+        /// <returns>The Html Attribute object so other methods can be chained off of it</returns>
+        public static ButtonHtmlAttributes WithStyle(this ButtonHtmlAttributes attrs, EmphasisStyle style)
+        {
+            attrs.AddClass(string.Format("btn-{0}", style.ToString().ToLower()));
+            return attrs;
+        }
+```
+
+The `EmphasisStyle` enum is as follows:
+
+```c#
+    /// <summary>
+    /// Twitter Bootstrap alert/emphasis colors: http://getbootstrap.com/css/#type-emphasis
+    /// </summary>
+    public enum EmphasisStyle
+    {
+        /// <summary>
+        /// Default styling.
+        /// </summary>
+        Default,
+        /// <summary>
+        /// Primary action styling.
+        /// </summary>
+        Primary,
+        /// <summary>
+        /// Success styling.
+        /// </summary>
+        Success,
+        /// <summary>
+        /// Information styling.
+        /// </summary>
+        Info,
+        /// <summary>
+        /// Warning styling.
+        /// </summary>
+        Warning,
+        /// <summary>
+        /// Danger styling.
+        /// </summary>
+        Danger
+    }
+```
+
+You can use the extension method like this:
+
+```c#
+@using (var n = f.BeginNavigation()) {
+    @n.Submit("Submit").WithStyle(EmphasisStyle.Primary)
+}
+```
+
+Which would result in:
+
+```html
+<div class="btn-group">
+    <button type="submit" class="btn btn-primary">Submit</button>
+</div>
+```
+
+In order to be able to swap out the extension method usage across your application easily if you change your form template we recommend that rather than adding a using statement to `ChameleonForms.Templates.TwitterBootstrap3` for each view that has a form using the extension method you [add the namespace to your `Views\Web.config` file](getting-started#namespaces-in-viewswebconfig).
+
+### Change button size
+
+There is an extension method in the `ChameleonForms.Templates.TwitterBootstrap3` namespace that allows you to change the size of your buttons:
+
+```c#
+        /// <summary>
+        /// Changes the button to use the given size.
+        /// </summary>
+        /// <example>
+        /// @n.Submit("Submit").WithSize(ButtonSize.Large)
+        /// </example>
+        /// <param name="attrs">The Html Attributes from a navigation button</param>
+        /// <param name="size">The size of button</param>
+        /// <returns>The Html Attribute object so other methods can be chained off of it</returns>
+        public static ButtonHtmlAttributes WithSize(this ButtonHtmlAttributes attrs, ButtonSize size)
+        {
+            if (size != ButtonSize.Default)
+                attrs.AddClass(string.Format("btn-{0}", size.Humanize()));
+            return attrs;
+        }
+```
+
+The `ButtonSize` enum is as follows:
+
+```c#
+    /// <summary>
+    /// Twitter Bootstrap button sizes: http://getbootstrap.com/css/#buttons-sizes
+    /// </summary>
+    public enum ButtonSize
+    {
+        /// <summary>
+        /// Extra small button size.
+        /// </summary>
+        [Description("xs")]
+        ExtraSmall,
+        /// <summary>
+        /// Small button size.
+        /// </summary>
+        [Description("sm")]
+        Small,
+        /// <summary>
+        /// Default button size.
+        /// </summary>
+        Default,
+        /// <summary>
+        /// Large button size.
+        /// </summary>
+        [Description("lg")]
+        Large
+    }
+```
+
+You can use the extension method like this:
+
+```c#
+@using (var n = f.BeginNavigation()) {
+    @n.Submit("Submit").WithSize(ButtonSize.Large)
+}
+```
+
+Which would result in:
+
+```html
+<div class="btn-group">
+    <button type="submit" class="btn btn-default btn-lg">Submit</button>
+</div>
+```
+
+In order to be able to swap out the extension method usage across your application easily if you change your form template we recommend that rather than adding a using statement to `ChameleonForms.Templates.TwitterBootstrap3` for each view that has a form using the extension method you [add the namespace to your `Views\Web.config` file](getting-started#namespaces-in-viewswebconfig).
+
+### Add icon to button
+
+There is an extension method in the `ChameleonForms.Templates.TwitterBootstrap3` namespace that allows you to add icons to your buttons:
+
+```c#
+        /// <summary>
+        /// Adds the given icon to the start of a navigation button.
+        /// </summary>
+        /// <example>
+        /// @n.Submit("Submit").WithIcon("arrow-right")
+        /// // Output:
+        /// &lt;button type="submit">&lt;span class="glyphicon glyphicon-arrow-right">&lt;/span> Submit&lt;/button>
+        /// </example>
+        /// <param name="attrs">The Html Attributes from a navigation button</param>
+        /// <param name="icon">The icon to use; see http://getbootstrap.com/components/#glyphicons-glyphs</param>
+        /// <returns>The Html Attribute object so other methods can be chained off of it</returns>
+        public static ButtonHtmlAttributes WithIcon(this ButtonHtmlAttributes attrs, string icon)
+        {
+            attrs.Attr(TwitterBootstrapFormTemplate.IconAttrKey, icon);
+            return attrs;
+        }
+```
+
+You can see the list of possible icon names to choose from on the [Twitter Bootstrap documentation site](http://getbootstrap.com/components/#glyphicons) (drop the `glyphicon-` e.g. use `adjust` instead of `glyphicon-adjust`).
+
+You can use the extension method like this:
+
+```c#
+@using (var n = f.BeginNavigation()) {
+    @n.Submit("Submit").WithIcon("adjust")
+}
+```
+
+Which would result in:
+
+```html
+<div class="btn-group">
+    <button type="submit" class="btn btn-default"><span class="glyphicon glyphicon-adjust"></span> Submit</button>
+</div>
+```
+
+In order to be able to swap out the extension method usage across your application easily if you change your form template we recommend that rather than adding a using statement to `ChameleonForms.Templates.TwitterBootstrap3` for each view that has a form using the extension method you [add the namespace to your `Views\Web.config` file](getting-started#namespaces-in-viewswebconfig).
+
+### Example
+Here is an example from the example project of what the buttons can look like:
+
+~[Screenshot of buttons generated using Twitter Bootstrap 3 template](bootstrap-buttons.png)
+
+Here is the code that generated the above screenshot:
+
+```c#
+    using (var n = f.BeginNavigation())
+    {
+        @n.Button("text button").WithStyle(EmphasisStyle.Primary).WithSize(ButtonSize.Default)
+        @n.Button(new HtmlString("<strong>html button</strong>")).AddClass("random-class")
+        @n.Reset("text reset").WithIcon("refresh")
+        @n.Reset(new HtmlString("<strong>html reset</strong>"))
+        @n.Submit(new HtmlString("<strong>html submit</strong>"))
+        @n.Submit("text submit").WithStyle(EmphasisStyle.Danger)
+        @n.Submit("name", "value", new HtmlString("<strong>html submit with value</strong>"))
+        @n.Submit("name", "value").WithIcon("star").WithStyle(EmphasisStyle.Success)
+    }
+    
+    using (var n = f.BeginNavigation())
+    {
+        @n.Button("Small button 1").WithSize(ButtonSize.Small)
+        @n.Button("Small button 2").WithSize(ButtonSize.Small)
+    }
+    
+    using (var n = f.BeginNavigation())
+    {
+        @n.Button("Extra small button 1").WithSize(ButtonSize.ExtraSmall)
+        @n.Button("Extra small button 2").WithSize(ButtonSize.ExtraSmall)
+    }
+    
+    using (var n = f.BeginNavigation())
+    {
+        @n.Button("Large button 1").WithSize(ButtonSize.Large)
+        @n.Button("Large button 2").WithSize(ButtonSize.Large)
+    }
 ```

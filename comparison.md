@@ -165,7 +165,7 @@ On first glance the syntax of the Editor Templates example and the ChameleonForm
 * If you want an enum to show up as a drop-down you have to create an editor template for every enum in your application
     * ChameleonForms automatically outputs an enum field as a dropdown
 * If you want to change from a drop-down to a list of radio buttons for a particular field then you will need to do it inline every time or add extra code to every editor template that you want to do it for (or provide some sort of parent editor template that all of them use)
-    * You can use `.AsList()` to specify that the field should be a list of radio buttons instead, e.g. `@s.FieldFor(m => m.EnumField).AsList()`
+    * You can use `.AsRadioList()` to specify that the field should be a list of radio buttons instead, e.g. `@s.FieldFor(m => m.EnumField).AsRadioList()`
 * In order to get it working that way we had to add 27 files with a total of 227 lines of code (big thanks to [Dan Malcolm](http://www.danmalcolm.com/2013/06/using-razor-to-customise-templates-used.html) for [converting the standard Editor Templates to Razor](https://github.com/danmalcolm/mvc-razor-display-and-editor-templates)) - if you wanted to provide test coverage of the form output then you would have even more files and lines of code
     * With ChameleonForms you simply `Install-Package ChameleonForms` using NuGet Package Manager Console and you are good to go
 

@@ -127,14 +127,8 @@ Default HTML
 
 ```html
       <div class="%messagetype%_message">
-          <h3>%heading%</h3>
+          %if heading%<h3>%heading%</h3>%endif%
           <div class="message">
-```
-
-### Paragraph HTML
-
-```html
-<p>%content%</p>
 ```
 
 ### End HTML
@@ -143,3 +137,30 @@ Default HTML
           </div>
       </div>
 ```
+
+### Paragraph HTML
+
+```html
+<p>%content%</p>
+```
+
+Twitter Bootstrap 3 HTML
+------------------------
+
+### Begin HTML
+```html
+      <div class="panel panel-%messageType%">
+          %if heading%<div class="panel-heading"><h4 class="panel-title">%heading%</h4></div>%endif%
+          <div class="panel-body">
+```
+
+### End HTML
+
+```html
+          </div>
+      </div>
+```
+
+### Paragraph HTML
+
+Same as default.

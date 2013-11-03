@@ -11,13 +11,13 @@ The Field Element is the HTML that makes up a control to accept data from the us
 Outputting directly from the Form
 ---------------------------------
 
-To use a Field Generator to output the HTML for a standalone Field Element you can use the `FieldFor` extension method on the Form (with optional Field Configuration), e.g.:
+To use a Field Generator to output the HTML for a standalone Field Element you can use the `FieldElementFor` extension method on the Form (with optional Field Configuration), e.g.:
 
 ```c#
-@f.FieldFor(m => m.SomeField).ChainFieldConfigurationMethodsHere()
+@f.FieldElementFor(m => m.SomeField).ChainFieldConfigurationMethodsHere()
 ```
 
-The `FieldFor` extension method looks like this:
+The `FieldElementFor` extension method looks like this:
 
 ```c#
         /// <summary>
@@ -25,7 +25,7 @@ The `FieldFor` extension method looks like this:
         /// </summary>
         /// <example>
         /// @using (var f = Html.BeginChameleonForm()) {
-        ///     <p>@f.FieldFor(m => m.PositionTitle)</p>
+        ///     <p>@f.FieldElementFor(m => m.PositionTitle)</p>
         /// }
         /// </example>
         /// <typeparam name="TModel">The view model type for the current view</typeparam>
@@ -34,7 +34,7 @@ The `FieldFor` extension method looks like this:
         /// <param name="form">The form the field is being created in</param>
         /// <param name="property">A lamdba expression to identify the field to render the field for</param>
         /// <returns>A field configuration object that allows you to configure the field</returns>
-        public static IFieldConfiguration FieldFor<TModel, TTemplate, T>(this IForm<TModel, TTemplate> form, Expression<Func<TModel, T>> property) where TTemplate : IFormTemplate
+        public static IFieldConfiguration FieldElementFor<TModel, TTemplate, T>(this IForm<TModel, TTemplate> form, Expression<Func<TModel, T>> property) where TTemplate : IFormTemplate
         {
             var config = new FieldConfiguration();
             config.SetField(() => form.GetFieldGenerator(property).GetFieldHtml(config));

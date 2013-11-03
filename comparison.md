@@ -173,7 +173,7 @@ There are three things that you do get with the Editor Templates that you don't 
 
 * The Editor Templates automatically use HTML5 field types for numerics and dates
 * The Editor Templates understand all of the `[DataType()]` types (e.g. email address, URLs, etc.) and both uses HTML5 data-types (where appropriate) and includes relevant unobtrusive client-side validation properties (except for Password and Multiline Text, which ChameleonForms uses to output a password field and textarea field)
-* Editor Templates handle sub-view models that are shared across models, whereas it's difficult to do that in Chameleon (there are [plans in the backlog](https://trello.com/b/fSuyhwNZ/) to address this eventually).
+* Editor Templates can handle sub-view models that are shared across models, whereas it's difficult to do that in Chameleon (there are [plans in the backlog](https://trello.com/b/fSuyhwNZ/) to address this eventually).
 
 There are [plans in the backlog](https://trello.com/b/fSuyhwNZ/) to provide support for HTML5 field types and the DataTypes, but it has been deliberately deprioritised because:
 

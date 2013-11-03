@@ -319,7 +319,7 @@ In order to be able to swap out the extension method usage across your applicati
 
 ### Parent field
 
-** Begin HTML **
+**Begin HTML**
 
 The HTML is the same as the Field HTML specified above, but the last `<div>` is replaced with:
 
@@ -329,7 +329,7 @@ The HTML is the same as the Field HTML specified above, but the last `<div>` is 
                 <div class="col-xs-11">
 ```
 
-** End HTML **
+**End HTML**
 
 ```html
                 </div>

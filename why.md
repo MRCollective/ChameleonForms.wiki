@@ -32,7 +32,7 @@ ASP.NET MVC covers most of the pain points with building HTML forms that were de
 
 * If you are using `Html.EditorForModel`
     * You have little flexibility to account for the 5% of cases (let alone any little tweaks you want to make to fields that can't be accommodated with the attributes that Editor Templates know about - e.g. hints, html attributes, multiple fields appearing together, etc.)
-    * You will have inconsistencies across the site if you sometimes use `Html.EditorForModel` annd sometimes don't - this makes the site harder to understand and maintain for new developers and makes it harder to consistently apply changes to your templates
+    * You will have inconsistencies across the site if you sometimes use `Html.EditorForModel` and sometimes don't - this makes the site harder to understand and maintain for new developers and makes it harder to consistently apply changes to your templates
     * You need to create a [confusing editor template with reflection in it](http://bradwilson.typepad.com/blog/2009/10/aspnet-mvc-2-templates-part-3-default-templates.html) to change the default form template (but at least you can specify it in one place making it easier to modify consistently across your application when your template changes)
 * If you are not using `Html.EditorForModel` (i.e. you specify each field individually)
     * It's possible to incorrectly link the wrong property for the label for a field (e.g. a copy-paste error) - usually it should be picked up though since the label text will also not match

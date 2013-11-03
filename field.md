@@ -212,8 +212,6 @@ Twitter Bootstrap 3 HTML
 
 ### Input (except checkbox and file upload), textarea or select control
 
-**Begin HTML**
-
 ```html
         <div class="form-group%if !isValid% has-error%endif">
             %if withoutLabel%<span class="control-label">%endif%
@@ -222,20 +220,17 @@ Twitter Bootstrap 3 HTML
             %if isInputGroup or isRequired%
                 <div class="input-group">
             %endif%
-                %prependedHtml% %fieldElement class="form-control"% %appendedHtml%
+                %prependedHtml%
+                %fieldElement class="form-control"%
+                %appendedHtml%
                 %if isRequired%
                     <div class="input-group-addon required">%requiredDesignator%</div>
                 %endif%
-                %if isInputGroup or isRequired%
-                    </div>
-                %endif%
-                %hint% %validationHtml class="help-block"%
-```
-
-**End HTML**
-
-```html
-            </div>
+            %if isInputGroup or isRequired%
+                </div>
+            %endif%
+            %hint%
+            %validationHtml class="help-block"%
         </div>
 ```
 

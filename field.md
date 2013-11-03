@@ -212,15 +212,9 @@ Twitter Bootstrap 3 HTML
 
 ### Input (except checkbox and file upload), textarea or select control
 
-** Begin HTML **
+**Begin HTML**
 
 ```html
-    var isCheckboxControl = fieldConfiguration.GetBagData<bool>("IsCheckboxControl");
-    var isRadioOrCheckboxList = fieldConfiguration.GetBagData<bool>("IsRadioOrCheckboxList");
-    var isRequired = fieldMetadata != null && fieldMetadata.IsRequired;
-    var isInputGroup = (!isCheckboxControl && !isRadioOrCheckboxList && isRequired) || fieldConfiguration.GetBagData<bool>("DisplayAsInputGroup");
-
-
         <div class="form-group%if !isValid% has-error%endif">
             %if withoutLabel%<span class="control-label">%endif%
                 %labelHtml class="control-label"%
@@ -238,7 +232,7 @@ Twitter Bootstrap 3 HTML
                 %hint% %validationHtml class="help-block"%
 ```
 
-** End HTML **
+**End HTML**
 
 ```html
             </div>

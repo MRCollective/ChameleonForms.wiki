@@ -255,6 +255,30 @@ using (var n = f.BeginNavigation()) {
 }
 ```
 
+### Extending Navigation Buttons specifically
+
+[Navigation Buttons](the-navigation) return a sub-class of `HtmlAttributes` called `ButtonHtmlAttributes`. This allows to to target extension methods specifically for buttons rather than general HTML elements. As an example consider the following extension method in the Twitter Bootstrap 3 template to add a size to the button:
+
+```c#
+        /// <summary>
+        /// Changes the button to use the given size.
+        /// </summary>
+        /// <example>
+        /// @n.Submit("Submit").WithSize(ButtonSize.Large)
+        /// </example>
+        /// <param name="attrs">The Html Attributes from a navigation button</param>
+        /// <param name="size">The size of button</param>
+        /// <returns>The Html Attribute object so other methods can be chained off of it</returns>
+        public static ButtonHtmlAttributes WithSize(this ButtonHtmlAttributes attrs, ButtonSize size)
+        {
+            if (size != ButtonSize.Default)
+                attrs.AddClass(string.Format("btn-{0}", size.Humanize()));
+            return attrs;
+        }
+```
+
+It's worth noting that any button-specific extension methods must be invoked before calling any of the built-in `HtmlAttributes` methods since they return a HtmlAttributes instance rather than a `ButtonHtmlAttributes`.
+
 Create methods that chain HTML Attributes
 -----------------------------------------
 

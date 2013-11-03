@@ -234,12 +234,42 @@ Twitter Bootstrap 3 HTML
         </div>
 ```
 
-** File upload
-
 ** Single checkbox
+
+```html
+        <div class="checkbox%if !isValid% has-error%endif">
+            %prependedHtml%
+            %fieldElement%
+            %requiredDesignator%
+            %appendedHtml%
+            %hint%
+            %validationHtml class="help-block"%
+        </div>
+```
 
 ** Radio/Checkbox list
 
+        <div class="form-group%if !isValid% has-error%endif">
+            <span class="control-label">
+                %labelHtml% %requiredDesignator%
+            </span>
+            %prependedHtml%
+            %fieldElement%
+            %appendedHtml%
+            %hint%
+            %validationHtml class="help-block"%
+        </div>
+
+** Other (e.g. file upload)
+        <div class="form-group%if !isValid% has-error%endif">
+            %labelHtml%
+            %prependedHtml%
+            %fieldElement%
+            %requiredDesignator%
+            %appendedHtml%
+            %hint%
+            %validationHtml class="help-block"%
+        </div>
 
 ### Common elements
 
@@ -255,19 +285,49 @@ The `%hint%` is shown if a hint is specified in the Field Configuration:
 <div class="help-block form-hint">%hint</div>
 ```
 
+### Input Groups
+
+If the Field Element is within an [input group](http://getbootstrap.com/components/#input-groups) then the prepended and appended HTML will be wrapped in the following:
+
+```html
+<div class="input-group-addon">%html%</div>
+```
+
+A field is in an input group if:
+
+* The field is not a checkbox or radio list and the field is required (since the Form Template appends the required designator as an input group add-on)
+* You use the `AsInputGroup` extension method from the `ChameleonForms.Templates.TwitterBootstrap3` namespace on the `IFieldConfiguration`
+
+As an example of what you can do with the input group consider the following:
+
+```c#
+@s.FieldFor(m => m.Decimal).AsInputGroup().Append(".00").Prepend("$")
+```
+
+This will render like this:
+
+![Example of decimal field with input group](decimal-field-with-bootstrap-input-group.png)
+
+Obviously, that example doesn't make sense because the decimal already has the cents rendering the `.00` useless, but you get the idea.
+
+In order to be able to swap out the extension method usage across your application easily if you change your form template we recommend that rather than adding a using statement to `ChameleonForms.Templates.TwitterBootstrap3` for each view that has a form using the extension method you [add the namespace to your `Views\Web.config` file](getting-started#namespaces-in-viewswebconfig).
+
 ### Parent field
 
 ** Begin HTML **
+
+The HTML is the same as the Field HTML specified above, but the last `<div>` is replaced with:
+
 ```html
-            <dt>%labelHtml% %requiredDesignator%</dt>
-            <dd>
-                %prependedHtml% %fieldElement% %appendedHtml% %hint% %validationHtml%
-                <dl>
+            <div class="row nested-fields">
+                <div class="col-xs-1"></div>
+                <div class="col-xs-11">
 ```
 
 ** End HTML **
 
 ```html
-                </dl>
-            </dd>
+                </div>
+            </div>
+        </div>
 ```

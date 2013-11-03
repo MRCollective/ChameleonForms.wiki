@@ -149,7 +149,7 @@ Twitter Bootstrap 3 HTML
 
 ### Begin HTML
 ```html
-      <div class="panel panel-%messageType%">
+      <div class="panel panel-%messageType.ToTwitterEmphasisStyle()%">
           %if heading%<div class="panel-heading"><h4 class="panel-title">%heading%</h4></div>%endif%
           <div class="panel-body">
 ```

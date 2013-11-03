@@ -48,7 +48,7 @@ Default HTML
 The HTML for the Field Validation HTML is the same as calling:
 
 ```c#
-@Html.ValidationMessageFor(m => m.SomeField)
+@Html.ValidationMessageFor(m => m.SomeField, new { @class = %validationClasses% })
 ```
 
-The default Field Generator ignores any custom Field Configuration when generating the Field Validation HTML.
+The default Field Generator ignores all properties on the Field Configuration when generating the Field Validation HTML apart from the `ValidationClasses` property, which you can set using the `AddValidationClass` method.

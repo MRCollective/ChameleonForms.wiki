@@ -9,6 +9,8 @@ ChameleonForms takes away the pain and repetition of building forms with ASP.NET
 * **Beautiful, terse, fluent APIs** - it's a pleasure to read and write the code
 * **Extensible and flexible** core - you can extend or completely change anything you want at any layer of ChameleonForms and you can drop out to plain HTML at any point in your form for those moments where pre-prepared field types and templates just don't cut it
 
+ChameleonForms has built-in support for building forms using **[Twitter Bootstrap 3](bootstrap-template)**!
+
 So what does a ChameleonForms form look like? Here is a (very) basic example:
 
 ```c#

@@ -257,7 +257,7 @@ using (var n = f.BeginNavigation()) {
 
 ### Extending Navigation Buttons specifically
 
-[Navigation Buttons](the-navigation) return a sub-class of `HtmlAttributes` called `ButtonHtmlAttributes`. This allows to to target extension methods specifically for buttons rather than general HTML elements. As an example consider the following extension method in the Twitter Bootstrap 3 template to add a size to the button:
+[Navigation Buttons](the-navigation) return a sub-class of `HtmlAttributes` called `ButtonHtmlAttributes`. This allows you to target extension methods specifically for buttons rather than general HTML elements. As an example consider the following extension method in the Twitter Bootstrap 3 template to add a size to the button:
 
 ```c#
         /// <summary>

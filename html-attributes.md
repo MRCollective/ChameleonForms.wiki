@@ -277,7 +277,7 @@ using (var n = f.BeginNavigation()) {
         }
 ```
 
-It's worth noting that any button-specific extension methods must be invoked before calling any of the built-in `HtmlAttributes` methods since they return a HtmlAttributes instance rather than a `ButtonHtmlAttributes`.
+It's worth noting that any button-specific extension methods must be invoked before calling any of the built-in `HtmlAttributes` methods since they return `HtmlAttributes` rather than `ButtonHtmlAttributes`.
 
 Create methods that chain HTML Attributes
 -----------------------------------------

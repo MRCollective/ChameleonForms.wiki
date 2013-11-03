@@ -74,6 +74,16 @@ The `BeginChameleonForm` extension method looks like this:
 
 By default a self-submitting form that performs a HTTP post with the browser's default enctype is outputted, but you can change the submit location, HTTP verb, enctype and add any [HTML attributes you like](html-attributes) using the appropriate parameters.
 
+### Configuring the Default Form Template
+
+As you can see above, when using the `BeginChameleonForm` extension method it uses `FormTemplate.Default` to determine what form template to use. By default this is set to an instance of the `DefaultFormTemplate` class from the `ChameleonForms.Templates.Default` namespace.
+
+If you would like to change the form template that is used then simply set an instance of `IFormTemplate` to the `FormTemplate.Default` property. This is a public static property setter so it's not thread-safe and thus you should do this inside of the `Application_Start` method (or a method it calls) inside of `Global.asax.cs`.
+
+If you want to use Twitter Bootstrap 3 then this is how you can use it - [see the relevant documentation for more information](bootstrap-template).
+
+If you want more control over constructing the Form Template or you want to use multiple Form Templates across your application you can [create your own extension methods](custom-template).
+
 Default HTML
 ------------
 

@@ -266,10 +266,11 @@ Twitter Bootstrap 3 HTML
 
 ```html
         <div class="form-group%if !isValid% has-error%endif">
-            %labelHtml%
+            %if withoutLabel%<span class="control-label">%endif%
+                %labelHtml% %requiredDesignator%
+            %if withoutLabel%</span>%endif%
             %prependedHtml%
             %fieldElement%
-            %requiredDesignator%
             %appendedHtml%
             %hint%
             %validationHtml class="help-block"%

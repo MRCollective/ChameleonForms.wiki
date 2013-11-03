@@ -192,7 +192,7 @@ Twitter Bootstrap 3 HTML
 
 ### Button/Reset/Submit HTML
 
-The HTML is the same except a class of `btn` will always be added and if no emphasis classes are added (see below) then a class of `btn-default` will be added.
+The HTML is the same as the default except a class of `btn` will always be added and if no emphasis classes are added (see below) then a class of `btn-default` will be added.
 
 ### Add emphasis style
 
@@ -384,7 +384,7 @@ In order to be able to swap out the extension method usage across your applicati
 ### Example
 Here is an example from the example project of what the buttons can look like:
 
-~[Screenshot of buttons generated using Twitter Bootstrap 3 template](bootstrap-buttons.png)
+![Screenshot of buttons generated using Twitter Bootstrap 3 template](bootstrap-buttons.png)
 
 Here is the code that generated the above screenshot:
 

@@ -40,7 +40,7 @@ ChameleonForms comes with a standard implementation of the `IForm<TModel, TTempl
 Default usage
 -------------
 
-In order to get an instance of an `IForm<TModel, TTemplate>` using the default form template (using definition lists) you can use the `BeginChameleonForm` extension method on the `HtmlHelper` that appears in MVC views, e.g.:
+In order to get an instance of an `IForm<TModel, TTemplate>` using the default form template (by default the default form template uses definition lists, [but you you can adjust it](#configuring-the-default-form-template)) you can use the `BeginChameleonForm` extension method on the `HtmlHelper` that appears in MVC views, e.g.:
 
 ```c#
 @using (var f = Html.BeginChameleonForm()) {
@@ -68,7 +68,7 @@ The `BeginChameleonForm` extension method looks like this:
         /// <returns>A <see cref="Form{TModel,TTemplate}"/> object with an instance of the default form template renderer.</returns>
         public static IForm<TModel, DefaultFormTemplate> BeginChameleonForm<TModel>(this HtmlHelper<TModel> helper, string action = "", FormMethod method = FormMethod.Post, HtmlAttributes htmlAttributes = null, EncType? enctype = null)
         {
-            return new Form<TModel, DefaultFormTemplate>(helper, new DefaultFormTemplate(), action, method, htmlAttributes, enctype);
+            return new Form<TModel, DefaultFormTemplate>(helper, FormTemplate.Default, action, method, htmlAttributes, enctype);
         }
 ```
 

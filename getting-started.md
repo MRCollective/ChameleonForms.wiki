@@ -70,7 +70,7 @@ There is a general structure that ChameleonForms encourages with the out-of-the-
 
 ### Form
 
-At the top level is the Form - a form can have any number of Form Components underneath it. Furthermore, at any point if you don't want to have to specify fields via a section you can define fields directly within a Form (using the Field Element, the Field Label and the Field Validation HTML).
+At the top level is the Form - a Form can have any number of Form Components underneath it or, for ultimate flexibility, the separate components that make up a Field on an ad hoc basis(using the Field Element, the Field Label and the Field Validation HTML).
 
 ![Form contains any number of Form Components, Field Elements, Field Labels and Field Validation HTML](form.png)
 
@@ -88,7 +88,7 @@ To create a Form simply use the `BeginChameleonForms` extension method off of th
 }
 ```
 
-Random Field Elements, Field Labels and Field Validation HTML that don't fit in to a Section (see below) can be output from the Form object like so:
+Random Field Elements, Field Labels and Field Validation HTML that don't fit in to a Section (see below) can be output from the Form object anywhere within your form like so:
 
 ```c#
 <p>@f.LabelFor(m => m.SomeCheckbox).Label("Hello!") @f.FieldFor(m => m.SomeCheckbox) @f.ValidationMessageFor(m => m.SomeCheckbox)</p>

@@ -48,12 +48,12 @@ Default HTML
 The HTML for the Field Label will be determined depending on the metadata of the model property being specified and the options in the [Field Configuration](field-configuration). The HTML of the Field Label will by default be:
 
 ```html
-<label for="%id%" (class="%class%")>%labelText%</label>
+<label for="%id%" (class="%labelClasses%")>%labelText%</label>
 ```
 
 The `%id%` will be determined by using the built-in ASP.NET MVC methods for generating field ids, unless the `.Id("overriddenId")` method is called on the Field Configuration to override the id.
 
-The only other HTML attribute specified in the Field Configuration that will be used will be the `class` attribute - all other HTML attributes will be ignored.
+To add classes to the label then use the `AddLabelClass` method on the Field Configuration.
 
 If the `WithoutLabel()` method is called on the Field Configuration then the HTML of the Field Label will be:
 

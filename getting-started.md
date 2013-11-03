@@ -200,3 +200,5 @@ To overcome this problem, ChameleonForms will (when installed via NuGet) look fo
 * `ChameleonForms`
 * `ChameleonForms.Component`
 * `ChameleonForms.Enums`
+
+If you use a Form Template with template-specific extension methods then we recommend that you add the namespace(s) involved in your `Views\web.config` file rather than namespaces in each view - that way you can easily swap Form Templates.

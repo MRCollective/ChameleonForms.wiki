@@ -19,7 +19,7 @@ Without continuing further with other reasons, the above list serves to demonstr
 
 Of course a lot of the problems that we described above are not an issue when using ASP.NET MVC:
 
-* The compiler fixes a lot of the repetition issues when referencing the field in multiple places, since intellisense and the compiler make sure you consistently reference a property in a class
+* The compiler fixes a lot of the repetition issues when referencing the field in multiple places, since intellisense and the compiler make sure you consistently reference a property in your model class
 * You can easily output the HTML for the label or the field using the HTML helpers
 * The [validation annotations and the validation model](http://robdmoore.id.au/blog/2012/04/27/unobtrusive-validation-in-asp-net-mvc-3-and-4/) allows you to easily and tersely specify server-side validation rules
 * The unobtrusive client-side validation model allows you to leverage your server-side validation rules in the client-side

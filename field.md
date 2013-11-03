@@ -210,7 +210,7 @@ The `%hint%` is shown if a hint is specified in the Field Configuration:
 Twitter Bootstrap 3 HTML
 ------------------------
 
-### Input (except checkbox and file upload), textarea or select control
+### Field: Input (except checkbox and file upload), textarea or select control
 
 ```html
         <div class="form-group%if !isValid% has-error%endif">
@@ -234,7 +234,7 @@ Twitter Bootstrap 3 HTML
         </div>
 ```
 
-### Single checkbox
+### Field: Single checkbox
 
 ```html
         <div class="checkbox%if !isValid% has-error%endif">
@@ -247,7 +247,7 @@ Twitter Bootstrap 3 HTML
         </div>
 ```
 
-### Radio/Checkbox list
+### Field: Radio/Checkbox list
 
 ```html
         <div class="form-group%if !isValid% has-error%endif">
@@ -262,7 +262,7 @@ Twitter Bootstrap 3 HTML
         </div>
 ```
 
-### Other (e.g. file upload)
+### Field: Other (e.g. file upload)
 
 ```html
         <div class="form-group%if !isValid% has-error%endif">

@@ -63,7 +63,7 @@ If the `WithoutLabel()` method is called on the Field Configuration then the HTM
 
 The `%labelText%` will be determined by using the following (in order of preference from most to least if specified (not-null)):
 
-1. The text specified by calling the `.Label(...)` method on the Field Configuration
+1. The text specified by calling the `.Label(...)` method on the Field Configuration (**note:** if you use this then any validation messages will use the resulting label from the other points in this list)
 2. The `DisplayName` property in the ModelMetadata for the model property being displayed
 3. The `PropertyName` property in the ModelMetadata for the model property being displayed
 4. The name of the model property being displayed (all lower-case except for the first character)

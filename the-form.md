@@ -102,4 +102,4 @@ Default HTML
 Twitter Bootstrap 3 HTML
 ------------------------
 
-No change
+Same as default.

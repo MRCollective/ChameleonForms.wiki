@@ -9,7 +9,7 @@ ChameleonForms takes away the pain and repetition of building forms with ASP.NET
 * **Beautiful, terse, fluent APIs** - it's a pleasure to read and write the code
 * **Extensible and flexible** core - you can extend or completely change anything you want at any layer of ChameleonForms and you can drop out to plain HTML at any point in your form for those moments where pre-prepared field types and templates just don't cut it
 
-ChameleonForms has built-in support for building forms using **[Twitter Bootstrap 3](bootstrap-template)**!
+ChameleonForms has built-in support for building forms using **[Twitter Bootstrap 3](wiki/bootstrap-template)**!
 
 So what does a ChameleonForms form look like? Here is a (very) basic example:
 
@@ -33,7 +33,7 @@ So what does a ChameleonForms form look like? Here is a (very) basic example:
 ## Basic usage
 * [Getting started](wiki/getting-started) - What does ChameleonForms do for me? How are ChameleonForms forms structured? What terminology is used in ChameleonForms? Namespaces in `Views\web.config`.
 * [Comparison](wiki/comparison) - See an example of a ChameleonForms form versus a traditional MVC form (HTML Helpers and Editor Templates)
-* [Changing to Twitter Bootstrap template](wiki/bootstrap-template) - Changing from the default template to the Twitter Bootstrap template
+* [Changing to Twitter Bootstrap 3 template](wiki/bootstrap-template) - Changing from the default template to the Twitter Bootstrap template
 * [Automatically sentence case form labels](wiki/auto-sentence-case) - How to automatically sentence case your form labels without having to annotate them with `[DisplayName]` by adding a single line to `global.asax`
 * [Field Configuration](wiki/field-configuration) - An overview of the common options available to configure a form field via the `IFieldConfiguration` interface
 * [HTML Attributes](wiki/html-attributes) - An overview of how to define HTML attributes using the `HtmlAttributes` class

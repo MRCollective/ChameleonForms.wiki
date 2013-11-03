@@ -234,7 +234,7 @@ Twitter Bootstrap 3 HTML
         </div>
 ```
 
-** Single checkbox
+### Single checkbox
 
 ```html
         <div class="checkbox%if !isValid% has-error%endif">
@@ -247,8 +247,9 @@ Twitter Bootstrap 3 HTML
         </div>
 ```
 
-** Radio/Checkbox list
+### Radio/Checkbox list
 
+```html
         <div class="form-group%if !isValid% has-error%endif">
             <span class="control-label">
                 %labelHtml% %requiredDesignator%
@@ -259,8 +260,11 @@ Twitter Bootstrap 3 HTML
             %hint%
             %validationHtml class="help-block"%
         </div>
+```
 
-** Other (e.g. file upload)
+### Other (e.g. file upload)
+
+```html
         <div class="form-group%if !isValid% has-error%endif">
             %labelHtml%
             %prependedHtml%
@@ -270,6 +274,7 @@ Twitter Bootstrap 3 HTML
             %hint%
             %validationHtml class="help-block"%
         </div>
+```
 
 ### Common elements
 

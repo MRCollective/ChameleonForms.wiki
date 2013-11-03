@@ -125,7 +125,7 @@ The `HTMLAttributes` class looks like this and is in the `ChameleonForms` namesp
 
 The xmldoc comments above should give a pretty good indication of how each of those methods are meant to be used.
 
-The [Field Configuration](field-configuration) wraps a HTML Attributes object and a lot of these methods also appear on that interface. The HTML Attributes can also be passed into the [Form](the-form), [Section](the-section) and chained from [Navigation Buttons](the-navigation).
+The [Field Configuration](field-configuration) wraps a HTML Attributes object and a lot of these methods also appear on that interface. The HTML Attributes can also be passed into the [Form](the-form) and the [Section](the-section) and can be chained from [Navigation Buttons](the-navigation).
 
 Default Usage
 -------------

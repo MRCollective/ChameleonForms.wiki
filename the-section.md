@@ -17,11 +17,11 @@ The `Section<TModel, TTemplate>` class looks like this and is in the `ChameleonF
         /// Creates a form section
         /// </summary>
         /// <param name="form">The form the message is being created in</param>
-        /// <param name="title">The title for the section</param>
+        /// <param name="heading">The heading for the section</param>
         /// <param name="nested">Whether the section is nested within another section</param>
         /// <param name="leadingHtml">Any HTML to output at the start of the section</param>
         /// <param name="htmlAttributes">Any HTML attributes to apply to the section container</param>
-        public Section(IForm<TModel, TTemplate> form, IHtmlString title, bool nested, IHtmlString leadingHtml = null, HtmlAttributes htmlAttributes = null) : base(form, false) {...}
+        public Section(IForm<TModel, TTemplate> form, IHtmlString heading, bool nested, IHtmlString leadingHtml = null, HtmlAttributes htmlAttributes = null) : base(form, false) {...}
 
         /// <summary>
         /// Outputs a field with passed in HTML.
@@ -44,7 +44,7 @@ Default usage
 In order to get an instance of a `Section<TModel, TTemplate>` you can use the `BeginSection` method on the Form, e.g.
 
 ```c#
-using (var s = f.BeginSection("Title")) {
+using (var s = f.BeginSection("Heading")) {
     @* Section fields go here *@
 }
 ```
@@ -56,29 +56,29 @@ The `BeginSection` extension method looks like this:
         /// Creates a top-level form section.
         /// </summary>
         /// <example>
-        /// @using (var s = f.BeginSection("Section title")) {
+        /// @using (var s = f.BeginSection("Section Heading")) {
         ///     @s.FieldFor(m => m.FirstName)
         /// }
         /// </example>
         /// <typeparam name="TModel">The view model type for the current view</typeparam>
         /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
         /// <param name="form">The form the section is being created in</param>
-        /// <param name="title">The title for the section</param>
+        /// <param name="heading">The heading for the section</param>
         /// <param name="leadingHtml">Any HTML to output at the start of the section</param>
         /// <param name="htmlAttributes">Any HTML attributes to apply to the section container</param>
         /// <returns>The form section</returns>
-        public static Section<TModel, TTemplate> BeginSection<TModel, TTemplate>(this IForm<TModel, TTemplate> form, string title, IHtmlString leadingHtml = null, HtmlAttributes htmlAttributes = null) where TTemplate : IFormTemplate
+        public static Section<TModel, TTemplate> BeginSection<TModel, TTemplate>(this IForm<TModel, TTemplate> form, string heading, IHtmlString leadingHtml = null, HtmlAttributes htmlAttributes = null) where TTemplate : IFormTemplate
         {
-            return new Section<TModel, TTemplate>(form, title.ToHtml(), false, leadingHtml, htmlAttributes);
+            return new Section<TModel, TTemplate>(form, heading.ToHtml(), false, leadingHtml, htmlAttributes);
         }
 ```
 
 From within a Section you can create [Fields](the-field) and you can also create nested sections using the `BeginSection` extension method off the Section:
 
 ```c#
-using (var s = f.BeginSection("Title")) {
+using (var s = f.BeginSection("Heading")) {
     @* Fields... *@
-    using (var ss = s.BeginSection("Inner Title")) {
+    using (var ss = s.BeginSection("Inner Heading")) {
         @* Fields... *@
     }
     @* Fields... *@
@@ -92,8 +92,8 @@ The `BeginSection` extension method on Section looks like this:
         /// Creates a nested form section.
         /// </summary>
         /// <example>
-        /// @using (var s = f.BeginSection("Section title")) {
-        ///     using (var ss = s.BeginSection("Nested section title")) {
+        /// @using (var s = f.BeginSection("Section heading")) {
+        ///     using (var ss = s.BeginSection("Nested section heading")) {
         ///         @ss.FieldFor(m => m.FirstName)
         ///     }
         /// }
@@ -101,13 +101,13 @@ The `BeginSection` extension method on Section looks like this:
         /// <typeparam name="TModel">The view model type for the current view</typeparam>
         /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
         /// <param name="section">The section the section is being created under</param>
-        /// <param name="title">The title for the section</param>
+        /// <param name="heading">The heading for the section</param>
         /// <param name="leadingHtml">Any HTML to output at the start of the section</param>
         /// <param name="htmlAttributes">Any HTML attributes to apply to the section container</param>
         /// <returns>The nested form section</returns>
-        public static Section<TModel, TTemplate> BeginSection<TModel, TTemplate>(this Section<TModel, TTemplate> section, string title, IHtmlString leadingHtml = null, HtmlAttributes htmlAttributes = null) where TTemplate : IFormTemplate
+        public static Section<TModel, TTemplate> BeginSection<TModel, TTemplate>(this Section<TModel, TTemplate> section, string heading, IHtmlString leadingHtml = null, HtmlAttributes htmlAttributes = null) where TTemplate : IFormTemplate
         {
-            return new Section<TModel, TTemplate>(section.Form, title.ToHtml(), true, leadingHtml, htmlAttributes);
+            return new Section<TModel, TTemplate>(section.Form, heading.ToHtml(), true, leadingHtml, htmlAttributes);
         }
 ```
 
@@ -116,24 +116,24 @@ Default HTML
 
 ### Begin HTML
 
-```c#
+```html
     <fieldset %htmlAttributes%>
-        <legend>%title%</legend>
+        %if heading%<legend>%heading%</legend>%endif%
         %leadingHtml%
         <dl>
 ```
 
 ### End HTML
 
-```c#
+```html
         </dl>
     </fieldset>
 ```
 
 ### Begin HTML (nested)
 
-```c#
-            <dt>%title%</dt>
+```html
+            %if heading%<dt>%heading%</dt>%endif%
             <dd>
                 %leadingHtml%
                 <dl %htmlAttributes%>
@@ -141,7 +141,40 @@ Default HTML
 
 ### End HTML (nested)
 
-```c#
+```html
                 </dl>
             </dd>
+```
+
+Twitter Bootstrap 3 HTML
+------------------------
+
+### Begin HTML
+
+```html
+    <fieldset %htmlAttributes%>
+        %if heading%<legend>%heading%</legend>%endif%
+        %leadingHtml%
+```
+
+### End HTML
+
+```html
+    </fieldset>
+```
+
+### Begin HTML (nested)
+
+```html
+    <div class="panel panel-default" %htmlAttributes%>
+        %if heading%<div class="panel-heading">%heading%</div>%endif%
+        <div class="panel-body">
+        %leadingHtml%
+```
+
+### End HTML (nested)
+
+```html
+        </div>
+    </div>
 ```

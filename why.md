@@ -51,7 +51,7 @@ ChameleonForms:
 * Gives you the flexibility to **make tweaks to each field quickly, easily and consistently** using a discoverable, fluent API
 * Has a lot of nice support in **handling some of the things that are a pain in out-of-the-box ASP.NET MVC**:
     * binding and validating dates in different formats
-    * showing enums as drop-down lists or lists of radio boxes
+    * showing enums as drop-down lists or lists of radio buttons
     * correctly handling multiple-select controls
     * correctly handling default options in drop-down lists and radio/checkbox lists
 * Has an extensibility model that allows you to **redefine and extend it at almost every level**

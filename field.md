@@ -206,3 +206,79 @@ The `%hint%` is shown if a hint is specified in the Field Configuration:
                 </dl>
             </dd>
 ```
+
+Twitter Bootstrap 3 HTML
+------------------------
+
+### Input (except checkbox and file upload), textarea or select control
+
+** Begin HTML **
+
+```html
+    var isCheckboxControl = fieldConfiguration.GetBagData<bool>("IsCheckboxControl");
+    var isRadioOrCheckboxList = fieldConfiguration.GetBagData<bool>("IsRadioOrCheckboxList");
+    var isRequired = fieldMetadata != null && fieldMetadata.IsRequired;
+    var isInputGroup = (!isCheckboxControl && !isRadioOrCheckboxList && isRequired) || fieldConfiguration.GetBagData<bool>("DisplayAsInputGroup");
+
+
+        <div class="form-group%if !isValid% has-error%endif">
+            %if withoutLabel%<span class="control-label">%endif%
+                %labelHtml class="control-label"%
+            %if withoutLabel%</span>%endif%
+            %if isInputGroup or isRequired%
+                <div class="input-group">
+            %endif%
+                %prependedHtml% %fieldElement class="form-control"% %appendedHtml%
+                %if isRequired%
+                    <div class="input-group-addon required">%requiredDesignator%</div>
+                %endif%
+                %if isInputGroup or isRequired%
+                    </div>
+                %endif%
+                %hint% %validationHtml class="help-block"%
+```
+
+** End HTML **
+
+```html
+            </div>
+        </div>
+```
+
+** File upload
+
+** Single checkbox
+
+** Radio/Checkbox list
+
+
+### Common elements
+
+The `%requiredDesignator%` is shown if the field is required:
+
+```html
+<em class="required" title="Required">&lowast;</em>
+```
+
+The `%hint%` is shown if a hint is specified in the Field Configuration:
+
+```html
+<div class="help-block form-hint">%hint</div>
+```
+
+### Parent field
+
+** Begin HTML **
+```html
+            <dt>%labelHtml% %requiredDesignator%</dt>
+            <dd>
+                %prependedHtml% %fieldElement% %appendedHtml% %hint% %validationHtml%
+                <dl>
+```
+
+** End HTML **
+
+```html
+                </dl>
+            </dd>
+```

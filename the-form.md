@@ -35,7 +35,7 @@ The `IForm<TModel, TTemplate>` interface looks like this and is in the `Chameleo
     }
 ```
 
-ChameleonForms comes with a standard implementation of the `IForm<TModel, TTemplate>` interface that uses the `BeginForm` and `EndForm` methods in the template and returns an instance of the `DefaultFieldGenerator` when asked for a Field Generator.
+ChameleonForms comes with a standard implementation of the `IForm<TModel, TTemplate>` interface that uses the `BeginForm` and `EndForm` methods in the given form template and returns an instance of the `DefaultFieldGenerator` class when asked for a Field Generator.
 
 Default usage
 -------------

@@ -1,7 +1,9 @@
 Field Configuration
 ===================
 
-Field Configuration provides the ability to configure a [Field](field) (and its sub-components) on both an ad-hoc basis within a particular form and a convention basis across all forms. Specifying a Field Configuration is done by chaining calls to the methods on the `IFieldConfiguration` interface and this is eventually translated to an instance of the `IReadonlyFieldConfiguration` interface wherever it would no longer be possible to call methods on the Field Configuration and have them take effect in the template (to protect the user from unknowingly create code that can't work).
+Field Configuration provides the ability to configure a [Field](field) (and its sub-components) on both an ad-hoc basis within a particular form and a convention basis across all forms. Specifying a Field Configuration is done by chaining calls to the methods on the `IFieldConfiguration` interface.
+
+The `IFieldConfiguration` interface is translated to an `IReadonlyFieldConfiguration` just before it's passed to the template to make sure that modifications can't be made to it after it's processed by the template.
 
 The `IFieldConfiguration` interface looks like this and is in the `ChameleonForms.Component.Config` namespace:
 
@@ -15,6 +17,14 @@ The `IFieldConfiguration` interface looks like this and is in the `ChameleonForm
         /// A dynamic bag to allow for custom extensions using the field configuration.
         /// </summary>
         dynamic Bag { get; }
+
+        /// <summary>
+        /// Returns data from the Bag stored in the given property or default(TData) if there is none present.
+        /// </summary>
+        /// <typeparam name="TData">The type of the expected data to return</typeparam>
+        /// <param name="propertyName">The name of the property to retrieve the data for</param>
+        /// <returns>The data from the Bag or default(TData) if there was no data against that property in the bag</returns>
+        TData GetBagData<TData>(string propertyName);
 
         /// <summary>
         /// Attributes to add to the form element's HTML.
@@ -151,11 +161,20 @@ The `IFieldConfiguration` interface looks like this and is in the `ChameleonForm
         FieldDisplayType DisplayType { get; }
 
         /// <summary>
-        /// Renders the field as a list of radio or checkbox items.
+        /// Renders the field as a list of radio options for selecting single values or checkbox items for selecting multiple values.
         /// Use for a list or boolean value.
         /// </summary>
         /// <returns>The <see cref="IFieldConfiguration"/> to allow for method chaining</returns>
-        IFieldConfiguration AsList();
+        /// <seealso cref="AsCheckboxList"/>
+        IFieldConfiguration AsRadioList();
+
+        /// <summary>
+        /// Renders the field as a list of radio options for selecting single values or checkbox items for selecting multiple values.
+        /// Use for a list or boolean value.
+        /// </summary>
+        /// <returns>The <see cref="IFieldConfiguration"/> to allow for method chaining</returns>
+        /// <seealso cref="AsRadioList"/>
+        IFieldConfiguration AsCheckboxList();
 
         /// <summary>
         /// Renders the field as a drop-down control.
@@ -322,6 +341,30 @@ The `IFieldConfiguration` interface looks like this and is in the `ChameleonForm
         bool HasLabel { get; }
 
         /// <summary>
+        /// Specify one or more CSS classes to use for the field label.
+        /// </summary>
+        /// <param name="class">Any CSS class(es) to use for the field label</param>
+        /// <returns>The <see cref="IFieldConfiguration"/> to allow for method chaining</returns>
+        IFieldConfiguration AddLabelClass(string @class);
+
+        /// <summary>
+        /// Any CSS class(es) to use for the field label.
+        /// </summary>
+        string LabelClasses { get; }
+
+        /// <summary>
+        /// Specify one or more CSS classes to use for the field validation message.
+        /// </summary>
+        /// <param name="class">Any CSS class(es) to use for the field validation message</param>
+        /// <returns>The <see cref="IFieldConfiguration"/> to allow for method chaining</returns>
+        IFieldConfiguration AddValidationClass(string @class);
+
+        /// <summary>
+        /// Any CSS class(es) to use for the field validation message.
+        /// </summary>
+        string ValidationClasses { get; }
+
+        /// <summary>
         /// Returns readonly field configuration from the current field configuration.
         /// </summary>
         /// <returns>A readonly field configuration</returns>
@@ -341,6 +384,14 @@ The `IReadonlyFieldConfiguration` interface can be created by calling the `ToRea
         /// A dynamic bag to allow for custom extensions using the field configuration.
         /// </summary>
         dynamic Bag { get; }
+
+        /// <summary>
+        /// Returns data from the Bag stored in the given property or default(TData) if there is none present.
+        /// </summary>
+        /// <typeparam name="TData">The type of the expected data to return</typeparam>
+        /// <param name="propertyName">The name of the property to retrieve the data for</param>
+        /// <returns>The data from the Bag or default(TData) if there was no data against that property in the bag</returns>
+        TData GetBagData<TData>(string propertyName);
 
         /// <summary>
         /// Attributes to add to the form element's HTML.
@@ -412,6 +463,16 @@ The `IReadonlyFieldConfiguration` interface can be created by calling the `ToRea
         /// Whether or not to use a &lt;label&gt;.
         /// </summary>
         bool HasLabel { get; }
+
+        /// <summary>
+        /// Any CSS class(es) to use for the field label.
+        /// </summary>
+        string LabelClasses { get; }
+
+        /// <summary>
+        /// Any CSS class(es) to use for the field validation message.
+        /// </summary>
+        string ValidationClasses { get; }
     }
 ```
 
@@ -424,7 +485,7 @@ The xmldoc comments above should give a pretty good indication of how each of th
 How does the IFieldConfiguration output the Field HTML?
 -------------------------------------------------------
 
-The astute viewer will notice that the various `FieldFor`, `LabelFor` and `ValidationMessageFor` extension methods all return an `IFieldConfiguration` as opposed to a `string`, yet when prefixed  with `@` (with or without chaining any Field Configuration methods) will always output the correct HTML.
+The astute viewer will notice that the various `FieldFor`, `FieldElementFor`, `LabelFor` and `ValidationMessageFor` extension methods all return an `IFieldConfiguration` as opposed to a `string`, yet when prefixed  with `@` (with or without chaining any Field Configuration methods) will always output the correct HTML.
 
 This works because:
 

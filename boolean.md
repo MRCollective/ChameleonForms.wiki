@@ -114,7 +114,7 @@ If you have a nullable Boolean field then it will show the empty item and this i
 @s.FieldFor(m => m.NullableBooleanField).HideEmptyItem()
 ```
 
-This will change the default HTML for the nullable Booen field as shown above to:
+This will change the default HTML for the nullable Boolean field as shown above to:
 
 ```html
 <select %validationAttrs% %htmlAttributes% id="%propertyName%" name="%propertyName%">

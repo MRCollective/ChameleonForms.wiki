@@ -1,3 +1,6 @@
+Extending Form Components
+=========================
+
 If you would like to extend form components you can easily create extension methods off of the relevant classes.
 
 The `FieldFor` extension methods on the `Section` class are a great example.

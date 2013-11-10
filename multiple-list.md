@@ -84,13 +84,13 @@ Configurability
 
 ### Display as list of checkboxes
 
-You can force a list of list items field to display as a list of checkboxes (say that 10 times fast!) rather than a drop-down using the `AsList` method on the Field Configuration, e.g.:
+You can force a list of list items field to display as a list of checkboxes (say that 10 times fast!) rather than a drop-down using the `AsCheckboxList` method on the Field Configuration, e.g.:
 
 ```c#
-@s.FieldFor(m => m.EnumerableListId).AsList()
-@s.FieldFor(m => m.ListListId).AsList()
-@s.FieldFor(m => m.NullableEnumerableListId).AsList()
-@s.FieldFor(m => m.NullableListListId).AsList()
+@s.FieldFor(m => m.EnumerableListId).AsCheckboxList()
+@s.FieldFor(m => m.ListListId).AsCheckboxList()
+@s.FieldFor(m => m.NullableEnumerableListId).AsCheckboxList()
+@s.FieldFor(m => m.NullableListListId).AsCheckboxList()
 ```
 
 This will change the default HTML for both Required and non-Required fields with nullable and non-nullable list ids as shown above to:
@@ -111,11 +111,26 @@ When you display a non-Required list of list values field as a drop-down you can
 @s.FieldFor(m => m.EnumerableListId).WithNoneAs("No value")
 ```
 
-This will change the default HTML for the nullable list id field as shown above to:
+This will change the default HTML for the enumerable list id field as shown above to:
 
 ```html
 <select %validationAttrs% %htmlAttributes% multiple="multiple" id="%propertyName%" name="%propertyName%">
     <option selected="selected" value="">No value</option>
+    @* List item values as <options>... *@
+</select>
+```
+
+### Hide empty item
+If you have a non-Required list of list values field as a drop-down then it will show the empty item and this item will be selected by default if there are no values selected. If for some reason you want one of these fields, but you would also like to hide the empty item you can do so with the `HideEmptyItem` method in the Field Configuration, e.g.:
+
+```c#
+@s.FieldFor(m => m.EnumerableListId).HideEmptyItem()
+```
+
+This will change the default HTML for the enumerable list id field as shown above to:
+
+```html
+<select %validationAttrs% %htmlAttributes% multiple="multiple" id="%propertyName%" name="%propertyName%">
     @* List item values as <options>... *@
 </select>
 ```

@@ -75,11 +75,11 @@ Configurability
 
 ### Display as list of radio buttons
 
-You can force an enum field to display as a list of radio buttons rather than a drop-down using the `AsList` method on the Field Configuration, e.g.:
+You can force an enum field to display as a list of radio buttons rather than a drop-down using the `AsRadioList` method on the Field Configuration, e.g.:
 
 ```c#
-@s.FieldFor(m => m.EnumField).AsList()
-@s.FieldFor(m => m.NullableEnumField).AsList()
+@s.FieldFor(m => m.EnumField).AsRadioList()
+@s.FieldFor(m => m.NullableEnumField).AsRadioList()
 ```
 
 This will change the default HTML for the non-nullable enum field and the Required nullable enum field as shown above to:
@@ -116,6 +116,21 @@ This will change the default HTML for the nullable enum field as shown above to:
 ```html
 <select %validationAttrs% %htmlAttributes% id="%propertyName%" name="%propertyName%">
     <option selected="selected" value="">No value</option>
+    @* Enum values as <options>... *@
+</select>
+```
+
+### Hide empty item
+If you have a nullable enum field then it will show the empty item and this item will be selected by default if the field value is null. If for some reason you want a nullable enum, but you would also like to hide the empty item you can do so with the `HideEmptyItem` method in the Field Configuration, e.g.:
+
+```c#
+@s.FieldFor(m => m.NullableEnumField).HideEmptyItem()
+```
+
+This will change the default HTML for the nullable enum field as shown above to:
+
+```html
+<select %validationAttrs% %htmlAttributes% id="%propertyName%" name="%propertyName%">
     @* Enum values as <options>... *@
 </select>
 ```

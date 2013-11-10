@@ -175,8 +175,8 @@ The `PrepareFieldConfiguration` method allows you to make arbitrary changes to t
 
 This method is really helpful to be able to use the expressiveness and flexibility afforded by the Field Configuration to make changes that you can easily unit test if required, but also make your templates terser and less noisy.
 
-BeginSection
-============
+BeginSection / BeginNestedSection
+=================================
 
 The title is not required and we recommend having logic like the following to conditionally display the title:
 
@@ -187,3 +187,6 @@ The title is not required and we recommend having logic like the following to co
 ```
 
 Similarly, the leading HTML is optional and you might want to use similar conditional logic for that field (unless you don't wrap it in any HTML in which case you can simply output it).
+
+The Html Attributes should be [applied](html-attributes#output-it-directly-to-the-page) to a container element of the section.
+

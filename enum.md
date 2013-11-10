@@ -25,6 +25,8 @@ When using the Default Field Generator then the default HTML of the [Field Eleme
 </select>
 ```
 
+Note: See below to understand what the effects of `.ToString()` and `.Humanize()`.
+
 ### Nullable enum (drop-down with empty option)
 
 ```html

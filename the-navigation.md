@@ -176,8 +176,6 @@ If you specify a name, value and content the HTML will be (if you call this meth
 Twitter Bootstrap 3 HTML
 ------------------------
 
-# Begin HTML
-
 ### Begin HTML
 
 ```html

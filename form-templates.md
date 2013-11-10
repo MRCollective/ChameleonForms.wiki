@@ -7,7 +7,7 @@ See [Configuring the Default Form Template](the-form#configuring-the-default-for
 
 Custom extension method
 -----------------------
-If you don't want to use the `BeginChameleonForm` extension method, but instead would like to use something more meaningful to your application (and at the same time change the template being used), then you can simply define you own extension method instead, e.g.:
+If you would like to change the template being used, or would like a method name that is more meaningful to your application than `BeginChameleonForm`, you can simply define you own extension method instead, e.g.:
 
 ```c#
     public static class FormHelpers

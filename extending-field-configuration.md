@@ -37,3 +37,8 @@ var isInputGroup = canBeInputGroup && (isRequired || fieldConfiguration.GetBagDa
 ```
 
 Note in particular the `fieldConfiguration.GetBagData<bool>("DisplayAsInputGroup")`.
+
+Namespaces
+----------
+
+In order to be able to swap out the extension method usage across your application easily if you change your form template we recommend that rather than adding a using statement to the namespace that contains your extension meethod for each view that you instead [add the namespace to your `Views\Web.config` file](getting-started#namespaces-in-viewswebconfig).

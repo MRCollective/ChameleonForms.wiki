@@ -207,6 +207,18 @@ If you want a fully-fledged Field HTML implementation then you need to account f
 
 Obviously, if you never plan on using some of those then you can exclude them, but if you are creating a template that you want other people to use we recommend you include all of those points so people aren't surprised when they try and use the template and it doesn't behave how they expect.
 
+Nested fields
+=============
+
+If you don't want to support nested fields then we recommend you throw a `NotSupportedException` from the `BeginField` and `EndField` methods.
+
+If you do want to support them then it's likely that you will reuse a lot of the same HTML for a normal field and a parent field. The Twitter Bootstrap 3 form template and the Default form template both use a shared private `@helper` called `FieldInternal` to house this shared logic. Feel free to use the same technique.
+
+Automated Testing
+=================
+
+todo
+
 Using a custom form template
 ============================
 

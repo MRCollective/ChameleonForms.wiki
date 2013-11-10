@@ -312,9 +312,7 @@ As an example of what you can do with the input group consider the following:
 
 This will render like this:
 
-![Example of decimal field with input group](decimal-field-with-bootstrap-input-group.png)
-
-Obviously, that example doesn't make sense because the decimal already has the cents rendering the `.00` useless, but you get the idea.
+![Example of int field with input group](int-field-with-bootstrap-input-group.png)
 
 In order to be able to swap out the extension method usage across your application easily if you change your form template we recommend that rather than adding a using statement to `ChameleonForms.Templates.TwitterBootstrap3` for each view that has a form using the extension method you [add the namespace to your `Views\Web.config` file](getting-started#namespaces-in-viewswebconfig).
 

@@ -1,9 +1,9 @@
 HTML Attributes
 ===============
 
-HTML Attributes in ChameleonForms provides the ability to specify a set of HTML attributes in a fluent, expressive way. Specifying HTML Attributes is done by chaining calls to the methods on the `HTMLAttributes` class.
+HTML Attributes in ChameleonForms provides the ability to specify a set of HTML attributes in a fluent, expressive way. Specifying HTML Attributes is done by chaining calls to the methods on the `HtmlAttributes` class.
 
-The `HTMLAttributes` class looks like this and is in the `ChameleonForms` namespace:
+The `HtmlAttributes` class looks like this and is in the `ChameleonForms` namespace:
 
 ```c#
     /// <summary>

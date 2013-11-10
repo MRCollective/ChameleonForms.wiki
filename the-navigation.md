@@ -264,7 +264,7 @@ Which would result in:
 </div>
 ```
 
-In order to be able to swap out the extension method usage across your application easily if you change your form template we recommend that rather than adding a using statement to `ChameleonForms.Templates.TwitterBootstrap3` for each view that has a form using the extension method you [add the namespace to your `Views\Web.config` file](getting-started#namespaces-in-viewswebconfig).
+In order to be able to swap out the extension method usage across your application easily (for example, if you change your form template) we recommend that rather than adding a using statement to `ChameleonForms.Templates.TwitterBootstrap3` for each view using the extension method you instead [add the namespace to your `Views\Web.config` file](getting-started#namespaces-in-viewswebconfig).
 
 ### Change button size
 

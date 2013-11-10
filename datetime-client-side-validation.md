@@ -1,7 +1,7 @@
 Client-side validation of DateTime fields in ASP.NET MVC using DisplayFormat
 ============================================================================
 
-ChameleonForms provides a way for you to hook into the unobtrusive validation library that ASP.NET MVC uses to validate that the date format the user specifies is OK or not against the format string you provided.
+ChameleonForms provides a way for you to hook into the unobtrusive validation library that ASP.NET MVC uses to validate that the date format the user specifies is OK based on the format string you provided.
 
 In order for this to work you need to:
 

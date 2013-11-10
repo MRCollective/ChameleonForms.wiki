@@ -74,7 +74,7 @@ Examples for generating a form and each type of default component within the for
 
 ## ASP.NET MVC Posts
 
-* [http://blog.michaelckennedy.net/2012/01/20/building-asp-net-mvc-forms-with-razor/](Building ASP.NET MVC Forms with Razor (ASP.NET MVC Foundations Series))
+* [http://blog.michaelckennedy.net/2012/01/20/building-asp-net-mvc-forms-with-razor/](Building ASP.NET MVC Forms with Razor)
 
 ## Contributing
 If you would like to contribute to this project then feel free to communicate with us via Twitter [@robdmoore](http://twitter.com/robdmoore) / [@mdaviesnet](http://twitter.com/mdaviesnet) or alternatively send a pull request / issue to this GitHub project.

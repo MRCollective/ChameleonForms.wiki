@@ -43,14 +43,14 @@ Only the following date format strings are supported:
 
 Only the following time format strings are supported:
 
-* `hmmtt`
-* `hmmsstt`
-* `hhmmtt`
-* `hhmmsstt`
-* `Hmm`
-* `Hmmss`
-* `HHmm`
-* `HHmmss`
+* `h:mmtt`
+* `h:mm:sstt`
+* `hh:mmtt`
+* `hh:mm:sstt`
+* `H:mm`
+* `H:mm:ss`
+* `HH:mm`
+* `HH:mm:ss`
 
 You can also combine one of the supported date formats with one of the supported time formats if the date format is first, followed by whitespace and then the time format.
 

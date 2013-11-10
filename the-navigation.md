@@ -359,7 +359,7 @@ There is an extension method in the `ChameleonForms.Templates.TwitterBootstrap3`
         }
 ```
 
-You can see the list of possible icon names to choose from on the [Twitter Bootstrap documentation site](http://getbootstrap.com/components/#glyphicons) (drop the `glyphicon-` e.g. use `adjust` instead of `glyphicon-adjust`).
+You can see the list of possible icon names to choose from on the [Twitter Bootstrap documentation site](http://getbootstrap.com/components/#glyphicons) (drop the `glyphicon-` from the icon names on this page e.g. use `adjust` instead of `glyphicon-adjust`).
 
 You can use the extension method like this:
 

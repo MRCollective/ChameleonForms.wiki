@@ -27,7 +27,7 @@ So what does a ChameleonForms form look like? Here is a (very) basic example:
 }
 ```
 
-We expect that you know how to use ASP.NET MVC's form generation, model-binding and validation support to be able to effectively use and understand this library. If you need a hand getting started with that knowledge then [see below](#aspnet-mvc-posts).
+We expect that you know how to use ASP.NET MVC's form generation, model-binding and validation support to be able to effectively use and understand this library. If you need a hand getting started with that knowledge then [see below](wiki/#aspnet-mvc-posts).
 
 ## Philosophy
 * [Why is ChameleonForms needed](wiki/why) - A rant about building forms and why ChameleonForms removes a lot of the pain

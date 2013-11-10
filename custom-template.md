@@ -217,7 +217,16 @@ If you do want to support them then it's likely that you will reuse a lot of the
 Automated Testing
 =================
 
-todo
+If you would like to have confidence in the HTML that your template generates then we recommend that you provide HTML [Approval Test](https://github.com/approvals/ApprovalTests.Net) coverage of the HTML output of your template.
+
+For an example of this see the tests for the [Twitter Bootstrap 3 form template](https://github.com/MRCollective/ChameleonForms/tree/master/ChameleonForms.Tests/Templates/TwitterBootstrap3).
+
+Applying a global template change
+=================================
+
+Common scenarios that we encounter when using the default form template that we want to tweak slightly are adding classes to all buttons and changing the required designator. In those instances you can easily create a custom form template to use in your application that simply extends the `DefaultFormTemplate` class and overrides the `RequiredDesignator` and `Button` methods.
+
+Even further to that, we will change the `HtmlAttributes` object that is passed into the `Button` method and then call `base.Button(...)` to keep the original button generation code. For an example of this in action see the `Button method` in the [Twitter Bootstrap 3 template](https://github.com/MRCollective/ChameleonForms/blob/master/ChameleonForms/Templates/TwitterBootstrap3/TwitterBootstrapFormTemplate.cs#L126).
 
 Using a custom form template
 ============================

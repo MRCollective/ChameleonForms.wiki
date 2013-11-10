@@ -48,10 +48,10 @@ Configurability
 
 ### Display as list of checkboxes
 
-You can force a list of enums field to display as a list of checkboxes rather than a multi-select drop-down using the `AsList` method on the Field Configuration, e.g.:
+You can force a list of enums field to display as a list of checkboxes rather than a multi-select drop-down using the `AsCheckboxList` method on the Field Configuration, e.g.:
 
 ```c#
-@s.FieldFor(m => m.EnumListField).AsList()
+@s.FieldFor(m => m.EnumListField).AsCheckboxList()
 ```
 
 This will change the default HTML for a both Required and non-Required list of enums (both nullable and non-nullable) fields as shown above to:

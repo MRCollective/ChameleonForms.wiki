@@ -167,3 +167,11 @@ Rather than expressing all of the complex template HTML as a string we recommend
 And then including a `@helper` method for every snippet of HTML that you need to generate. Change the `Custom Tool` property in Visual Studio against your `.cshtml` file to be `RazorGenerator` and every time you save the file it will compile it to a C# class thanks to the RazorGenerator extension.
 
 This is how we generate the HTML for the built-in templates within ChameleonForms, e.g. the [Default form template](https://github.com/MRCollective/ChameleonForms/blob/master/ChameleonForms/Templates/Default/DefaultHtmlHelpers.cshtml).
+
+PrepareFieldConfiguration
+=========================
+
+The `PrepareFieldConfiguration` method allows you to make arbitrary changes to the [Field Configuration](field-configuration) of a field before it is rendered by the other template methods. For an example of the type of things you can see the [Twitter Bootstrap 3 form template](https://github.com/MRCollective/ChameleonForms/blob/master/ChameleonForms/Templates/TwitterBootstrap3/TwitterBootstrapFormTemplate.cs#L31).
+
+This method is really helpful to be able to use the expressiveness and flexibility afforded by the Field Configuration to make changes that you can easily unit test if required, but also make your templates terser and less noisy.
+

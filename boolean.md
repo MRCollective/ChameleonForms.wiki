@@ -108,7 +108,7 @@ This will change the default HTML for the nullable Boolean field as shown above 
 ```
 
 ### Hide empty item
-If you have a nullable Boolean field then it will show the empty item and this item will be selected by default if the field value is null. If for some reason you want a nullable boolean, but you would also like to hide the empty item you can do so with the `HideEmptyItem` method in the Field Configurtion, e.g.:
+If you have a nullable Boolean field then it will show the empty item and this item will be selected by default if the field value is null. If for some reason you want a nullable boolean, but you would also like to hide the empty item you can do so with the `HideEmptyItem` method in the Field Configuration, e.g.:
 
 ```c#
 @s.FieldFor(m => m.NullableBooleanField).HideEmptyItem()

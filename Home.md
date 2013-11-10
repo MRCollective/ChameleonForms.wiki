@@ -27,6 +27,8 @@ So what does a ChameleonForms form look like? Here is a (very) basic example:
 }
 ```
 
+We expect that you know how to use ASP.NET MVC's form generation, model-binding and validation support to be able to effectively use and understand this library. If you need a hand getting started with that knowledge then [see below](#asp.net-mvc-posts).
+
 ## Philosophy
 * [Why is ChameleonForms needed](wiki/why) - A rant about building forms and why ChameleonForms removes a lot of the pain
 
@@ -69,6 +71,10 @@ Examples for generating a form and each type of default component within the for
 * [Extending the form components](wiki/extending-form-components)
 * [Creating and using a custom field generator](wiki/custom-field-generator)
 * [Creating and using custom field generator handlers](wiki/custom-field-generator-handlers)
+
+## ASP.NET MVC Posts
+
+* [http://blog.michaelckennedy.net/2012/01/20/building-asp-net-mvc-forms-with-razor/](Building ASP.NET MVC Forms with Razor (ASP.NET MVC Foundations Series))
 
 ## Contributing
 If you would like to contribute to this project then feel free to communicate with us via Twitter [@robdmoore](http://twitter.com/robdmoore) / [@mdaviesnet](http://twitter.com/mdaviesnet) or alternatively send a pull request / issue to this GitHub project.

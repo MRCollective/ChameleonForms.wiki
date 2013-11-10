@@ -68,7 +68,7 @@ Examples for generating a form and each type of default component within the for
 * [Extending the field configuration](wiki/extending-field-configuration)
 * [Extending the form components](wiki/extending-form-components)
 * [Creating and using a custom field generator](wiki/custom-field-generator)
-* [Creating and using custom field handlers](wiki/custom-field-handlers)
+* [Creating and using custom field generator handlers](wiki/custom-field-generator-handlers)
 
 ## Contributing
 If you would like to contribute to this project then feel free to communicate with us via Twitter [@robdmoore](http://twitter.com/robdmoore) / [@mdaviesnet](http://twitter.com/mdaviesnet) or alternatively send a pull request / issue to this GitHub project.

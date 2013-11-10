@@ -177,11 +177,11 @@ Configurability
 
 ### Display as list of radio buttons
 
-You can force a list field to display as a list of radio buttons rather than a drop-down using the `AsList` method on the Field Configuration, e.g.:
+You can force a list field to display as a list of radio buttons rather than a drop-down using the `AsRadioList` method on the Field Configuration, e.g.:
 
 ```c#
-@s.FieldFor(m => m.ListId).AsList()
-@s.FieldFor(m => m.NullableListId).AsList()
+@s.FieldFor(m => m.ListId).AsRadioList()
+@s.FieldFor(m => m.NullableListId).AsRadioList()
 ```
 
 This will change the default HTML for the non-nullable list id field and the Required nullable list id field as shown above to:

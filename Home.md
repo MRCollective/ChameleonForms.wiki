@@ -63,6 +63,7 @@ Examples for generating a form and each type of default component within the for
 * [Default (`<input type="text" />`) fields](wiki/default-fields)
 
 ## Advanced usage
+* [Using different form templates](wiki/form-templates)
 * [Creating and using a custom template](wiki/custom-template)
 * [Extending the field configuration](wiki/extending-field-configuration)
 * [Extending the form components](wiki/extending-form-components)

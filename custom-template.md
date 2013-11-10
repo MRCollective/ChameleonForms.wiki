@@ -171,24 +171,24 @@ This is how we generate the HTML for the built-in templates within ChameleonForm
 PrepareFieldConfiguration
 =========================
 
-The `PrepareFieldConfiguration` method allows you to make arbitrary changes to the [Field Configuration](field-configuration) of a field before it is rendered by the other template methods. For an example of the type of things you can see the [Twitter Bootstrap 3 form template](https://github.com/MRCollective/ChameleonForms/blob/master/ChameleonForms/Templates/TwitterBootstrap3/TwitterBootstrapFormTemplate.cs#L31).
+The `PrepareFieldConfiguration` method allows you to make arbitrary changes to the [Field Configuration](field-configuration) of a field before it is rendered by the other template methods. For an example of the type of changes you can make, see the [Twitter Bootstrap 3 form template](https://github.com/MRCollective/ChameleonForms/blob/master/ChameleonForms/Templates/TwitterBootstrap3/TwitterBootstrapFormTemplate.cs#L31).
 
-This method is really helpful to be able to use the expressiveness and flexibility afforded by the Field Configuration to make changes that you can easily unit test if required, but also make your templates terser and less noisy.
+This technique always you to take advantage of the expressiveness and flexibility afforded by the Field Configuration to make easily unit testable changes, while still keeping your templates terser and less noisy than manually specifying custom templated HTML.
 
 BeginSection / BeginNestedSection
 =================================
 
-The title is not required and we recommend having logic like the following to conditionally display the title:
+The heading is not required and we recommend having logic like the following to conditionally display the heading:
 
 ```html
-@if (title != null && !string.IsNullOrWhiteSpace(title.ToString())) {
-    @* title html here *@
+@if (heading != null && !string.IsNullOrWhiteSpace(heading.ToString())) {
+    @* heading html here *@
 }
 ```
 
 Similarly, the leading HTML is optional and you might want to use similar conditional logic for that field (unless you don't wrap it in any HTML in which case you can simply output it).
 
-The Html Attributes should be [applied](html-attributes#output-it-directly-to-the-page) to a container element of the section.
+You should always have a container element for your section which has the `HtmlAttributes` object [applied to it](html-attributes#output-it-directly-to-the-page).
 
 Field
 =====
@@ -205,12 +205,12 @@ If you want a fully-fledged Field HTML implementation then you need to account f
 * Outputting the appended HTML after the field (e.g. `foreach (var html in fieldConfiguration.AppendedHtml) {@html}`)
 * Outputting the hint (e.g. `if (fieldConfiguration.Hint != null) {<div class="hint">@fieldConfiguration.Hint</div>}`)
 
-Obviously, if you never plan on using some of those then you can exclude them, but if you are creating a template that you want other people to use we recommend you include all of those points so people aren't surprised when they try and use the template and it doesn't behave how they expect.
+Obviously, if you never plan on using some of those then you can exclude them, but if you are creating a template that you want other people to use we recommend you include all of those points so people aren't surprised when they try to use the template and it doesn't behave how they expect.
 
 Nested fields
 =============
 
-If you don't want to support nested fields then we recommend you throw a `NotSupportedException` from the `BeginField` and `EndField` methods.
+If you don't want to support nested fields then we recommend you throw a `NotSupportedException` from the `BeginField` and `EndField` methods (which are only used for supporting nested fields).
 
 If you do want to support them then it's likely that you will reuse a lot of the same HTML for a normal field and a parent field. The Twitter Bootstrap 3 form template and the Default form template both use a shared private `@helper` called `FieldInternal` to house this shared logic. Feel free to use the same technique.
 
@@ -224,9 +224,9 @@ For an example of this see the tests for the [Twitter Bootstrap 3 form template]
 Applying a global template change
 =================================
 
-Common scenarios that we encounter when using the default form template that we want to tweak slightly are adding classes to all buttons and changing the required designator. In those instances you can easily create a custom form template to use in your application that simply extends the `DefaultFormTemplate` class and overrides the `RequiredDesignator` and `Button` methods.
+You can often encounter the situation where the `DefaultFormTemplate` is mostly sufficient for your needs, but you want to make slight tweaks for example adding classes to all buttons, or changing the required designator. In those instances you can easily create a custom form template to use in your application that simply extends the `DefaultFormTemplate` class and overrides the relevant methods - in the above example, you would override the `Button` or `RequiredDesignator` methods respectively.
 
-Even further to that, we will change the `HtmlAttributes` object that is passed into the `Button` method and then call `base.Button(...)` to keep the original button generation code. For an example of this in action see the `Button method` in the [Twitter Bootstrap 3 template](https://github.com/MRCollective/ChameleonForms/blob/master/ChameleonForms/Templates/TwitterBootstrap3/TwitterBootstrapFormTemplate.cs#L126).
+Even further to that, we can change the `HtmlAttributes` object that is passed into the `Button` method and then call `base.Button(...)` to keep the original button generation code. For an example of this in action see the `Button method` in the [Twitter Bootstrap 3 template](https://github.com/MRCollective/ChameleonForms/blob/master/ChameleonForms/Templates/TwitterBootstrap3/TwitterBootstrapFormTemplate.cs#L126).
 
 Using a custom form template
 ============================

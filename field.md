@@ -307,7 +307,7 @@ A field is in an input group if:
 As an example of what you can do with the input group consider the following:
 
 ```c#
-@s.FieldFor(m => m.Decimal).AsInputGroup().Append(".00").Prepend("$")
+@s.FieldFor(m => m.Int).AsInputGroup().Append(".00").Prepend("$")
 ```
 
 This will render like this:

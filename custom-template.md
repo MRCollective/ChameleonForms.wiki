@@ -173,7 +173,10 @@ PrepareFieldConfiguration
 
 The `PrepareFieldConfiguration` method allows you to make arbitrary changes to the [Field Configuration](field-configuration) of a field before it is rendered by the other template methods. For an example of the type of changes you can make, see the [Twitter Bootstrap 3 form template](https://github.com/MRCollective/ChameleonForms/blob/master/ChameleonForms/Templates/TwitterBootstrap3/TwitterBootstrapFormTemplate.cs#L31).
 
-This technique always you to take advantage of the expressiveness and flexibility afforded by the Field Configuration to make easily unit testable changes, while still keeping your templates terser and less noisy than manually specifying custom templated HTML.
+This technique allows you to take advantage of the expressiveness and flexibility afforded by the Field Configuration to:
+
+* Make easily unit testable changes
+* Keep your templates terse and reduce the potential noise of lots of control statements
 
 BeginSection / BeginNestedSection
 =================================

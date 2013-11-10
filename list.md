@@ -221,3 +221,18 @@ This will change the default HTML for the nullable list id field as shown above 
     @* List item values as <options>... *@
 </select>
 ```
+
+### Hide empty item
+If you have a nullable list id field as a drop-down or a non-Required nullable list id field as a list of radio buttons then it will show the empty item and this item will be selected by default if the field value is null. If for some reason you want one of these fields, but you would also like to hide the empty item you can do so with the `HideEmptyItem` method in the Field Configuration, e.g.:
+
+```c#
+@s.FieldFor(m => m.NullableListId).HideEmptyItem()
+```
+
+This will change the default HTML for the nullable list id field as shown above to:
+
+```html
+<select %validationAttrs% %htmlAttributes% id="%propertyName%" name="%propertyName%">
+    @* List item values as <options>... *@
+</select>
+```

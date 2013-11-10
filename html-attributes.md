@@ -225,9 +225,9 @@ You may notice that the `HTMLAttributes` definition above extends `IHtmlString`.
 When you need ultimate flexibility then you can get the attributes out as a dictionary, e.g.:
 
 ```c#
-var h = new HtmlAttributes().Id("id")
+var h = new HtmlAttributes().Id("id");
 var d1 = h.Attributes; // Dictionary<string, string>
-var d2 = h.ToDictionary() // Dictionary<string, object>, most MVC methods take this type
+var d2 = h.ToDictionary(); // Dictionary<string, object>, most MVC methods take this type
 ```
 
 Extending HTML Attributes

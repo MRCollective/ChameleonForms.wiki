@@ -63,11 +63,11 @@ This will change the default HTML for the non-nullable Boolean field as shown ab
 
 ### Display as list of radio buttons
 
-You can force a Boolean field to display as a list of radio buttons rather than a checkbox using the `AsList` method on the Field Configuration, e.g.:
+You can force a Boolean field to display as a list of radio buttons rather than a checkbox using the `AsRadioList` method on the Field Configuration, e.g.:
 
 ```c#
-@s.FieldFor(m => m.BooleanField).AsList()
-@s.FieldFor(m => m.NullableBooleanField).AsList()
+@s.FieldFor(m => m.BooleanField).AsRadioList()
+@s.FieldFor(m => m.NullableBooleanField).AsRadioList()
 ```
 
 And it will change the default HTML for the non-nullable Boolean field and the Required nullable Boolean field as shown above to:
@@ -104,5 +104,21 @@ This will change the default HTML for the nullable Boolean field as shown above 
     <option selected="selected" value="">No comment</option>
     <option value="true">OK</option>
     <option value="false">Not OK</option>
+</select>
+```
+
+### Hide empty item
+If you have a nullable Boolean field then it will show the empty item and this item will be selected by default if the field value is null. If for some reason you want a nullable boolean, but you would also like to hide the empty item you can do so with the `HideEmptyItem` method in the Field Configurtion, e.g.:
+
+```c#
+@s.FieldFor(m => m.NullableBooleanField).HideEmptyItem()
+```
+
+This will change the default HTML for the nullable Booen field as shown above to:
+
+```html
+<select %validationAttrs% %htmlAttributes% id="%propertyName%" name="%propertyName%">
+    <option value="true">Yes</option>
+    <option value="false">No</option>
 </select>
 ```

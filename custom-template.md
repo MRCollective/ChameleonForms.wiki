@@ -190,3 +190,29 @@ Similarly, the leading HTML is optional and you might want to use similar condit
 
 The Html Attributes should be [applied](html-attributes#output-it-directly-to-the-page) to a container element of the section.
 
+Field
+=====
+
+There are a lot of parameters passed to the field method - only use the ones that you need for your template (e.g. if you don't specify different HTML when a field is invalid just ignore the `isValid` variable).
+
+If you want the ability to specify the required designator separately within the template then make sure to call the `RequiredDesignator` method from within the `Field` method to get the HTML for the required designator.
+
+If you want a fully-fledged Field HTML implementation then you need to account for:
+
+* Outputting the Field Label HTML, Field Element HTML and Field Validation Message HTML
+* Outputting the required designator if the field is required (e.g. `@(new HtmlString(fieldMetadata != null && fieldMetadata.IsRequired ? requiredDesignator.ToHtmlString() : ""))`)
+* Outputting the prepended HTML before the field (e.g. `foreach (var html in fieldConfiguration.PrependedHtml) {@html}`)
+* Outputting the appended HTML after the field (e.g. `foreach (var html in fieldConfiguration.AppendedHtml) {@html}`)
+* Outputting the hint (e.g. `if (fieldConfiguration.Hint != null) {<div class="hint">@fieldConfiguration.Hint</div>}`)
+
+Obviously, if you never plan on using some of those then you can exclude them, but if you are creating a template that you want other people to use we recommend you include all of those points so people aren't surprised when they try and use the template and it doesn't behave how they expect.
+
+Using a custom form template
+============================
+
+See the [Using different form templates](form-templates) page.
+
+Contributions
+=============
+
+If you create a form template that you believe will be useful to other people then please feel free to [send us a pull request](https://github.com/MRCollective/ChameleonForms/pulls) and we will consider it for inclusion in the core package.

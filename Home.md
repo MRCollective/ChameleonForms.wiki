@@ -74,6 +74,8 @@ Examples for generating a form and each type of default component within the for
 
 ## ASP.NET MVC Posts
 
+If you need a hand getting started with ASP.NET MVC's form generation, model-binding and validation support then see the below.
+
 * [Building ASP.NET MVC Forms with Razor (ASP.NET MVC Foundations Series)](http://blog.michaelckennedy.net/2012/01/20/building-asp-net-mvc-forms-with-razor/)
 
 ## Contributing

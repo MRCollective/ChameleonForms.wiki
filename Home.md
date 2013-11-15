@@ -9,8 +9,19 @@ ChameleonForms takes away the pain and repetition of building forms with ASP.NET
 * **Beautiful, terse, fluent APIs** - it's a pleasure to read and write the code
 * **Extensible and flexible** core - you can extend or completely change anything you want at any layer of ChameleonForms and you can drop out to plain HTML at any point in your form for those moments where pre-prepared field types and templates just don't cut it
 
-ChameleonForms has built-in support for building forms using **[Twitter Bootstrap 3](wiki/bootstrap-template)**!
+Twitter Bootstrap 3
+-------------------
 
+The ASP.NET MVC application templates now come powered by Bootstrap by default. Have you noticed the gross boilerplate HTML that is repeated again and again in every view though?! Ugh!
+
+ChameleonForms has got you covered; it has built-in support for building forms using **[Twitter Bootstrap 3](wiki/bootstrap-template)**!
+
+![Example of the code and display of a Chameleon-powered Bootstrap form](bootstrap-example-banner)
+
+Note: The example above shows a vertical form, but the ASP.NET MVC use horizontal templates. See the [Twitter Bootstrap 3 template documentation page](bootstrap-template#horizontal-and-inline-forms) to see more about the horizontal form.
+
+What does a ChameleonForms form look like?
+------------------------------------------
 So what does a ChameleonForms form look like? Here is a (very) basic example:
 
 ```c#

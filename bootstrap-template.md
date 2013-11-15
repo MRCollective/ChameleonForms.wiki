@@ -38,7 +38,9 @@ There are two files that ChameleonForms provides in it's `ChameleonForms.Twitter
     * Makes form hints a light grey even when the field is invalid (otherwise it would turn red making it look like an error)
     * Makes the required designator that ChameleonForms puts in looks better
     * Makes field labels for fields that don't have a `<label>` look the same as ones that do (bold) otherwise it looks weird
-* []()
+* [jquery.validate.unobtrusive.twitterbootstrap.js](https://github.com/MRCollective/ChameleonForms/blob/master/ChameleonForms.Example/Scripts/jquery.validate.unobtrusive.twitterbootstrap.js)
+    * Adds the `has-error` class to the field container when there is an unobtrusive validation error
+    * Removes the `has-error` class from the field container when an invalid field (either from client-side or server-side validation) becomes valid when the user interacts with the field
 
 HTML Generation
 ---------------

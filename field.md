@@ -301,8 +301,11 @@ If the Field Element is within an [input group](http://getbootstrap.com/componen
 
 A field is in an input group if:
 
-* The field is an input (except checkbox and file upload), textarea or select control and the field is required (since the Form Template appends the required designator as an input group add-on)
-* You use the `AsInputGroup` extension method from the `ChameleonForms.Templates.TwitterBootstrap3` namespace on the `IFieldConfiguration`
+* The field is an input (except checkbox and file upload), textarea or select control and:
+    * The field is required (since the Form Template appends the required designator as an input group add-on); or
+    * You use the `AsInputGroup` extension method from the `ChameleonForms.Templates.TwitterBootstrap3` namespace on the `IFieldConfiguration`
+
+In all other situations you will manually need to add wrapping HTML with the relevant classes (e.g. using `Append` and `Prepend` on the Field Configuration).
 
 As an example of what you can do with the input group consider the following:
 

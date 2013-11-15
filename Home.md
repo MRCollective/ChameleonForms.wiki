@@ -16,7 +16,7 @@ The ASP.NET MVC application templates now come powered by Bootstrap by default. 
 
 ChameleonForms has got you covered; it has built-in support for building forms using **[Twitter Bootstrap 3](wiki/bootstrap-template)**!
 
-![Example of the code and display of a Chameleon-powered Bootstrap form](bootstrap-example-banner)
+![Example of the code and display of a Chameleon-powered Bootstrap form](wiki/bootstrap-example-banner)
 
 Note: The example above shows a vertical form, but the ASP.NET MVC use horizontal templates. See the [Twitter Bootstrap 3 template documentation page](bootstrap-template#horizontal-and-inline-forms) to see more about the horizontal form.
 

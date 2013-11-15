@@ -154,6 +154,15 @@ Twitter Bootstrap 3 HTML
           <div class="panel-body">
 ```
 
+The `ToTwitterEmphasisStyle` extension method performs the following conversions from the ChameleonForms message types to the [Twitter Emphasis Styles](http://getbootstrap.com/css/#buttons-options):
+
+* `Action` becomes `Primary`
+* `Success` becomes `Success`
+* `Failure` becomes `Danger`
+* `Information` becomes `Info`
+* `Warning` becomes `Warning`
+* Anything else becomes `Default`
+
 ### End HTML
 
 ```html

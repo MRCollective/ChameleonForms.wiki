@@ -10,7 +10,7 @@ The easiest way to get up and running with Twitter Bootstrap is to:
 
 1. `Install-Package ChameleonForms.TwitterBootstrap3`
     * This includes the `bootstrap` package and the `ChameleonForms` package as dependencies
-2. Reference the `~/bundles/chameleon-twitter-bootstrap-js` JavaScript bundle and `~/bundles/chameleon-twitter-bootstrap-css` CSS bundle from your layout or your form pages or inspect the `App_Start\TwitterBootstrap.cs` file and add the files it references to your own bundle
+2. If you already have Twitter Bootstrap referenced in your layout then [add the extra CSS and JavaScript files to your existing bundles](#chameleonforms-custom-css-and-javascript-to-complement-bootstrap) or if you don't then reference the `~/bundles/chameleon-bootstrapjs` JavaScript bundle and `~/bundles/chameleon-bootstrapcss` CSS bundle from your layout or your form pages
 3. [Create a ChameleonForm](getting-started#show-me-a-basic-chameleonforms-example-next-to-its-aspnet-mvc-counterpart) using the `BeginChameleonForm` extension method and you are good to go
 
 For more manual steps, to understand the HTML being generated, for instructions for how to modify the template to fit your needs, or to understand what is contained in the `App_Start\TwitterBootstrap.cs` file please see the relevant documentation below.
@@ -41,6 +41,8 @@ There are two files that ChameleonForms provides in it's `ChameleonForms.Twitter
 * [jquery.validate.unobtrusive.twitterbootstrap.js](https://github.com/MRCollective/ChameleonForms/blob/master/ChameleonForms.Example/Scripts/jquery.validate.unobtrusive.twitterbootstrap.js)
     * Adds the `has-error` class to the field container when there is an unobtrusive validation error
     * Removes the `has-error` class from the field container when an invalid field (either from client-side or server-side validation) becomes valid when the user interacts with the field
+
+You can either make use of the bundles we define that group these with the Bootstrap files in our `ChameleonForms.TwitterBootstrap3` NuGet package ([described above](#getting-started)) or add these files to your existing bundles. Note: If you are using the default `~/bundles/jqueryval` that comes with the VC templates then the JavaScript file will already be included with that bundle thanks to the `.Include("~/Scripts/jquery.validate*")`.
 
 HTML Generation
 ---------------

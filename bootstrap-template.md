@@ -34,7 +34,11 @@ ChameleonForms custom CSS and JavaScript to complement Bootstrap
 
 There are two files that ChameleonForms provides in it's `ChameleonForms.TwitterBootstrap3` package that you can optionally include in your Chameleon-powered Twitter Bootstrap form pages (or your layout if you want to include them across the site):
 
-* 
+* [chameleonforms-twitterbootstrap.css](https://github.com/MRCollective/ChameleonForms/blob/master/ChameleonForms.Example/Content/chameleonforms-twitterbootstrap.css)
+    * Makes form hints a light grey even when the field is invalid (otherwise it would turn red making it look like an error)
+    * Makes the required designator that ChameleonForms puts in looks better
+    * Makes field labels for fields that don't have a `<label>` look the same as ones that do (bold) otherwise it looks weird
+* []()
 
 HTML Generation
 ---------------

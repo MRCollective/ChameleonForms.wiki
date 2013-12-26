@@ -18,7 +18,7 @@ ChameleonForms has got you covered; it has built-in support for building forms u
 
 ![Example of the code and display of a Chameleon-powered Bootstrap form](wiki/bootstrap-example-banner.png)
 
-Note: The example above shows a vertical form, but the ASP.NET MVC use horizontal templates. See the [Twitter Bootstrap 3 template documentation page](bootstrap-template#horizontal-and-inline-forms) to see more about the horizontal form.
+Note: The example above shows a vertical layout, but the ASP.NET MVC templates use the horizontal layout. See the [Twitter Bootstrap 3 template documentation page](bootstrap-template#horizontal-and-inline-forms) to see more about the horizontal form.
 
 What does a ChameleonForms form look like?
 ------------------------------------------

@@ -22,6 +22,11 @@ ChameleonForms provides a class that can do this for you and all you need to do 
 
 This just requires that you have a using statement for the `ChameleonForms` namespace.
 
-If you want more flexibility to change the label of properties where the text can't be done by convention (e.g. `LicenseAgreementAcceptance` becoming `I accept the license agreement`) then you can still use the `[DisplayName]` attribute on those fields and that will be used in preference.
+If you want a different convention (e.g. Title Case) then simply pass in one of the four LetterCasing enumeration values:
 
-If you want a different convention (e.g. Title Case) then simply copy our [`HumanizedLabels` class](https://github.com/MRCollective/ChameleonForms/blob/master/ChameleonForms/HumanizedLabels.cs) and provide your own implementation (hint: experiment with changing the value of the `LetterCasing` enum).
+    HumanizedLabels.Register(LetterCasing.AllCaps) => "EMAIL ADDRESS"
+    HumanizedLabels.Register(LetterCasing.LowerCase) => "email address"
+    HumanizedLabels.Register(LetterCasing.Sentence) => "Email address"
+    HumanizedLabels.Register(LetterCasing.Title) => "Email Address"
+
+If you want more flexibility to change the label of properties where the text can't be done by convention (e.g. `LicenseAgreementAcceptance` becoming `I accept the license agreement`) then you can still use the `[DisplayName]` attribute on those fields and that will be used in preference.

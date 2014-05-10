@@ -174,7 +174,7 @@ Default HTML
 
 ```html
             <dt>%labelHtml% %requiredDesignator%</dt>
-            <dd>
+            <dd class="%fieldContainerClasses%">
                 %prependedHtml% %fieldElement% %appendedHtml% %hint% %validationHtml%
             </dd>
 ```
@@ -195,7 +195,7 @@ The `%hint%` is shown if a hint is specified in the Field Configuration:
 
 ```html
             <dt>%labelHtml% %requiredDesignator%</dt>
-            <dd>
+            <dd class="%fieldContainerClasses%">
                 %prependedHtml% %fieldElement% %appendedHtml% %hint% %validationHtml%
                 <dl>
 ```
@@ -213,7 +213,7 @@ Twitter Bootstrap 3 HTML
 ### Field: Input (except checkbox and file upload), textarea or select control
 
 ```html
-        <div class="form-group%if !isValid% has-error%endif">
+        <div class="form-group%if !isValid% has-error%endif%%fieldContainerClasses%">
             %if withoutLabel%<span class="control-label">%endif%
                 %labelHtml class="control-label"%
             %if withoutLabel%</span>%endif%
@@ -237,7 +237,7 @@ Twitter Bootstrap 3 HTML
 ### Field: Single checkbox
 
 ```html
-        <div class="checkbox%if !isValid% has-error%endif">
+        <div class="checkbox%if !isValid% has-error%endif%%fieldContainerClasses%">
             %prependedHtml%
             %fieldElement%
             %requiredDesignator%
@@ -250,7 +250,7 @@ Twitter Bootstrap 3 HTML
 ### Field: Radio/Checkbox list
 
 ```html
-        <div class="form-group%if !isValid% has-error%endif">
+        <div class="form-group%if !isValid% has-error%endif%%fieldContainerClasses%">
             <span class="control-label">
                 %labelHtml% %requiredDesignator%
             </span>
@@ -265,7 +265,7 @@ Twitter Bootstrap 3 HTML
 ### Field: Other (e.g. file upload)
 
 ```html
-        <div class="form-group%if !isValid% has-error%endif">
+        <div class="form-group%if !isValid% has-error%endif%%fieldContainerClasses%">
             %if withoutLabel%<span class="control-label">%endif%
                 %labelHtml% %requiredDesignator%
             %if withoutLabel%</span>%endif%

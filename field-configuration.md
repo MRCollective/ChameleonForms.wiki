@@ -353,6 +353,18 @@ The `IFieldConfiguration` interface looks like this and is in the `ChameleonForm
         string LabelClasses { get; }
 
         /// <summary>
+        /// Specify one or more CSS classes to use for the field container element.
+        /// </summary>
+        /// <param name="class">Any CSS class(es) to use for the field container element</param>
+        /// <returns>The <see cref="IFieldConfiguration"/> to allow for method chaining</returns>
+        IFieldConfiguration AddFieldContainerClass(string @class);
+
+        /// <summary>
+        /// Any CSS class(es) to use for the field container element.
+        /// </summary>
+        string FieldContainerClasses { get; }
+
+        /// <summary>
         /// Specify one or more CSS classes to use for the field validation message.
         /// </summary>
         /// <param name="class">Any CSS class(es) to use for the field validation message</param>
@@ -468,6 +480,11 @@ The `IReadonlyFieldConfiguration` interface can be created by calling the `ToRea
         /// Any CSS class(es) to use for the field label.
         /// </summary>
         string LabelClasses { get; }
+
+        /// <summary>
+        /// Any CSS class(es) to use for the field container element.
+        /// </summary>
+        string FieldContainerClasses { get; }
 
         /// <summary>
         /// Any CSS class(es) to use for the field validation message.

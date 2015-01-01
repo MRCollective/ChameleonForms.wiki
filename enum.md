@@ -134,3 +134,10 @@ This will change the default HTML for the nullable enum field as shown above to:
     @* Enum values as <options>... *@
 </select>
 ```
+
+### Exclude specific enum values
+If there are some enum values you want to exclude from showing up as options then you can do so with the `Exclude` method in the Field Configuration, e.g.:
+
+```c#
+@s.FieldFor(m => m.EnumField).Exclude(MyEnum.Value1, MyEnum.Value3)
+```

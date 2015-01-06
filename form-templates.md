@@ -12,9 +12,9 @@ If you would like to change the template being used across one or more forms, or
 ```c#
     public static class FormHelpers
     {
-        public static IForm<TModel, MyFormTemplate> BeginMyApplicationNameForm<TModel>(this HtmlHelper<TModel> htmlhelper, string action = "", FormMethod method = FormMethod.Post, HtmlAttributes htmlAttributes = null, EncType? enctype = null)
+        public static IForm<TModel> BeginMyApplicationNameForm<TModel>(this HtmlHelper<TModel> htmlhelper, string action = "", FormMethod method = FormMethod.Post, HtmlAttributes htmlAttributes = null, EncType? enctype = null)
         {
-            return new Form<TModel, MyFormTemplate>(htmlhelper, new MyFormTemplate(), action, method, htmlAttributes, enctype);
+            return new Form<TModel>(htmlhelper, new MyFormTemplate(), action, method, htmlAttributes, enctype);
         }
     }
 ```

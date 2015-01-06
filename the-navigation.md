@@ -1,9 +1,9 @@
 Navigation
 ==========
 
-The Navigation is a grouping of a set of navigation elements; you create a Navigation by instantiating a `Navigation<TModel, TTemplate>` within a `using` block. The start and end of the `using` block will output the start and end HTML for the Navigation and the inside of the `using` block will contain the Navigation elements.
+The Navigation is a grouping of a set of navigation elements; you create a Navigation by instantiating a `Navigation<TModel>` within a `using` block. The start and end of the `using` block will output the start and end HTML for the Navigation and the inside of the `using` block will contain the Navigation elements.
 
-The `Navigation<TModel, TTemplate>` class looks like this and is in the `ChameleonForms.Component` namespace:
+The `Navigation<TModel>` class looks like this and is in the `ChameleonForms.Component` namespace:
 
 ```c#
     /// <summary>
@@ -11,14 +11,13 @@ The `Navigation<TModel, TTemplate>` class looks like this and is in the `Chamele
     /// For example the area with submit buttons.
     /// </summary>
     /// <typeparam name="TModel">The view model type for the current view</typeparam>
-    /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
-    public class Navigation<TModel, TTemplate> : FormComponent<TModel, TTemplate> where TTemplate : IFormTemplate
+    public class Navigation<TModel> : FormComponent<TModel>
     {
         /// <summary>
         /// Creates a form navigation area.
         /// </summary>
         /// <param name="form">The form the message is being created in</param>
-        public Navigation(IForm<TModel, TTemplate> form) : base(form, false) {...}
+        public Navigation(IForm<TModel> form) : base(form, false) {...}
 
         /// <summary>
         /// Creates the HTML for a submit &lt;button&gt;.
@@ -77,7 +76,7 @@ The start and end HTML of the Navigation are generated via the `BeginNavigation`
 Default usage
 -------------
 
-In order to get an instance of a `Navigation<TModel, TTemplate>` you can use the `BeginNavigation` method on the Form, e.g.:
+In order to get an instance of a `Navigation<TModel>` you can use the `BeginNavigation` method on the Form, e.g.:
 
 ```c#
 using (var n = f.BeginNavigation()) {
@@ -99,12 +98,11 @@ The `BeginNavigation` extension methods looks like this:
         /// }
         /// </example>
         /// <typeparam name="TModel">The view model type for the current view</typeparam>
-        /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
         /// <param name="form">The form the navigation is being created in</param>
         /// <returns>The form navigation</returns>
-        public static Navigation<TModel, TTemplate> BeginNavigation<TModel, TTemplate>(this IForm<TModel, TTemplate> form) where TTemplate : IFormTemplate
+        public static Navigation<TModel> BeginNavigation<TModel>(this IForm<TModel> form)
         {
-            return new Navigation<TModel, TTemplate>(form);
+            return new Navigation<TModel>(form);
         }
 ```
 

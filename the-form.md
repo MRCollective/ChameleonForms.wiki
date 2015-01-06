@@ -1,17 +1,16 @@
 Form
 ====
 
-The Form is the root element of a ChameleonForms form; you create a Form by instantiating an `IForm<TModel, TTemplate>` within a `using` block. The start and end of the `using` block will output the start and end HTML for the form and the inside of the `using` block will contain the Form content.
+The Form is the root element of a ChameleonForms form; you create a Form by instantiating an `IForm<TModel>` within a `using` block. The start and end of the `using` block will output the start and end HTML for the form and the inside of the `using` block will contain the Form content.
 
-The `IForm<TModel, TTemplate>` interface looks like this and is in the `ChameleonForms` namespace:
+The `IForm<TModel>` interface looks like this and is in the `ChameleonForms` namespace:
 
 ```c#
     /// <summary>
     /// Interface for a Chameleon Form.
     /// </summary>
     /// <typeparam name="TModel">The view model type for the current view</typeparam>
-    /// <typeparam name="TTemplate">The type of HTML template render the form is using</typeparam>
-    public interface IForm<TModel, out TTemplate> : IDisposable where TTemplate : IFormTemplate
+    public interface IForm<TModel> : IDisposable
     {
         /// <summary>
         /// The HTML helper for the current view.
@@ -20,7 +19,7 @@ The `IForm<TModel, TTemplate>` interface looks like this and is in the `Chameleo
         /// <summary>
         /// The template renderer for the current view.
         /// </summary>
-        TTemplate Template { get; }
+        IFormTemplate Template { get; }
         /// <summary>
         /// Writes a HTML String directly to the view's output.
         /// </summary>
@@ -35,12 +34,12 @@ The `IForm<TModel, TTemplate>` interface looks like this and is in the `Chameleo
     }
 ```
 
-ChameleonForms comes with a standard implementation of the `IForm<TModel, TTemplate>` interface that uses the `BeginForm` and `EndForm` methods in the given form template and returns an instance of the `DefaultFieldGenerator` class when asked for a Field Generator.
+ChameleonForms comes with a standard implementation of the `IForm<TModel>` interface that uses the `BeginForm` and `EndForm` methods in the given form template and returns an instance of the `DefaultFieldGenerator` class when asked for a Field Generator.
 
 Default usage
 -------------
 
-In order to get an instance of an `IForm<TModel, TTemplate>` using the default form template (by default the default form template uses definition lists, [but you you can adjust it](#configuring-the-default-form-template)) you can use the `BeginChameleonForm` extension method on the `HtmlHelper` that appears in MVC views, e.g.:
+In order to get an instance of an `IForm<TModel>` using the default form template (by default the default form template uses definition lists, [but you you can adjust it](#configuring-the-default-form-template)) you can use the `BeginChameleonForm` extension method on the `HtmlHelper` that appears in MVC views, e.g.:
 
 ```c#
 @using (var f = Html.BeginChameleonForm()) {
@@ -52,7 +51,7 @@ The `BeginChameleonForm` extension method looks like this:
 
 ```c#
         /// <summary>
-        /// Constructs a <see cref="Form{TModel,TTemplate}"/> object with the default Chameleon form template renderer.
+        /// Constructs a <see cref="Form{TModel}"/> object with the default Chameleon form template renderer.
         /// </summary>
         /// <example>
         /// @using (var f = Html.BeginChameleonForm(...)) {
@@ -65,10 +64,10 @@ The `BeginChameleonForm` extension method looks like this:
         /// <param name="method">The HTTP method the form submission should use</param>
         /// <param name="htmlAttributes">Any HTML attributes the form should use</param>
         /// <param name="enctype">The encoding type the form submission should use</param>
-        /// <returns>A <see cref="Form{TModel,TTemplate}"/> object with an instance of the default form template renderer.</returns>
-        public static IForm<TModel, DefaultFormTemplate> BeginChameleonForm<TModel>(this HtmlHelper<TModel> helper, string action = "", FormMethod method = FormMethod.Post, HtmlAttributes htmlAttributes = null, EncType? enctype = null)
+        /// <returns>A <see cref="Form{TModel}"/> object with an instance of the default form template renderer.</returns>
+        public static IForm<TModel> BeginChameleonForm<TModel>(this HtmlHelper<TModel> helper, string action = "", FormMethod method = FormMethod.Post, HtmlAttributes htmlAttributes = null, EncType? enctype = null)
         {
-            return new Form<TModel, DefaultFormTemplate>(helper, FormTemplate.Default, action, method, htmlAttributes, enctype);
+            return new Form<TModel>(helper, FormTemplate.Default, action, method, htmlAttributes, enctype);
         }
 ```
 

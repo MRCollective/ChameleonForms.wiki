@@ -1,16 +1,15 @@
 Message
 =======
 
-The Message is a container to show a message to the user; you create a Message by instantiating a `Message<TModel, TTemplate>` within a `using` block. The start and end of the `using` block will output the start and end HTML for the Message and the inside of the `using` block will contain the Message content.
+The Message is a container to show a message to the user; you create a Message by instantiating a `Message<TModel>` within a `using` block. The start and end of the `using` block will output the start and end HTML for the Message and the inside of the `using` block will contain the Message content.
 
-The `Message<TModel, TTemplate>` class looks like this and is in the `ChameleonForms.Component` namespace:
+The `Message<TModel>` class looks like this and is in the `ChameleonForms.Component` namespace:
 
 ```c#
     /// <summary>
     /// Wraps the output of a message to display to a user.
     /// </summary>
     /// <typeparam name="TModel">The view model type for the current view</typeparam>
-    /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
     public class Message<TModel, TTemplate> : FormComponent<TModel, TTemplate> where TTemplate : IFormTemplate
     {
         /// <summary>
@@ -19,7 +18,7 @@ The `Message<TModel, TTemplate>` class looks like this and is in the `ChameleonF
         /// <param name="form">The form the message is being created in</param>
         /// <param name="messageType">The type of message to display</param>
         /// <param name="heading">The heading for the message</param>
-        public Message(IForm<TModel, TTemplate> form, MessageType messageType, IHtmlString heading) : base(form, false) {...}
+        public Message(IForm<TModel> form, MessageType messageType, IHtmlString heading) : base(form, false) {...}
 
         /// <summary>
         /// Creates the HTML for a paragraph in the message.
@@ -42,7 +41,7 @@ The start and end HTML of the Message are generated via the `BeginMessage` and `
 Default usage
 -------------
 
-In order to get an instance of a `Message<TModel, TTemplate>` you can use the `BeginMessage` extension method on the Form, e.g.:
+In order to get an instance of a `Message<TModel>` you can use the `BeginMessage` extension method on the Form, e.g.:
 
 ```c#
 using (var m = f.BeginMessage(MessageType.Information, "Message title")) {
@@ -62,14 +61,13 @@ The `BeginMessage` extension method looks like this:
         /// }
         /// </example>
         /// <typeparam name="TModel">The view model type for the current view</typeparam>
-        /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
         /// <param name="form">The form the message is being created in</param>
         /// <param name="messageType">The type of message to display</param>
         /// <param name="heading">The heading for the message</param>
         /// <returns>The message</returns>
-        public static Message<TModel, TTemplate> BeginMessage<TModel, TTemplate>(this IForm<TModel, TTemplate> form, MessageType messageType, string heading = null) where TTemplate : IFormTemplate
+        public static Message<TModel> BeginMessage<TModel>(this IForm<TModel> form, MessageType messageType, string heading = null) where TTemplate : IFormTemplate
         {
-            return new Message<TModel, TTemplate>(form, messageType, heading.ToHtml());
+            return new Message<TModel>(form, messageType, heading.ToHtml());
         }
 ```
 

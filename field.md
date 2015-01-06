@@ -1,16 +1,15 @@
-The Field is a single data collection unit; you create a Field by either calling the `Field` method on a Section or instantiating and outputting to the page a `Field<TModel, TTemplate>`.
+The Field is a single data collection unit; you create a Field by either calling the `Field` method on a Section or instantiating and outputting to the page a `Field<TModel>`.
 
-You can also create a parent field that can have child fields nested within it by instantiating a `Field<TModel, TTemplate>` within a `using` block (the start and end of the `using` block will output the start and end HTML for the Field and the contents of the `using` block will output the child Fields).
+You can also create a parent field that can have child fields nested within it by instantiating a `Field<TModel>` within a `using` block (the start and end of the `using` block will output the start and end HTML for the Field and the contents of the `using` block will output the child Fields).
 
-The `Field<TModel, TTemplate>` class is defined as follows in the `ChameleonForms.Component` namespace:
+The `Field<TModel>` class is defined as follows in the `ChameleonForms.Component` namespace:
 
 ```c#
     /// <summary>
     /// Wraps the output of a single form field.
     /// </summary>
     /// <typeparam name="TModel">The view model type for the current view</typeparam>
-    /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
-    public class Field<TModel, TTemplate> : FormComponent<TModel, TTemplate> where TTemplate : IFormTemplate
+    public class Field<TModel> : FormComponent<TModel>
     {
         /// <summary>
         /// Creates a form field.
@@ -19,7 +18,7 @@ The `Field<TModel, TTemplate>` class is defined as follows in the `ChameleonForm
         /// <param name="isParent">Whether or not the field has other fields nested within it</param>
         /// <param name="fieldGenerator">A field HTML generator class</param>
         /// <param name="config"> </param>
-        public Field(IForm<TModel, TTemplate> form, bool isParent, IFieldGenerator fieldGenerator, IFieldConfiguration config)
+        public Field(IForm<TModel> form, bool isParent, IFieldGenerator fieldGenerator, IFieldConfiguration config)
             : base(form, !isParent) {...}
     }
 ```
@@ -83,15 +82,14 @@ The `FieldFor` extension method looks like this:
         /// @s.FieldFor(m => m.FirstName)
         /// </example>
         /// <typeparam name="TModel">The view model type for the current view</typeparam>
-        /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
         /// <typeparam name="T">The type of the field being generated</typeparam>
         /// <param name="section">The section the field is being created in</param>
         /// <param name="property">A lamdba expression to identify the field to render the field for</param>
         /// <returns>A field configuration object that allows you to configure the field</returns>
-        public static IFieldConfiguration FieldFor<TModel, TTemplate, T>(this Section<TModel, TTemplate> section, Expression<Func<TModel, T>> property) where TTemplate : IFormTemplate
+        public static IFieldConfiguration FieldFor<TModel, T>(this Section<TModel> section, Expression<Func<TModel, T>> property)
         {
             var fc = new FieldConfiguration();
-            new Field<TModel, TTemplate>(section.Form, false, section.Form.GetFieldGenerator(property), fc);
+            new Field<TModel>(section.Form, false, section.Form.GetFieldGenerator(property), fc);
             return fc;
         }
 ```
@@ -120,15 +118,14 @@ The `BeginFieldFor` extension method looks like this:
         /// }
         /// </example>
         /// <typeparam name="TModel">The view model type for the current view</typeparam>
-        /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
         /// <typeparam name="T">The type of the field being generated</typeparam>
         /// <param name="section">The section the field is being created in</param>
         /// <param name="property">A lamdba expression to identify the field to render the field for</param>
         /// <param name="config">Any configuration information for the field</param>
         /// <returns>The form field</returns>
-        public static Field<TModel, TTemplate> BeginFieldFor<TModel, TTemplate, T>(this Section<TModel, TTemplate> section, Expression<Func<TModel, T>> property, IFieldConfiguration config = null) where TTemplate : IFormTemplate
+        public static Field<TModel> BeginFieldFor<TModel, T>(this Section<TModel> section, Expression<Func<TModel, T>> property, IFieldConfiguration config = null)
         {
-            return new Field<TModel, TTemplate>(section.Form, true, section.Form.GetFieldGenerator(property), config);
+            return new Field<TModel>(section.Form, true, section.Form.GetFieldGenerator(property), config);
         }
 ```
 
@@ -154,15 +151,14 @@ The `FieldFor` extension method looks like this:
         /// }
         /// </example>
         /// <typeparam name="TModel">The view model type for the current view</typeparam>
-        /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
         /// <typeparam name="T">The type of the field being generated</typeparam>
         /// <param name="field">The parent field the field is being created in</param>
         /// <param name="property">A lamdba expression to identify the field to render the field for</param>
         /// <returns>A field configuration object that allows you to configure the field</returns>
-        public static IFieldConfiguration FieldFor<TModel, TTemplate, T>(this Field<TModel, TTemplate> field, Expression<Func<TModel, T>> property) where TTemplate : IFormTemplate
+        public static IFieldConfiguration FieldFor<TModel, T>(this Field<TModel> field, Expression<Func<TModel, T>> property)
         {
             var config = new FieldConfiguration();
-            new Field<TModel, TTemplate>(field.Form, false, field.Form.GetFieldGenerator(property), config);
+            new Field<TModel>(field.Form, false, field.Form.GetFieldGenerator(property), config);
             return config;
         }
 ```

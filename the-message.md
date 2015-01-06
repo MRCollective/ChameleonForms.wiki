@@ -10,7 +10,7 @@ The `Message<TModel>` class looks like this and is in the `ChameleonForms.Compon
     /// Wraps the output of a message to display to a user.
     /// </summary>
     /// <typeparam name="TModel">The view model type for the current view</typeparam>
-    public class Message<TModel, TTemplate> : FormComponent<TModel, TTemplate> where TTemplate : IFormTemplate
+    public class Message<TModel> : FormComponent<TModel>
     {
         /// <summary>
         /// Creates a message.
@@ -65,7 +65,7 @@ The `BeginMessage` extension method looks like this:
         /// <param name="messageType">The type of message to display</param>
         /// <param name="heading">The heading for the message</param>
         /// <returns>The message</returns>
-        public static Message<TModel> BeginMessage<TModel>(this IForm<TModel> form, MessageType messageType, string heading = null) where TTemplate : IFormTemplate
+        public static Message<TModel> BeginMessage<TModel>(this IForm<TModel> form, MessageType messageType, string heading = null)
         {
             return new Message<TModel>(form, messageType, heading.ToHtml());
         }

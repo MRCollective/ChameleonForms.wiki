@@ -29,12 +29,11 @@ The `ValidationMessageFor` extension method looks like this:
         /// }
         /// </example>
         /// <typeparam name="TModel">The view model type for the current view</typeparam>
-        /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
         /// <typeparam name="T">The type of the field being generated</typeparam>
         /// <param name="form">The form the label is being created in</param>
         /// <param name="property">A lamdba expression to identify the field to render the validation message for</param>
         /// <returns>The HTML for the validation message</returns>
-        public static IFieldConfiguration ValidationMessageFor<TModel, TTemplate, T>(this IForm<TModel, TTemplate> form, Expression<Func<TModel, T>> property) where TTemplate : IFormTemplate
+        public static IFieldConfiguration ValidationMessageFor<TModel, T>(this IForm<TModel> form, Expression<Func<TModel, T>> property)
         {
             var config = new FieldConfiguration();
             config.SetField(() => form.GetFieldGenerator(property).GetValidationHtml(config));

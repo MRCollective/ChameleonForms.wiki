@@ -1,17 +1,16 @@
 Section
 =======
 
-The Section is a grouping of a set of fields; you create a Section by instantiating a `Section<TModel, TTemplate>` within a `using` block. The start and end of the `using` block will output the start and end HTML for the Section and the inside of the `using` block will contain the Section fields.
+The Section is a grouping of a set of fields; you create a Section by instantiating a `Section<TModel>` within a `using` block. The start and end of the `using` block will output the start and end HTML for the Section and the inside of the `using` block will contain the Section fields.
 
-The `Section<TModel, TTemplate>` class looks like this and is in the `ChameleonForms.Component` namespace:
+The `Section<TModel>` class looks like this and is in the `ChameleonForms.Component` namespace:
 
 ```c#
     /// <summary>
     /// Wraps the output of a form section.
     /// </summary>
     /// <typeparam name="TModel">The view model type for the current view</typeparam>
-    /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
-    public class Section<TModel, TTemplate> : FormComponent<TModel, TTemplate> where TTemplate : IFormTemplate
+    public class Section<TModel> : FormComponent<TModel>
     {
         /// <summary>
         /// Creates a form section
@@ -21,7 +20,7 @@ The `Section<TModel, TTemplate>` class looks like this and is in the `ChameleonF
         /// <param name="nested">Whether the section is nested within another section</param>
         /// <param name="leadingHtml">Any HTML to output at the start of the section</param>
         /// <param name="htmlAttributes">Any HTML attributes to apply to the section container</param>
-        public Section(IForm<TModel, TTemplate> form, IHtmlString heading, bool nested, IHtmlString leadingHtml = null, HtmlAttributes htmlAttributes = null) : base(form, false) {...}
+        public Section(IForm<TModel> form, IHtmlString heading, bool nested, IHtmlString leadingHtml = null, HtmlAttributes htmlAttributes = null) : base(form, false) {...}
 
         /// <summary>
         /// Outputs a field with passed in HTML.
@@ -41,7 +40,7 @@ The start and end HTML of the Section are generated via the `BeginSection` and `
 Default usage
 -------------
 
-In order to get an instance of a `Section<TModel, TTemplate>` you can use the `BeginSection` method on the Form, e.g.
+In order to get an instance of a `Section<TModel>` you can use the `BeginSection` method on the Form, e.g.
 
 ```c#
 using (var s = f.BeginSection("Heading")) {
@@ -61,15 +60,14 @@ The `BeginSection` extension method looks like this:
         /// }
         /// </example>
         /// <typeparam name="TModel">The view model type for the current view</typeparam>
-        /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
         /// <param name="form">The form the section is being created in</param>
         /// <param name="heading">The heading for the section</param>
         /// <param name="leadingHtml">Any HTML to output at the start of the section</param>
         /// <param name="htmlAttributes">Any HTML attributes to apply to the section container</param>
         /// <returns>The form section</returns>
-        public static Section<TModel, TTemplate> BeginSection<TModel, TTemplate>(this IForm<TModel, TTemplate> form, string heading = null, IHtmlString leadingHtml = null, HtmlAttributes htmlAttributes = null) where TTemplate : IFormTemplate
+        public static Section<TModel> BeginSection<TModel>(this IForm<TModel> form, string heading = null, IHtmlString leadingHtml = null, HtmlAttributes htmlAttributes = null)
         {
-            return new Section<TModel, TTemplate>(form, heading.ToHtml(), false, leadingHtml, htmlAttributes);
+            return new Section<TModel>(form, heading.ToHtml(), false, leadingHtml, htmlAttributes);
         }
 ```
 
@@ -99,15 +97,14 @@ The `BeginSection` extension method on Section looks like this:
         /// }
         /// </example>
         /// <typeparam name="TModel">The view model type for the current view</typeparam>
-        /// <typeparam name="TTemplate">The type of HTML template renderer the form is using</typeparam>
         /// <param name="section">The section the section is being created under</param>
         /// <param name="heading">The heading for the section</param>
         /// <param name="leadingHtml">Any HTML to output at the start of the section</param>
         /// <param name="htmlAttributes">Any HTML attributes to apply to the section container</param>
         /// <returns>The nested form section</returns>
-        public static Section<TModel, TTemplate> BeginSection<TModel, TTemplate>(this Section<TModel, TTemplate> section, string heading = null, IHtmlString leadingHtml = null, HtmlAttributes htmlAttributes = null) where TTemplate : IFormTemplate
+        public static Section<TModel> BeginSection<TModel>(this Section<TModel> section, string heading = null, IHtmlString leadingHtml = null, HtmlAttributes htmlAttributes = null)
         {
-            return new Section<TModel, TTemplate>(section.Form, heading.ToHtml(), true, leadingHtml, htmlAttributes);
+            return new Section<TModel>(section.Form, heading.ToHtml(), true, leadingHtml, htmlAttributes);
         }
 ```
 

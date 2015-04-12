@@ -381,6 +381,22 @@ The `IFieldConfiguration` interface looks like this and is in the `ChameleonForm
         /// </summary>
         /// <returns>A readonly field configuration</returns>
         IReadonlyFieldConfiguration ToReadonly();
+
+        /// <summary>
+        /// Enum value(s) to exclude from the generated field.
+        /// </summary>
+        Enum[] ExcludedEnums { get; }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <returns></returns>
+        IFieldConfiguration WithoutInlineLabel();
+
+        /// <summary>
+        /// Whether or not to use an inline &lt;label&gt;.
+        /// </summary>
+        bool HasInlineLabel { get; }
     }
 ```
 
@@ -490,6 +506,16 @@ The `IReadonlyFieldConfiguration` interface can be created by calling the `ToRea
         /// Any CSS class(es) to use for the field validation message.
         /// </summary>
         string ValidationClasses { get; }
+
+        /// <summary>
+        /// Enum value(s) to exclude from the generated field.
+        /// </summary>
+        Enum[] ExcludedEnums { get; }
+
+        /// <summary>
+        /// Whether or not to use an inline &lt;label&gt;.
+        /// </summary>
+        bool HasInlineLabel { get; }
     }
 ```
 

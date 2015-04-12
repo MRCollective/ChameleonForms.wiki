@@ -122,3 +122,16 @@ This will change the default HTML for the nullable Boolean field as shown above 
     <option value="false">No</option>
 </select>
 ```
+
+### Hide inline label
+If you would like to output just a checkbox for a non-nullable boolean field without an inline label next to it you can do so with the `WithoutInlineLabel` method in the Field Configuration, e.g.:
+
+```c#
+@s.FieldFor(m => m.BooleanField).WithoutInlineLabel()
+```
+
+This will change the default HTML for the non-nullable Boolean field as shown above to:
+
+```html
+<input %validationAttrs% %htmlAttributes% id="%propertyName%" name="%propertyName%" type="checkbox" value="true" />
+```

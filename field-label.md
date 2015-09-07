@@ -54,7 +54,7 @@ The `%id%` will be determined by using the built-in ASP.NET MVC methods for gene
 
 To add classes to the label then use the `AddLabelClass` method on the Field Configuration.
 
-If the `WithoutLabel()` method is called on the Field Configuration then the HTML of the Field Label will be:
+If the `WithoutLabelElement()` method is called on the Field Configuration then the HTML of the Field Label will be:
 
 ```html
 %labelText%

@@ -397,6 +397,13 @@ The `IFieldConfiguration` interface looks like this and is in the `ChameleonForm
         /// Whether or not to use an inline &lt;label&gt;.
         /// </summary>
         bool HasInlineLabel { get; }
+
+        /// <summary>
+        /// Specify that inline labels should wrap their input element. Important for bootstrap.
+        /// </summary>
+        /// <param name="wrapElement">True if the input element should be wrapped.</param>
+        /// <returns>The <see cref="IFieldConfiguration"/> to allow for method chaining</returns>
+        IFieldConfiguration InlineLabelWrapsElement(bool wrapElement = true);
     }
 ```
 
@@ -516,6 +523,11 @@ The `IReadonlyFieldConfiguration` interface can be created by calling the `ToRea
         /// Whether or not to use an inline &lt;label&gt;.
         /// </summary>
         bool HasInlineLabel { get; }
+
+        /// <summary>
+        /// Whether or not inline &lt;label&gt; should wrap their &lt;input&gt; element.
+        /// </summary>
+        bool ShouldInlineLabelWrapElement { get; }
     }
 ```
 

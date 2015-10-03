@@ -135,3 +135,16 @@ This will change the default HTML for the non-nullable Boolean field as shown ab
 ```html
 <input %validationAttrs% %htmlAttributes% id="%propertyName%" name="%propertyName%" type="checkbox" value="true" />
 ```
+
+### Wrap input with label
+If you would like to wrap the checkbox with the label you can do so with the `InlineLabelWrapsElement` method in the Field Configuration, e.g.:
+
+```c#
+@s.FieldFor(m => m.BooleanField).InlineLabelWrapsElement()
+```
+
+This will change the default HTML for the field as shown above to:
+
+```html
+<label><input %validationAttrs% %htmlAttributes% id="%propertyName%" name="%propertyName%" type="checkbox" value="true" /> %inlineLabel%</label>
+```

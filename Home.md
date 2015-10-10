@@ -76,6 +76,7 @@ Examples for generating a form and each type of default component within the for
 * [Default (`<input type="text" />`) fields](wiki/default-fields)
 
 ## Advanced usage
+* [Use partial views for repeated or abstracted form areas](wiki/partials)
 * [Using different form templates](wiki/form-templates)
 * [Creating custom form templates](wiki/custom-template)
 * [Extending the field configuration](wiki/extending-field-configuration)
